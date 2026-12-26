@@ -100,6 +100,15 @@ export default function Home() {
 
     <section className="countdown-section"><div className="countdown-label"><span className="live-dot"/> THE COUNTDOWN IS ON</div><Countdown/><div className="countdown-note">UNTIL THE BUILD BEGINS</div></section>
 
+    <section className="build-process" aria-label="The MechNova engineering process">
+      <div className="build-process-heading"><span>THE WORKFLOW / 001</span><p>IDEAS ARE ONLY THE START.</p></div>
+      <div className="build-process-grid">
+        <article><span>01 — DESIGN</span><h3>START WITH<br/>THE PROBLEM.</h3><p>Understand the brief, define what matters and sketch a solution worth testing.</p></article>
+        <article><span>02 — ENGINEER</span><h3>MAKE IT<br/>MAKE SENSE.</h3><p>Work through constraints, evaluate trade-offs and build around real engineering.</p></article>
+        <article><span>03 — PRESENT</span><h3>SHOW HOW<br/>IT WORKS.</h3><p>Explain your decisions, demonstrate the outcome and defend the details.</p></article>
+      </div>
+    </section>
+
     <section className="section about-section" id="about">
       <div className="section-tag">01 / THE MISSION</div>
       <div className="about-grid"><div><h2>ENGINEERING<br/>IS A <em>VERB.</em></h2><div className="accent-line"/></div><div className="about-copy"><p className="lead">MechNova is where engineering ideas move off the page and into action.</p><p>Open to students from all colleges, MechNova brings teams of 1–5 together to think critically, collaborate across disciplines and approach practical engineering challenges. It&apos;s not just about having an idea — it&apos;s about understanding the constraints, defending your decisions and building a solution that makes sense.</p><p>Whether you think in mechanisms, energy systems, code or mobility, there&apos;s a place for your perspective.</p><a className="text-link" href="#tracks">FIND YOUR TRACK <ArrowUpRight size={16}/></a></div></div>
