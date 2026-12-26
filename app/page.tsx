@@ -181,7 +181,7 @@ export default function Home() {
         </div>
       </div>
       <div className="mn27-hero-model">
-        <div className="mn27-model-head"><span>MECHNOVA / ENGINEERING IN MOTION</span><span><i /> INTERACTIVE SYSTEM</span></div>
+        <div className="mn27-model-head"><span>MECHNOVA / MECHANICAL + ELECTRONIC SYSTEMS</span><span><i /> INTERACTIVE SYSTEM</span></div>
         <div className="mn27-model-canvas mn27-board-stage" onPointerMove={(e) => { if (e.buttons !== 1) return; const r=e.currentTarget.getBoundingClientRect(); setBoardTilt({x:Math.max(-24,Math.min(24,-8+((e.clientY-r.top)/r.height-.5)*-34)),y:Math.max(-28,Math.min(28,12+((e.clientX-r.left)/r.width-.5)*42))}); }} onPointerLeave={() => setBoardTilt({x:-8,y:12})}>
           <div className="mn27-board-glow" />
           <div className="mn27-board" style={{transform:`perspective(900px) rotateX(${boardTilt.x}deg) rotateY(${boardTilt.y}deg) rotateZ(-5deg)`}}>
@@ -198,8 +198,8 @@ export default function Home() {
           <span className="mn27-board-callout callout-a">01 / INPUT</span><span className="mn27-board-callout callout-b">02 / PROCESS</span><span className="mn27-board-callout callout-c">03 / OUTPUT</span>
           <span className="mn27-board-crosshair">+</span>
         </div>
-        <div className="mn27-model-readout"><span><small>SYSTEM</small><b>MODULAR</b></span><span><small>LAYERS</small><b>04 MODULES</b></span><span><small>INTERACTION</small><b>DRAG TO ROTATE</b></span></div>
-        <div className="mn27-model-foot"><span>CLICK + DRAG TO INSPECT THE SYSTEM</span><span>FIG. 001</span></div>
+        <div className="mn27-model-readout"><span><small>SYSTEM</small><b>MODULAR</b></span><span><small>LAYERS</small><b>04 MODULES</b></span><span><small>INTERACTION</small><b>DRAG TO INSPECT</b></span></div>
+        <div className="mn27-model-foot"><span>INSPECT THE ENGINEERING SYSTEM</span><span>FIG. 001</span></div>
       </div>
       <div className="mn27-hero-bottom"><span>VIT CHENNAI · TAMIL NADU</span><a href="#about">SCROLL TO EXPLORE <ArrowDown size={14} /></a><span>MN / 2027</span></div>
     </section>
