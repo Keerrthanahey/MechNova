@@ -82,6 +82,37 @@ export default function Home() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    const root = document.querySelector<HTMLElement>(".mn27");
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    if (!root || !finePointer) return;
+    const dot = root.querySelector<HTMLElement>(".mn27-cursor-dot");
+    const ring = root.querySelector<HTMLElement>(".mn27-cursor-ring");
+    if (!dot || !ring) return;
+    const move = (event: PointerEvent) => {
+      const position = `translate3d(${event.clientX}px,${event.clientY}px,0) translate(-50%,-50%)`;
+      dot.style.transform = position;
+      ring.style.transform = position;
+      dot.style.opacity = "1";
+      ring.style.opacity = "1";
+    };
+    const enter = (event: PointerEvent) => {
+      if ((event.target as HTMLElement).closest("a,button,[role='button'],input,textarea,select")) ring.classList.add("is-hover");
+      else ring.classList.remove("is-hover");
+    };
+    const leave = () => { dot.style.opacity = "0"; ring.style.opacity = "0"; };
+    window.addEventListener("pointermove", move);
+    root.addEventListener("pointerover", enter);
+    root.addEventListener("pointerout", enter);
+    root.addEventListener("pointerleave", leave);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      root.removeEventListener("pointerover", enter);
+      root.removeEventListener("pointerout", enter);
+      root.removeEventListener("pointerleave", leave);
+    };
+  }, []);
+
   async function submitEnquiry(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setFormState({ loading: true, message: "", error: false });
@@ -113,6 +144,7 @@ export default function Home() {
   const registerHref = unstopUrl || "#registration";
 
   return <main className="mn27" id="top">
+    <span className="mn27-cursor-dot" aria-hidden="true" /><span className="mn27-cursor-ring" aria-hidden="true" />
     <span className="mn27-cursor-hint" aria-hidden="true">MOVE TO EXPLORE</span>
     <a className="mn27-skip" href="#registration">SKIP TO REGISTRATION <ArrowUpRight size={13} /></a>
     <div className="mn27-ticker">
