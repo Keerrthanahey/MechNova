@@ -87,3 +87,10 @@ html{scroll-behavior:auto}
 .scene-label{color:rgba(166,190,210,.7)}
 @media(max-width:1100px){.hero-inner{width:70%;max-width:680px}}
 @media(max-width:760px){.hero-inner{width:100%;max-width:100%}.mechanical-scene{width:78vw;height:78vw;right:-30vw;top:36%;opacity:.12;transform:none}}
+
+/* Final placement override: the interactive assembly belongs to the hero backdrop only. */
+.mechanical-scene{position:absolute;right:1.5vw;top:50%;width:min(46vw,620px);height:min(46vw,620px);transform:translateY(-50%);z-index:0;opacity:.26;pointer-events:none;filter:drop-shadow(0 15px 45px rgba(77,163,255,.12));mask-image:linear-gradient(90deg,transparent 0%,black 28%,black 100%)}
+.mechanical-scene canvas{pointer-events:none!important}
+.hero-inner{position:relative;z-index:2;width:min(720px,66%);max-width:720px;pointer-events:auto}
+@media(max-width:1100px){.mechanical-scene{right:-8vw;top:50%;width:54vw;height:54vw;opacity:.18;transform:translateY(-50%)}.hero-inner{width:70%;max-width:680px}}
+@media(max-width:760px){.mechanical-scene{position:absolute;right:-30vw;top:36%;width:78vw;height:78vw;opacity:.1;transform:none;mask-image:linear-gradient(90deg,transparent 0%,black 55%)}.hero-inner{width:100%;max-width:100%}.hero h1{text-shadow:none}}
