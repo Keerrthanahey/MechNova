@@ -5,14 +5,8 @@ import {
   ArrowDown, ArrowDownRight, ArrowUpRight, Activity, CalendarDays,
   CheckCircle2, Clock3, Cog, ExternalLink, MapPin, Menu, Send,
   Users, Waves, Bot, CarFront, CircleDot, X, Zap, Cpu, Layers3,
-  Gauge, ChevronDown
+  Gauge, ChevronDown, CircuitBoard, Cpu, Radio, Cable, Lightbulb
 } from "lucide-react";
-import dynamic from "next/dynamic";
-
-const MechanicalScene = dynamic(() => import("@/components/MechanicalScene"), {
-  ssr: false,
-  loading: () => <div className="mechanical-scene scene-fallback" aria-hidden="true" />
-});
 
 const unstopUrl = process.env.NEXT_PUBLIC_UNSTOP_URL || "";
 const asmeUrl = "https://asme-vit-chennai-student-chapter.vercel.app/";
@@ -75,6 +69,7 @@ export default function Home() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [formState, setFormState] = useState({ loading: false, message: "", error: false });
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [boardTilt, setBoardTilt] = useState({ x: -8, y: 12 });
 
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".mn27");
@@ -103,6 +98,18 @@ export default function Home() {
       root.removeEventListener("pointermove",move); root.removeEventListener("pointerleave",leave); root.removeEventListener("pointerenter",enter);
       if(frame) cancelAnimationFrame(frame); dot.remove(); ring.remove();
     };
+  }, []);
+
+
+  useEffect(() => {
+    const root = document.querySelector(".mn27");
+    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const targets = root.querySelectorAll(".mn27-section-tag,.mn27-heading-row,.mn27-stage,.mn27-track,.mn27-event-board,.mn27-console,.mn27-reasons article,.mn27-faq-list article,.mn27-register-card");
+    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+      if (entry.isIntersecting) { entry.target.classList.add("mn27-revealed"); observer.unobserve(entry.target); }
+    }), { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    targets.forEach((target) => observer.observe(target));
+    return () => observer.disconnect();
   }, []);
 
   async function submitEnquiry(e: FormEvent<HTMLFormElement>) {
@@ -172,10 +179,25 @@ export default function Home() {
         </div>
       </div>
       <div className="mn27-hero-model">
-        <div className="mn27-model-head"><span>MECHNOVA / ENGINEERING IN MOTION</span><span><i /> LIVE ASSEMBLY</span></div>
-        <div className="mn27-model-canvas"><MechanicalScene /></div>
-        <div className="mn27-model-readout"><span><small>ASSEMBLY</small><b>01 / 05</b></span><span><small>MECHANISM</small><b>ROTARY SYSTEM</b></span><span><small>INTERACTION</small><b>SCROLL + POINTER</b></span></div>
-        <div className="mn27-model-foot"><span>DRAG TO INSPECT · SCROLL TO DISASSEMBLE</span><span>FIG. 001</span></div>
+        <div className="mn27-model-head"><span>MECHNOVA / ENGINEERING IN MOTION</span><span><i /> INTERACTIVE SYSTEM</span></div>
+        <div className="mn27-model-canvas mn27-board-stage" onPointerMove={(e) => { if (e.buttons !== 1) return; const r=e.currentTarget.getBoundingClientRect(); setBoardTilt({x:Math.max(-24,Math.min(24,-8+((e.clientY-r.top)/r.height-.5)*-34)),y:Math.max(-28,Math.min(28,12+((e.clientX-r.left)/r.width-.5)*42))}); }} onPointerLeave={() => setBoardTilt({x:-8,y:12})}>
+          <div className="mn27-board-glow" />
+          <div className="mn27-board" style={{transform:`perspective(900px) rotateX(${boardTilt.x}deg) rotateY(${boardTilt.y}deg) rotateZ(-5deg)`}}>
+            <div className="mn27-board-grid" />
+            <div className="mn27-board-trace trace-a" /><div className="mn27-board-trace trace-b" /><div className="mn27-board-trace trace-c" />
+            <div className="mn27-board-chip"><span>MN</span><small>CTRL / 27</small></div>
+            <div className="mn27-board-module module-one"><CircuitBoard /><small>SENSOR ARRAY</small></div>
+            <div className="mn27-board-module module-two"><Radio /><small>CONTROL</small></div>
+            <div className="mn27-board-module module-three"><Cpu /><small>PROCESSOR</small></div>
+            <div className="mn27-board-module module-four"><Cable /><small>POWER</small></div>
+            <div className="mn27-board-led led-one" /><div className="mn27-board-led led-two" /><div className="mn27-board-led led-three" />
+            <div className="mn27-board-pin pin-a" /><div className="mn27-board-pin pin-b" /><div className="mn27-board-pin pin-c" /><div className="mn27-board-pin pin-d" />
+          </div>
+          <span className="mn27-board-callout callout-a">01 / INPUT</span><span className="mn27-board-callout callout-b">02 / PROCESS</span><span className="mn27-board-callout callout-c">03 / OUTPUT</span>
+          <span className="mn27-board-crosshair">+</span>
+        </div>
+        <div className="mn27-model-readout"><span><small>SYSTEM</small><b>MODULAR</b></span><span><small>LAYERS</small><b>04 MODULES</b></span><span><small>INTERACTION</small><b>DRAG TO ROTATE</b></span></div>
+        <div className="mn27-model-foot"><span>CLICK + DRAG TO INSPECT THE SYSTEM</span><span>FIG. 001</span></div>
       </div>
       <div className="mn27-hero-bottom"><span>VIT CHENNAI · TAMIL NADU</span><a href="#about">SCROLL TO EXPLORE <ArrowDown size={14} /></a><span>MN / 2027</span></div>
     </section>
