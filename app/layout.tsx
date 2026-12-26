@@ -1,0 +1,13 @@
+import type { Metadata } from "next";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  title: "MechNova 2027 | Build. Solve. Engineer.",
+  description: "MechNova is a two-day inter-college engineering hackathon hosted by ASME VIT Chennai on 8–9 January 2027.",
+  keywords: ["MechNova", "VIT Chennai", "ASME", "Engineering Hackathon", "2027"],
+  openGraph: { title: "MechNova 2027", description: "A two-day engineering hackathon at VIT Chennai · 8–9 January 2027", type: "website" },
+};
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return <html lang="en"><body>{children}</body></html>;
+}
