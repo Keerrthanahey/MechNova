@@ -74,12 +74,13 @@ export default function Home() {
   useEffect(() => {
     const root = document.querySelector(".mn27");
     if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    root.classList.add("motion-ready");
     const targets = root.querySelectorAll(".mn27-section-tag,.mn27-heading-row,.mn27-stage,.mn27-track,.mn27-event-board,.mn27-console,.mn27-reasons article,.mn27-faq-list article,.mn27-register-card");
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (entry.isIntersecting) { entry.target.classList.add("mn27-revealed"); observer.unobserve(entry.target); }
     }), { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
     targets.forEach((target) => observer.observe(target));
-    return () => observer.disconnect();
+    return () => { observer.disconnect(); root.classList.remove("motion-ready"); };
   }, []);
 
   useEffect(() => {
