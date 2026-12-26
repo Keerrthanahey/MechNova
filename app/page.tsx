@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowDownRight, ArrowUpRight, CalendarDays, CheckCircle2, Clock3, MapPin, Menu, Send, Users, X, Zap, Activity, ExternalLink, Cog, CircleDot, Waves, Bot, CarFront } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, CalendarDays, CheckCircle2, Clock3, MapPin, Menu, Send, Users, X, Zap, Activity, ExternalLink, Cog, CircleDot, Waves, Bot, CarFront, Sun, Moon } from "lucide-react";
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 const MechanicalScene = dynamic(() => import("@/components/MechanicalScene"), { ssr: false, loading: () => <div className="mechanical-scene scene-fallback" aria-hidden="true" /> });
