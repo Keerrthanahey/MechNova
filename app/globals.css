@@ -967,3 +967,79 @@ body{background:var(--mn-bg);color:var(--mn-ink)}
  .mn27-hero-copy,.mn27-hero-model,.mn27-hero-gear,.mn27-ticker>div{animation:none!important}
  .mn27.motion-ready .mn27-section-tag,.mn27.motion-ready .mn27-heading-row,.mn27.motion-ready .mn27-stage,.mn27.motion-ready .mn27-track,.mn27.motion-ready .mn27-event-board,.mn27.motion-ready .mn27-console,.mn27.motion-ready .mn27-reasons article,.mn27.motion-ready .mn27-faq-list article,.mn27.motion-ready .mn27-register-card{opacity:1;transform:none;transition:none}
 }
+
+
+/* Makeathon-aligned type system: consistent family, scale and spacing */
+.mn27{
+  font-family:'DM Sans',Arial,sans-serif;
+  font-size:16px;
+  line-height:1.65;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+}
+.mn27 :is(h1,h2,h3,h4,.mn27-date strong,.mn27-stats strong,.mn27-countdown strong){
+  font-family:'Barlow Condensed','Arial Narrow',sans-serif!important;
+  font-weight:800;
+  letter-spacing:-.018em!important;
+  line-height:1.02!important;
+}
+.mn27 .mn27-hero h1{
+  font-size:clamp(76px,8.2vw,122px)!important;
+  line-height:.91!important;
+  letter-spacing:-.025em!important;
+  font-weight:900!important;
+}
+.mn27 :is(.mn27-about h2,.mn27-heading-row h2,.mn27-proof h2,.mn27-next h2,.mn27-register-layout h2,.mn27-contact h2,.mn27-event h2,.mn27-why h2,.mn27-works-layout h2){
+  font-size:clamp(54px,6vw,82px)!important;
+  line-height:.98!important;
+  letter-spacing:-.02em!important;
+}
+.mn27 :is(.mn27-stage h3,.mn27-track-main h3,.mn27-reasons h3,.mn27-register-card h3,.archive-card b){
+  font-size:clamp(23px,2.1vw,29px)!important;
+  line-height:1.12!important;
+  letter-spacing:0!important;
+}
+.mn27 :is(p,.mn27-heading-row>p,.mn27-about-copy p,.mn27-code-copy>p:not(.mn27-overline),.mn27-proof-copy>p:not(.mn27-overline),.mn27-next-grid>div:first-child>p:not(.mn27-overline),.mn27-contact-copy>p:not(.mn27-overline),.mn27-works-layout>div:first-child>p:last-child,.mn27-stage>p,.mn27-track-main p,.mn27-reasons p,.mn27-register-card>p,.mn27-faq-list article>p){
+  font-size:15px!important;
+  line-height:1.8!important;
+}
+.mn27 :is(.mn27-kicker,.mn27-hero-label,.mn27-section-tag,.mn27-overline,.mn27-stage-top,.mn27-model-head,.mn27-model-foot){
+  font-size:10px!important;
+  line-height:1.4!important;
+  letter-spacing:.14em!important;
+}
+.mn27 :is(.mn27-navlinks a,.mn27-chapter,.mn27-register,.mn27-btn){
+  font-size:11px!important;
+  line-height:1.2!important;
+}
+.mn27 :is(.mn27-hero-data b,.mn27-event-facts b,.mn27-status-row>span,.mn27-status-row>b){
+  font-size:12px!important;
+}
+.mn27 :is(.mn27-hero-data small,.mn27-event-facts small,.mn27-track-detail small,.mn27-register-foot small){
+  font-size:10px!important;
+}
+.mn27 .mn27-hero-desc{font-size:16px!important;line-height:1.8!important}
+.mn27 .mn27-track{min-height:126px}
+.mn27 .mn27-track-main h3{font-size:25px!important}
+.mn27 .mn27-track-detail p{font-size:14px!important;line-height:1.7!important}
+.mn27 .mn27-faq-list article>button b{font-size:16px!important}
+.mn27 .mn27-faq-list article>button{min-height:78px}
+.mn27 .mn27-hero-visual-copy strong{
+  font-family:'Barlow Condensed','Arial Narrow',sans-serif!important;
+  font-size:clamp(48px,5vw,70px)!important;
+  line-height:.98!important;
+  letter-spacing:-.015em!important;
+}
+.mn27 .mn27-hero-visual-copy small{font-size:10px!important;line-height:1.7!important}
+.mn27 .mn27-ticker>div{font-size:10px!important}
+.mn27 .mn27-countdown span,.mn27 .mn27-count-cell span{font-size:10px!important}
+@media(max-width:900px){
+ .mn27 .mn27-hero h1{font-size:clamp(66px,10vw,96px)!important}
+ .mn27 :is(.mn27-about h2,.mn27-heading-row h2,.mn27-proof h2,.mn27-next h2,.mn27-register-layout h2,.mn27-contact h2,.mn27-event h2,.mn27-why h2,.mn27-works-layout h2){font-size:clamp(50px,8vw,70px)!important}
+}
+@media(max-width:620px){
+ .mn27 .mn27-hero h1{font-size:clamp(52px,13vw,76px)!important;line-height:.98!important}
+ .mn27 :is(.mn27-about h2,.mn27-heading-row h2,.mn27-proof h2,.mn27-next h2,.mn27-register-layout h2,.mn27-contact h2,.mn27-event h2,.mn27-why h2,.mn27-works-layout h2){font-size:clamp(42px,10vw,58px)!important}
+ .mn27 :is(p,.mn27-heading-row>p,.mn27-about-copy p,.mn27-stage>p,.mn27-track-main p,.mn27-reasons p,.mn27-register-card>p,.mn27-faq-list article>p){font-size:14px!important}
+ .mn27 .mn27-hero-desc{font-size:15px!important}
+}
