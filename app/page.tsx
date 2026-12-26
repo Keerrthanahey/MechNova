@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowDownRight, ArrowUpRight, CalendarDays, CheckCircle2, Clock3, MapPin, Menu, Send, Users, X, Zap } from "lucide-react";
 
 const unstopUrl = process.env.NEXT_PUBLIC_UNSTOP_URL || "";
@@ -49,7 +49,7 @@ export default function Home() {
   const [formState, setFormState] = useState({ loading: false, message: "", error: false });
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
-  async function submitEnquiry(e: React.FormEvent<HTMLFormElement>) {
+  async function submitEnquiry(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setFormState({ loading: true, message: "", error: false });
     try {
