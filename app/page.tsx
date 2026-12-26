@@ -152,8 +152,7 @@ export default function Home() {
 
     <header className="mn27-nav">
       <a className="mn27-brand" href="#top" aria-label="MechNova home">
-        <span className="mn27-brand-mark">M<span>.</span></span>
-        <span>MECHNOVA<small>ASME · VIT CHENNAI</small></span>
+        <img src="/mechnova-logo.svg" alt="MechNova — ASME VIT Chennai" />
       </a>
       <nav className="mn27-navlinks">{nav}</nav>
       <div className="mn27-navactions">
@@ -366,7 +365,7 @@ export default function Home() {
     </div>}
 
     <footer className="mn27-footer">
-      <a className="mn27-brand" href="#top"><span className="mn27-brand-mark">M<span>.</span></span><span>MECHNOVA<small>ASME · VIT CHENNAI</small></span></a>
+      <a className="mn27-brand" href="#top" aria-label="MechNova home"><img src="/mechnova-logo.svg" alt="MechNova — ASME VIT Chennai" /></a>
       <p>THINK IT. ENGINEER IT. MAKE IT WORK.</p>
       <div><a href={asmeUrl} target="_blank" rel="noreferrer">ASME VIT CHENNAI <ExternalLink size={12} /></a><a href="#top">BACK TO TOP <ArrowUpRight size={12} /></a></div>
       <small>© 2027 MECHNOVA · VIT CHENNAI</small>
