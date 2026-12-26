@@ -69,38 +69,7 @@ export default function Home() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [formState, setFormState] = useState({ loading: false, message: "", error: false });
   const [openFaq, setOpenFaq] = useState<number | null>(0);
-  const [boardTilt, setBoardTilt] = useState({ x: -8, y: 12 });
   const [selectedTrack, setSelectedTrack] = useState<string | null>(null);
-
-  useEffect(() => {
-    const root = document.querySelector<HTMLElement>(".mn27");
-    if (!root || window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const dot = document.createElement("span");
-    const ring = document.createElement("span");
-    dot.className = "mn27-cursor-dot";
-    ring.className = "mn27-cursor-ring";
-    root.append(dot, ring);
-    let frame = 0, x = -100, y = -100, rx = -100, ry = -100;
-    const move = (event: PointerEvent) => {
-      const bounds = root.getBoundingClientRect();
-      x = event.clientX - bounds.left; y = event.clientY - bounds.top;
-      dot.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
-      if (!frame) frame = requestAnimationFrame(function animate() {
-        rx += (x-rx)*.22; ry += (y-ry)*.22;
-        ring.style.transform = `translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;
-        if (Math.abs(x-rx)+Math.abs(y-ry)>.2) frame=requestAnimationFrame(animate); else frame=0;
-      });
-      ring.classList.toggle("is-hover", Boolean((event.target as HTMLElement | null)?.closest("a,button,input,textarea,.mn27-track,.mn27-stage")));
-    };
-    const leave = () => { dot.style.opacity="0"; ring.style.opacity="0"; };
-    const enter = () => { dot.style.opacity="1"; ring.style.opacity="1"; };
-    root.addEventListener("pointermove",move); root.addEventListener("pointerleave",leave); root.addEventListener("pointerenter",enter);
-    return () => {
-      root.removeEventListener("pointermove",move); root.removeEventListener("pointerleave",leave); root.removeEventListener("pointerenter",enter);
-      if(frame) cancelAnimationFrame(frame); dot.remove(); ring.remove();
-    };
-  }, []);
-
 
   useEffect(() => {
     const root = document.querySelector(".mn27");
@@ -180,26 +149,20 @@ export default function Home() {
           <div><Clock3 /><span><b>9 AM—4 PM</b><small>BOTH DAYS</small></span></div>
         </div>
       </div>
-      <div className="mn27-hero-model">
-        <div className="mn27-model-head"><span>MECHNOVA / MECHANICAL + ELECTRONIC SYSTEMS</span><span><i /> INTERACTIVE SYSTEM</span></div>
-        <div className="mn27-model-canvas mn27-board-stage" onPointerMove={(e) => { if (e.buttons !== 1) return; const r=e.currentTarget.getBoundingClientRect(); setBoardTilt({x:Math.max(-24,Math.min(24,-8+((e.clientY-r.top)/r.height-.5)*-34)),y:Math.max(-28,Math.min(28,12+((e.clientX-r.left)/r.width-.5)*42))}); }} onPointerLeave={() => setBoardTilt({x:-8,y:12})}>
-          <div className="mn27-board-glow" />
-          <div className="mn27-board" style={{transform:`perspective(900px) rotateX(${boardTilt.x}deg) rotateY(${boardTilt.y}deg) rotateZ(-5deg)`}}>
-            <div className="mn27-board-grid" />
-            <div className="mn27-board-trace trace-a" /><div className="mn27-board-trace trace-b" /><div className="mn27-board-trace trace-c" />
-            <div className="mn27-board-chip"><span>MN</span><small>CTRL / 27</small></div>
-            <div className="mn27-board-module module-one"><CircuitBoard /><small>SENSOR ARRAY</small></div>
-            <div className="mn27-board-module module-two"><Radio /><small>CONTROL</small></div>
-            <div className="mn27-board-module module-three"><Cpu /><small>PROCESSOR</small></div>
-            <div className="mn27-board-module module-four"><Cable /><small>POWER</small></div>
-            <div className="mn27-board-led led-one" /><div className="mn27-board-led led-two" /><div className="mn27-board-led led-three" />
-            <div className="mn27-board-pin pin-a" /><div className="mn27-board-pin pin-b" /><div className="mn27-board-pin pin-c" /><div className="mn27-board-pin pin-d" />
+      <div className="mn27-hero-model mn27-hero-editorial">
+        <div className="mn27-model-head"><span>MECHNOVA / ENGINEERING FIELDS</span><span>01 — 05</span></div>
+        <div className="mn27-hero-visual">
+          <span className="mn27-hero-visual-index">FIG. 001 / ENGINEERING, APPLIED</span>
+          <div className="mn27-hero-gear"><Cog strokeWidth={1} /></div>
+          <div className="mn27-hero-visual-copy">
+            <span>IDEA → DESIGN → SOLUTION</span>
+            <strong>BUILT ON<br /><em>ENGINEERING.</em></strong>
+            <small>MECHANICAL SYSTEMS · ENERGY · MATERIALS · AUTOMATION · MOBILITY</small>
           </div>
-          <span className="mn27-board-callout callout-a">01 / INPUT</span><span className="mn27-board-callout callout-b">02 / PROCESS</span><span className="mn27-board-callout callout-c">03 / OUTPUT</span>
-          <span className="mn27-board-crosshair">+</span>
+          <div className="mn27-hero-visual-rule" />
+          <div className="mn27-hero-track-index"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span></div>
         </div>
-        <div className="mn27-model-readout"><span><small>SYSTEM</small><b>MODULAR</b></span><span><small>LAYERS</small><b>04 MODULES</b></span><span><small>INTERACTION</small><b>DRAG TO INSPECT</b></span></div>
-        <div className="mn27-model-foot"><span>INSPECT THE ENGINEERING SYSTEM</span><span>FIG. 001</span></div>
+        <div className="mn27-model-foot"><span>FIVE DOMAINS. ONE ENGINEERING MINDSET.</span><span>MN / 2027</span></div>
       </div>
       <div className="mn27-hero-bottom"><span>VIT CHENNAI · TAMIL NADU</span><a href="#about">SCROLL TO EXPLORE <ArrowDown size={14} /></a><span>MN / 2027</span></div>
     </section>
