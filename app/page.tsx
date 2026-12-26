@@ -1,59 +1,286 @@
 "use client";
+
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowDown, ArrowDownRight, ArrowUpRight, Activity, CalendarDays, CheckCircle2, Clock3, Cog, ExternalLink, MapPin, Menu, Send, Users, Waves, Bot, CarFront, CircleDot, X, Zap } from "lucide-react";
+import {
+  ArrowDown, ArrowDownRight, ArrowUpRight, Activity, CalendarDays,
+  CheckCircle2, Clock3, Cog, ExternalLink, MapPin, Menu, Send,
+  Users, Waves, Bot, CarFront, CircleDot, X, Zap, Cpu, Layers3,
+  Gauge, CircuitBoard, MoveUpRight, ChevronDown
+} from "lucide-react";
 import dynamic from "next/dynamic";
-const MechanicalScene = dynamic(() => import("@/components/MechanicalScene"), { ssr: false, loading: () => <div className="mechanical-scene scene-fallback" aria-hidden="true" /> });
+
+const MechanicalScene = dynamic(() => import("@/components/MechanicalScene"), {
+  ssr: false,
+  loading: () => <div className="mechanical-scene scene-fallback" aria-hidden="true" />
+});
+
 const unstopUrl = process.env.NEXT_PUBLIC_UNSTOP_URL || "";
 const asmeUrl = "https://asme-vit-chennai-student-chapter.vercel.app/";
+
 const tracks = [
-{n:"01",title:"Machine Design & Mechanisms",short:"DESIGN",desc:"Reimagine mechanisms, machine elements and practical product design.",detail:"From motion and mechanisms to components, structures and product thinking.",icon:Cog},
-{n:"02",title:"Thermal & Energy Systems",short:"THERMAL",desc:"Explore heat transfer, energy conversion and system efficiency.",detail:"Bring thermodynamics, fluid flow and energy systems into the solution.",icon:CircleDot},
-{n:"03",title:"Sustainable Energy & Materials",short:"SUSTAINABILITY",desc:"Develop cleaner energy ideas and rethink how materials are used.",detail:"Think resource efficiency, responsible materials and a lower-impact future.",icon:Waves},
-{n:"04",title:"Robotics & Automation",short:"ROBOTICS",desc:"Create systems that sense, decide and act in the physical world.",detail:"Connect mechanisms, electronics, control and intelligent automation.",icon:Bot},
-{n:"05",title:"Automobile Innovation",short:"MOBILITY",desc:"Engineer better mobility through performance, safety and usability.",detail:"Challenge the way vehicles move, perform and serve their users.",icon:CarFront}
+  { n: "01", title: "Machine Design & Mechanisms", short: "DESIGN", desc: "Reimagine mechanisms, machine elements and practical product design.", detail: "Motion, mechanisms, components, structures and product thinking.", icon: Cog },
+  { n: "02", title: "Thermal & Energy Systems", short: "THERMAL", desc: "Explore heat transfer, energy conversion and system efficiency.", detail: "Thermodynamics, fluid flow and energy systems.", icon: CircleDot },
+  { n: "03", title: "Sustainable Energy & Materials", short: "SUSTAINABILITY", desc: "Develop cleaner energy ideas and rethink how materials are used.", detail: "Resource efficiency, responsible materials and lower-impact solutions.", icon: Waves },
+  { n: "04", title: "Robotics & Automation", short: "ROBOTICS", desc: "Create systems that sense, decide and act in the physical world.", detail: "Mechanisms, electronics, control and intelligent automation.", icon: Bot },
+  { n: "05", title: "Automobile Innovation", short: "MOBILITY", desc: "Engineer better mobility through performance, safety and usability.", detail: "Vehicle systems, performance, safety and user experience.", icon: CarFront }
 ];
+
 const stages = [
-{n:"01",label:"THE BRIEF",title:"Understand the problem.",desc:"Start with the challenge. Identify the need, define the problem and decide what a successful solution must achieve.",output:"PROBLEM DEFINITION"},
-{n:"02",label:"THE ENGINEERING",title:"Make the idea work.",desc:"Explore concepts, compare approaches and account for constraints. Give your idea a technical foundation.",output:"CONCEPT + CONSTRAINT ANALYSIS"},
-{n:"03",label:"THE REVIEW",title:"Show the reasoning.",desc:"Present your solution, explain the decisions behind it and respond to questions from the evaluation panel.",output:"FINAL PRESENTATION"}
+  { n: "01", title: "Break it down.", label: "UNDERSTAND", desc: "Read the brief, identify the real need and define what a successful solution must achieve.", output: "PROBLEM DEFINITION", icon: Layers3 },
+  { n: "02", title: "Work through it.", label: "ENGINEER", desc: "Explore concepts, compare approaches and account for technical and practical constraints.", output: "CONCEPT + CONSTRAINT ANALYSIS", icon: Cpu },
+  { n: "03", title: "Make the case.", label: "PRESENT", desc: "Communicate your solution, explain the engineering decisions and respond to the review panel.", output: "FINAL PRESENTATION", icon: Gauge }
 ];
+
+const reasons = [
+  ["01", "A real engineering brief", "Start with a challenge and learn to turn an open-ended problem into a clear direction."],
+  ["02", "Different minds, one solution", "Work with people who bring different skills, disciplines and ways of looking at a problem."],
+  ["03", "Decisions with constraints", "Think about feasibility, trade-offs, materials, performance and the details that make ideas work."],
+  ["04", "Explain your engineering", "Build confidence in presenting your process, defending your choices and communicating clearly."]
+];
+
 const faqs = [
-["When is MechNova?","MechNova takes place on 8 and 9 January 2027."],
-["Where will the event be held?","MechNova is hosted at VIT Chennai. Day 1 is at the AB3 Gallery Classrooms and Day 2 is at Kamaraj Auditorium."],
-["Who can participate?","Students from all colleges can participate. Teams may have 1–5 members."],
-["What are the event timings?","The event runs from 9:00 AM to 4:00 PM on both days. There is no overnight stay."],
-["What are the five tracks?","Machine Design & Mechanisms; Thermal & Energy Systems; Sustainable Energy & Materials; Robotics & Automation; and Automobile Innovation."],
-["How do I register?","Registration and official submission instructions will be shared through the MechNova Unstop event page. Use the registration link on this page when it is available."],
-["Can an organisation partner with MechNova?","Yes. We welcome support through sponsorship, technical resources, goodies, vouchers, mentoring, judging and other collaborations. Send us an enquiry below."]
+  ["When is MechNova?", "MechNova takes place on 8 and 9 January 2027."],
+  ["Where will the event be held?", "MechNova is hosted at VIT Chennai. Day 1 is at the AB3 Gallery Classrooms and Day 2 is at Kamaraj Auditorium."],
+  ["Who can participate?", "Students from all colleges can participate. Teams may have 1–5 members."],
+  ["What are the event timings?", "The event runs from 9:00 AM to 4:00 PM on both days. There is no overnight stay."],
+  ["What are the five tracks?", "Machine Design & Mechanisms; Thermal & Energy Systems; Sustainable Energy & Materials; Robotics & Automation; and Automobile Innovation."],
+  ["How do I register?", "Registration and official submission instructions will be shared through the MechNova Unstop event page. Use the registration link on this page when it is available."],
+  ["Can an organisation partner with MechNova?", "Yes. We welcome support through sponsorship, technical resources, goodies, vouchers, mentoring, judging and other collaborations. Send us an enquiry below."]
 ];
-function Countdown(){
-const [left,setLeft]=useState({days:0,hours:0,minutes:0,seconds:0});
-useEffect(()=>{const target=new Date("2027-01-08T09:00:00+05:30").getTime();const tick=()=>{const d=Math.max(0,target-Date.now());setLeft({days:Math.floor(d/86400000),hours:Math.floor(d/3600000)%24,minutes:Math.floor(d/60000)%60,seconds:Math.floor(d/1000)%60});};tick();const timer=window.setInterval(tick,1000);return()=>window.clearInterval(timer);},[]);
-return <div className="countdown" aria-label="Countdown to MechNova">{Object.entries(left).map(([k,v])=><div className="countdown-unit" key={k}><strong>{String(v).padStart(2,"0")}</strong><span>{k}</span></div>)}</div>;
+
+function Countdown() {
+  const [left, setLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  useEffect(() => {
+    const target = new Date("2027-01-08T09:00:00+05:30").getTime();
+    const tick = () => {
+      const d = Math.max(0, target - Date.now());
+      setLeft({
+        days: Math.floor(d / 86400000),
+        hours: Math.floor(d / 3600000) % 24,
+        minutes: Math.floor(d / 60000) % 60,
+        seconds: Math.floor(d / 1000) % 60
+      });
+    };
+    tick();
+    const timer = window.setInterval(tick, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+  return <div className="mn27-countdown" aria-label="Countdown to MechNova">
+    {Object.entries(left).map(([k, v]) => <div key={k}><strong>{String(v).padStart(2, "0")}</strong><span>{k}</span></div>)}
+  </div>;
 }
-export default function Home(){
-const [menuOpen,setMenuOpen]=useState(false);
-const [form,setForm]=useState({name:"",email:"",message:""});
-const [formState,setFormState]=useState({loading:false,message:"",error:false});
-const [openFaq,setOpenFaq]=useState<number|null>(0);
-async function submitEnquiry(e:FormEvent<HTMLFormElement>){e.preventDefault();setFormState({loading:true,message:"",error:false});try{const response=await fetch("/api/contact",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(form)});const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to send your enquiry.");setForm({name:"",email:"",message:""});setFormState({loading:false,message:data.message||"Enquiry sent.",error:false});}catch(error){setFormState({loading:false,message:error instanceof Error?error.message:"Something went wrong.",error:true});}}
-const nav=<><a href="#about" onClick={()=>setMenuOpen(false)}>About</a><a href="#build" onClick={()=>setMenuOpen(false)}>The build</a><a href="#tracks" onClick={()=>setMenuOpen(false)}>Tracks</a><a href="#event" onClick={()=>setMenuOpen(false)}>Event details</a><a href="#faq" onClick={()=>setMenuOpen(false)}>FAQ</a></>;
-const registerHref=unstopUrl?"/register":"#registration";
-return <main id="top">
-<div className="topline"><span><i className="status-dot"/> NEW YEAR EDITION</span><span>08—09 JAN 2027 <b>·</b> VIT CHENNAI</span><a href="#contact">PARTNER ENQUIRIES <ArrowUpRight size={12}/></a></div>
-<header className="site-nav"><a className="wordmark" href="#top" aria-label="MechNova home"><span className="wordmark-symbol">M<span>.</span></span><span className="wordmark-type">MECHNOVA<small>ASME · VIT CHENNAI</small></span></a><nav className="nav-links">{nav}</nav><div className="nav-right"><a className="nav-chapter" href={asmeUrl} target="_blank" rel="noreferrer">ASME CHAPTER <ExternalLink size={12}/></a><a className="nav-register" href={registerHref}>REGISTER <ArrowUpRight size={15}/></a></div><button className="mobile-menu" onClick={()=>setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen?<X/>:<Menu/>}</button></header>
-{menuOpen&&<nav className="mobile-nav">{nav}<a href={registerHref}>Register now <ArrowUpRight size={14}/></a><a href={asmeUrl} target="_blank" rel="noreferrer">ASME Chapter <ExternalLink size={12}/></a></nav>}
-<section className="hero"><div className="hero-grid"/><div className="hero-watermark">MN<span>27</span></div><MechanicalScene/><div className="hero-copy"><div className="eyebrow"><span className="eyebrow-line"/> ASME VIT CHENNAI PRESENTS <span className="eyebrow-year">/ 2027</span></div><p className="hero-overline">THE ENGINEERING HACKATHON · NEW YEAR EDITION</p><h1>THINK IT.<br/><em>ENGINEER</em> IT.<br/>MAKE IT <span>WORK.</span></h1><p className="hero-intro">A hands-on engineering challenge for curious minds. Take on a real problem, work through the constraints and turn your thinking into a solution worth presenting.</p><div className="hero-actions"><a className="button button-solid" href={registerHref}>TAKE PART <ArrowUpRight size={16}/></a><a className="button button-line" href="#tracks">EXPLORE THE TRACKS <ArrowDownRight size={16}/></a></div><div className="hero-meta"><div><CalendarDays/><span><b>08—09 JAN 2027</b><small>DATES</small></span></div><div><MapPin/><span><b>VIT CHENNAI</b><small>VENUE</small></span></div><div><Clock3/><span><b>9 AM—4 PM</b><small>BOTH DAYS</small></span></div></div></div>
-<aside className="hero-object"><div className="object-top"><span>MECHNOVA / 2027</span><span className="object-status"><i/> OPEN FOR IDEAS</span></div><div className="object-stage"><div className="object-grid"/><div className="object-orbit orbit-outer"/><div className="object-orbit orbit-inner"/><div className="object-cross cross-one">+</div><div className="object-cross cross-two">+</div><div className="object-mark">M<span>.</span></div><span className="object-label label-left">DESIGN</span><span className="object-label label-right">ANALYSE</span><span className="object-coord">FIG. 001 / ENGINEERING IN MOTION</span></div><div className="object-specs"><div><small>TRACKS</small><b>05</b></div><div><small>TEAM SIZE</small><b>1—5</b></div><div><small>FORMAT</small><b>HYBRID</b></div></div><div className="object-bottom"><span>BUILD / SOLVE / ENGINEER</span><span>MN—027</span></div></aside><a className="scroll-cue" href="#about"><span>SCROLL TO EXPLORE</span><ArrowDown size={14}/></a></section>
-<section className="ticker"><div>ENGINEERING THINKING <b>✳</b> FIVE TECHNICAL TRACKS <b>✳</b> OPEN TO ALL COLLEGES <b>✳</b> TEAMS OF 1—5 <b>✳</b> 08—09 JANUARY 2027 <b>✳</b> ENGINEERING THINKING <b>✳</b> FIVE TECHNICAL TRACKS <b>✳</b> OPEN TO ALL COLLEGES <b>✳</b> TEAMS OF 1—5 <b>✳</b> 08—09 JANUARY 2027 <b>✳</b></div></section>
-<section className="intro-section section-wrap" id="about"><div className="section-index">01 <span>/ ABOUT MECHNOVA</span></div><div className="intro-layout"><div><p className="micro-label">MORE THAN AN IDEA SPRINT</p><h2>ENGINEERING<br/>IS WHAT HAPPENS<br/><em>AFTER THE IDEA.</em></h2></div><div className="intro-text"><p className="intro-lead">MechNova brings engineering out of the notebook and into the room.</p><p>Hosted by the ASME VIT Chennai Student Section, MechNova invites students from all colleges to approach practical challenges with curiosity, technical reasoning and collaboration. It is a space to question assumptions, compare possibilities and make a convincing case for your solution.</p><p>Bring your perspective. Work across disciplines. Leave with a sharper way of thinking.</p><a className="text-arrow" href="#build">HOW THE CHALLENGE WORKS <ArrowUpRight size={15}/></a></div></div><div className="quick-facts"><div><strong>05</strong><span>ENGINEERING TRACKS</span></div><div><strong>01—05</strong><span>MEMBERS PER TEAM</span></div><div><strong>02</strong><span>EVENT DAYS</span></div><div><strong>ALL</strong><span>COLLEGES WELCOME</span></div></div></section>
-<section className="build-section" id="build"><div className="section-wrap"><div className="section-index">02 <span>/ THE BUILD</span></div><div className="section-heading"><div><p className="micro-label">FROM CHALLENGE TO CLARITY</p><h2>EVERY SOLUTION<br/>STARTS WITH <em>WHY.</em></h2></div><p>Good engineering is more than a clever concept. It is a chain of decisions, trade-offs and reasoning that holds together.</p></div><div className="build-steps">{stages.map((s,i)=><article className="build-step" key={s.n}><div className="step-top"><span>{s.n} / 03</span><span>{s.label}</span></div><div className="step-graphic"><div className={"step-geometry geometry-"+(i+1)}><i/><i/><i/><b>{s.n}</b></div></div><h3>{s.title}</h3><p>{s.desc}</p><div className="step-output"><span>EXPECTED OUTPUT</span><b>{s.output}</b></div></article>)}</div><div className="build-note"><span>THE MECHNOVA APPROACH</span><p>DEFINE THE PROBLEM <b>→</b> UNDERSTAND THE CONSTRAINTS <b>→</b> PRESENT THE SOLUTION</p></div></div></section>
-<section className="tracks-section section-wrap" id="tracks"><div className="section-index">03 <span>/ TECHNICAL DOMAINS</span></div><div className="section-heading"><div><p className="micro-label">FIND YOUR STARTING POINT</p><h2>FIVE TRACKS.<br/><em>ONE ENGINEERING MINDSET.</em></h2></div><p>Pick the field that interests you. Then bring an open mind to the problem in front of you.</p></div><div className="track-list">{tracks.map(t=><article className="track-row" key={t.n}><span className="track-number">{t.n}</span><div className="track-icon"><t.icon size={25} strokeWidth={1.5}/></div><div className="track-name"><h3>{t.title}</h3><p>{t.desc}</p></div><div className="track-detail"><span>{t.short}</span><p>{t.detail}</p></div><ArrowUpRight className="track-arrow" size={19}/></article>)}</div></section>
-<section className="event-section" id="event"><div className="event-left"><div className="section-index">04 <span>/ EVENT INFORMATION</span></div><p className="micro-label">SAVE THE DATES</p><h2>TWO DAYS.<br/><em>NEW WAYS</em><br/>TO THINK.</h2><p className="event-description">Join us at VIT Chennai for two days of problem-solving, engineering discussions and ideas shaped by constraints.</p><a className="button button-solid" href={registerHref}>REGISTRATION DETAILS <ArrowUpRight size={16}/></a></div><div className="event-board"><div className="board-header"><span>MECHNOVA / EVENT CARD</span><span>2027 · CHENNAI</span></div><div className="date-display"><span>JAN</span><strong>08<span>—</span>09</strong><b>2027</b></div><div className="event-facts"><div><CalendarDays/><span><small>WHEN</small><b>8—9 JANUARY 2027</b></span></div><div><Clock3/><span><small>TIME</small><b>9:00 AM — 4:00 PM · BOTH DAYS</b></span></div><div><MapPin/><span><small>DAY 1</small><b>AB3 GALLERY CLASSROOMS</b></span></div><div><MapPin/><span><small>DAY 2</small><b>KAMARAJ AUDITORIUM</b></span></div><div><Users/><span><small>ELIGIBILITY</small><b>ALL COLLEGES · TEAMS OF 1—5</b></span></div><div><Zap/><span><small>FORMAT</small><b>HYBRID · NO OVERNIGHT STAY</b></span></div></div><div className="board-footer"><span>HOSTED BY ASME VIT CHENNAI STUDENT SECTION</span><span>MN / 027</span></div></div></section>
-<section className="why-section section-wrap"><div className="section-index">05 <span>/ WHY MECHNOVA</span></div><div className="section-heading"><div><p className="micro-label">MAKE THE TIME COUNT</p><h2>LEARN BY<br/><em>WORKING THROUGH IT.</em></h2></div><p>MechNova is designed around the process of engineering: asking better questions, testing assumptions and communicating decisions.</p></div><div className="why-grid"><article><span>01</span><h3>Think beyond the obvious.</h3><p>Translate a broad challenge into a clear problem worth solving.</p></article><article><span>02</span><h3>Work across disciplines.</h3><p>Bring different skills and perspectives together around one shared goal.</p></article><article><span>03</span><h3>Reason through constraints.</h3><p>Consider feasibility, trade-offs and the realities behind an idea.</p></article><article><span>04</span><h3>Communicate with clarity.</h3><p>Explain what you designed, why you chose it and how it could work.</p></article></div></section>
-<section className="registration-section" id="registration"><div className="registration-inner"><div className="section-index">06 <span>/ PARTICIPATION</span></div><div className="registration-content"><div><p className="micro-label">YOUR IDEA HAS A PLACE HERE</p><h2>READY TO<br/><em>GET TO WORK?</em></h2><p>Bring a team of 1–5, choose the engineering domain that interests you and get ready to work through a real challenge.</p><a className="button button-solid" href={unstopUrl||"#registration"}>{unstopUrl?"REGISTER ON UNSTOP":"UNSTOP LINK COMING SOON"} <ArrowUpRight size={16}/></a></div><div className="registration-card"><div className="registration-card-top"><Users/><span>PARTICIPANT INFORMATION</span></div><h3>Make your next idea count.</h3><p>Registration, eligibility and official submission instructions will be maintained on the MechNova Unstop event page.</p><div className="registration-status"><i className={unstopUrl?"is-ready":""}/>{unstopUrl?"REGISTRATION LINK CONNECTED":"OFFICIAL LINK TO BE ANNOUNCED"}</div><div className="privacy-note"><Activity size={16}/><span><b>PARTICIPANT DATA</b><small>Registration totals will be displayed only after the Unstop organiser data connection is configured. Participant details remain restricted to authorised organisers.</small></span></div></div></div></div></section>
-<section className="faq-section section-wrap" id="faq"><div className="section-index">07 <span>/ FREQUENTLY ASKED</span></div><div className="section-heading"><div><p className="micro-label">GOOD TO KNOW</p><h2>QUESTIONS,<br/><em>ANSWERED.</em></h2></div><p>Still deciding? Here are the details that will help you plan.</p></div><div className="faq-list">{faqs.map(([q,a],i)=><article className={openFaq===i?"faq-item is-open":"faq-item"} key={q}><button onClick={()=>setOpenFaq(openFaq===i?null:i)} aria-expanded={openFaq===i}><span>{String(i+1).padStart(2,"0")}</span><b>{q}</b><i>{openFaq===i?"−":"+"}</i></button>{openFaq===i&&<p>{a}</p>}</article>)}</div></section>
-<section className="contact-section" id="contact"><div className="contact-copy"><div className="section-index">08 <span>/ GET INVOLVED</span></div><p className="micro-label">PARTNER · MENTOR · JUDGE</p><h2>BUILD THE<br/><em>NEXT THING.</em></h2><p>Interested in supporting MechNova through sponsorship, mentoring, judging or technical collaboration? We would like to hear from you.</p><a className="contact-mail" href="mailto:asme.vitc@gmail.com">CONTACT THE ORGANISING TEAM <ArrowUpRight size={15}/></a><div className="chapter-lockup"><span>A</span><b>ASME VIT CHENNAI<small>STUDENT SECTION</small></b></div></div><form className="contact-form" onSubmit={submitEnquiry}><div className="form-heading"><span>PARTNER ENQUIRY</span><span>MN / CONTACT</span></div><label>Your name<input required maxLength={100} value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Name"/></label><label>Email address<input required type="email" maxLength={254} value={form.email} onChange={e=>setForm({...form,email:e.target.value})} placeholder="you@example.com"/></label><label>How would you like to collaborate?<textarea required maxLength={3000} rows={4} value={form.message} onChange={e=>setForm({...form,message:e.target.value})} placeholder="Tell us about your organisation or idea..."/></label><button className="button button-solid" disabled={formState.loading}>{formState.loading?"SENDING...":"SEND ENQUIRY"} <Send size={15}/></button>{formState.message&&<p className={formState.error?"form-message error":"form-message"}>{formState.error?null:<CheckCircle2 size={15}/>} {formState.message}</p>}</form></section>
-<footer className="site-footer"><a className="wordmark" href="#top"><span className="wordmark-symbol">M<span>.</span></span><span className="wordmark-type">MECHNOVA<small>ASME · VIT CHENNAI</small></span></a><div className="footer-tagline">THINK IT. ENGINEER IT. MAKE IT WORK.</div><div className="footer-links"><a href={asmeUrl} target="_blank" rel="noreferrer">ASME VIT CHENNAI <ExternalLink size={12}/></a><a href="#top">BACK TO TOP <ArrowUpRight size={12}/></a></div><small>© 2027 MECHNOVA · VIT CHENNAI</small></footer>
-</main>;
+
+export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [formState, setFormState] = useState({ loading: false, message: "", error: false });
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
+
+  async function submitEnquiry(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    setFormState({ loading: true, message: "", error: false });
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form)
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "Unable to send your enquiry.");
+      setForm({ name: "", email: "", message: "" });
+      setFormState({ loading: false, message: data.message || "Enquiry sent.", error: false });
+    } catch (error) {
+      setFormState({ loading: false, message: error instanceof Error ? error.message : "Something went wrong.", error: true });
+    }
+  }
+
+  const nav = <>
+    <a href="#about" onClick={() => setMenuOpen(false)}>ABOUT</a>
+    <a href="#build" onClick={() => setMenuOpen(false)}>THE BUILD</a>
+    <a href="#tracks" onClick={() => setMenuOpen(false)}>TRACKS</a>
+    <a href="#event" onClick={() => setMenuOpen(false)}>EVENT</a>
+    <a href="#why" onClick={() => setMenuOpen(false)}>WHY MECHNOVA</a>
+    <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
+  </>;
+  const registerHref = unstopUrl || "#registration";
+
+  return <main className="mn27" id="top">
+    <a className="mn27-skip" href="#registration">SKIP TO REGISTRATION <ArrowUpRight size={13} /></a>
+    <div className="mn27-ticker">
+      <div>08—09 JAN 2027 · VIT CHENNAI <b>✳</b> ENGINEERING HACKATHON <b>✳</b> FIVE TECHNICAL TRACKS <b>✳</b> OPEN TO ALL COLLEGES <b>✳</b> PARTNER ENQUIRIES OPEN <b>✳</b> 08—09 JAN 2027 <b>✳</b> ENGINEERING HACKATHON <b>✳</b> FIVE TECHNICAL TRACKS <b>✳</b> OPEN TO ALL COLLEGES <b>✳</b></div>
+    </div>
+
+    <header className="mn27-nav">
+      <a className="mn27-brand" href="#top" aria-label="MechNova home">
+        <span className="mn27-brand-mark">M<span>.</span></span>
+        <span>MECHNOVA<small>ASME · VIT CHENNAI</small></span>
+      </a>
+      <nav className="mn27-navlinks">{nav}</nav>
+      <div className="mn27-navactions">
+        <a className="mn27-chapter" href={asmeUrl} target="_blank" rel="noreferrer">ASME CHAPTER <ExternalLink size={12} /></a>
+        <a className="mn27-register" href={registerHref}>REGISTER <ArrowUpRight size={15} /></a>
+      </div>
+      <button className="mn27-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
+    </header>
+    {menuOpen && <nav className="mn27-mobile">{nav}<a href={registerHref}>REGISTER NOW <ArrowUpRight size={14} /></a><a href={asmeUrl} target="_blank" rel="noreferrer">ASME CHAPTER <ExternalLink size={12} /></a></nav>}
+
+    <section className="mn27-hero">
+      <div className="mn27-hero-grid" />
+      <div className="mn27-hero-copy">
+        <div className="mn27-kicker"><i /> ASME VIT CHENNAI PRESENTS <span>· NEW YEAR EDITION / 2027</span></div>
+        <p className="mn27-hero-label">THE ENGINEERING HACKATHON</p>
+        <h1>THINK IT.<br /><em>ENGINEER</em> IT.<br />MAKE IT <span>WORK.</span></h1>
+        <p className="mn27-hero-desc">A challenge for curious minds who want to do more than imagine. Take on an engineering problem, work through the constraints and make a case for your solution.</p>
+        <div className="mn27-hero-ctas">
+          <a className="mn27-btn mn27-btn-lime" href={registerHref}>REGISTER YOUR TEAM <ArrowUpRight size={16} /></a>
+          <a className="mn27-btn mn27-btn-quiet" href="#build">EXPLORE THE BUILD <ArrowDownRight size={16} /></a>
+        </div>
+        <div className="mn27-hero-data">
+          <div><CalendarDays /><span><b>08—09 JAN 2027</b><small>DATES</small></span></div>
+          <div><MapPin /><span><b>VIT CHENNAI</b><small>VENUE</small></span></div>
+          <div><Clock3 /><span><b>9 AM—4 PM</b><small>BOTH DAYS</small></span></div>
+        </div>
+      </div>
+      <div className="mn27-hero-model">
+        <div className="mn27-model-head"><span>MECHNOVA / ENGINEERING IN MOTION</span><span><i /> LIVE ASSEMBLY</span></div>
+        <div className="mn27-model-canvas"><MechanicalScene /></div>
+        <div className="mn27-model-readout"><span><small>ASSEMBLY</small><b>01 / 05</b></span><span><small>MECHANISM</small><b>ROTARY SYSTEM</b></span><span><small>INTERACTION</small><b>SCROLL + POINTER</b></span></div>
+        <div className="mn27-model-foot"><span>DRAG TO INSPECT · SCROLL TO DISASSEMBLE</span><span>FIG. 001</span></div>
+      </div>
+      <div className="mn27-hero-bottom"><span>VIT CHENNAI · TAMIL NADU</span><a href="#about">SCROLL TO EXPLORE <ArrowDown size={14} /></a><span>MN / 2027</span></div>
+    </section>
+
+    <section className="mn27-stats" aria-label="Event facts">
+      <div><strong>05</strong><span>ENGINEERING TRACKS</span></div>
+      <div><strong>01—05</strong><span>MEMBERS PER TEAM</span></div>
+      <div><strong>02</strong><span>EVENT DAYS</span></div>
+      <div><strong>ALL</strong><span>COLLEGES WELCOME</span></div>
+      <div className="mn27-count-cell"><Countdown /></div>
+    </section>
+
+    <section className="mn27-about mn27-wrap" id="about">
+      <div className="mn27-section-tag"><span>01</span> ABOUT MECHNOVA <i /></div>
+      <div className="mn27-about-grid">
+        <div><p className="mn27-overline">REAL PROBLEMS. ENGINEERING THINKING.</p><h2>IDEAS ARE<br />ONLY THE <em>START.</em></h2></div>
+        <div className="mn27-about-copy">
+          <h3>Engineering is what happens after the idea.</h3>
+          <p>MechNova is an inter-college engineering hackathon hosted by the ASME VIT Chennai Student Section. It brings students together to approach practical challenges with curiosity, technical reasoning and collaboration.</p>
+          <p>Explore a domain, question assumptions, compare possible solutions and communicate the thinking behind your work. The focus is on the process that turns an idea into a considered engineering solution.</p>
+          <a className="mn27-textlink" href="#build">SEE HOW THE CHALLENGE WORKS <ArrowUpRight size={14} /></a>
+        </div>
+      </div>
+    </section>
+
+    <section className="mn27-build" id="build">
+      <div className="mn27-wrap">
+        <div className="mn27-section-tag"><span>02</span> THE BUILD <i /></div>
+        <div className="mn27-heading-row"><div><p className="mn27-overline">FROM BRIEF TO ENGINEERING DECISION</p><h2>EVERY BUILD<br />STARTS IN <em>PIECES.</em></h2></div><p>Good engineering is a sequence of decisions. Understand the problem, work through the constraints and show why your solution makes sense.</p></div>
+        <div className="mn27-stage-grid">
+          {stages.map((s, i) => <article className="mn27-stage" key={s.n}>
+            <div className="mn27-stage-top"><span>{s.n} / 03</span><span>{s.label}</span></div>
+            <div className="mn27-stage-art"><div className={"mn27-stage-shape shape-" + (i + 1)}><s.icon strokeWidth={1.2} /><b>{s.n}</b></div><span className="mn27-art-coordinate">MECHNOVA · PROCESS STUDY</span></div>
+            <h3>{s.title}</h3><p>{s.desc}</p>
+            <div className="mn27-stage-output"><small>PROCESS OUTPUT</small><b>{s.output}</b></div>
+          </article>)}
+        </div>
+        <div className="mn27-build-caption"><span>THE ENGINEERING LOOP</span><p>DEFINE <b>→</b> EXPLORE <b>→</b> EVALUATE <b>→</b> PRESENT</p></div>
+      </div>
+    </section>
+
+    <section className="mn27-code-section">
+      <div className="mn27-wrap mn27-code-layout">
+        <div className="mn27-code-copy"><div className="mn27-section-tag"><span>03</span> THE METHOD <i /></div><p className="mn27-overline">THINK BEYOND THE FIRST ANSWER</p><h2>THEN,<br /><em>THE THINKING.</em></h2><p>Every design choice has a reason. What does the system need to do? What limits the design? Which trade-off is worth making? MechNova is a place to work through those questions.</p><a className="mn27-textlink" href="#tracks">FIND YOUR ENGINEERING DOMAIN <ArrowUpRight size={14} /></a></div>
+        <div className="mn27-console">
+          <div className="mn27-console-top"><span><i /> MECHNOVA.ENGINEERING / NOTES</span><span>FIELD LOG 001</span></div>
+          <div className="mn27-console-tabs"><span>PROBLEM.MD</span><span>ANALYSIS</span><span>DESIGN REVIEW</span></div>
+          <div className="mn27-console-code">
+            <div><i>01</i><code><b>01</b>  DEFINE the problem</code></div>
+            <div><i>02</i><code><b>02</b>  Identify constraints</code></div>
+            <div><i>03</i><code><b>03</b>  Explore possible concepts</code></div>
+            <div><i>04</i><code><b>04</b>  Evaluate trade-offs</code></div>
+            <div><i>05</i><code><b>05</b>  Refine the solution</code></div>
+            <div><i>06</i><code><b>06</b>  Explain the decisions</code></div>
+          </div>
+          <div className="mn27-console-result"><span><Activity size={14} /> ENGINEERING CHECKLIST</span><b>READY FOR REVIEW <i /></b></div>
+        </div>
+      </div>
+    </section>
+
+    <section className="mn27-tracks mn27-wrap" id="tracks">
+      <div className="mn27-section-tag"><span>04</span> TECHNICAL DOMAINS <i /></div>
+      <div className="mn27-heading-row"><div><p className="mn27-overline">PICK YOUR STARTING POINT</p><h2>FIVE TRACKS.<br /><em>ONE MINDSET.</em></h2></div><p>Choose the engineering field that interests you. Bring your perspective, then follow the problem wherever it leads.</p></div>
+      <div className="mn27-track-list">
+        {tracks.map(t => <article className="mn27-track" key={t.n}><span className="mn27-track-no">{t.n}</span><div className="mn27-track-icon"><t.icon size={24} strokeWidth={1.4} /></div><div className="mn27-track-main"><h3>{t.title}</h3><p>{t.desc}</p></div><div className="mn27-track-detail"><small>{t.short}</small><p>{t.detail}</p></div><ArrowUpRight className="mn27-track-arrow" size={18} /></article>)}
+      </div>
+    </section>
+
+    <section className="mn27-proof" id="event">
+      <div className="mn27-wrap mn27-proof-layout">
+        <div className="mn27-proof-copy"><div className="mn27-section-tag"><span>05</span> EVENT / 2027 <i /></div><p className="mn27-overline">THE NEXT CHALLENGE IS HERE</p><h2>TWO DAYS.<br /><em>ONE SHARED</em><br />CHALLENGE.</h2><p>Meet us at VIT Chennai for two days of engineering discussions, problem-solving and ideas shaped by constraints.</p><a className="mn27-btn mn27-btn-lime" href={registerHref}>PARTICIPATION DETAILS <ArrowUpRight size={15} /></a></div>
+        <div className="mn27-event-board">
+          <div className="mn27-board-head"><span>MECHNOVA / EVENT SPECIFICATION</span><span>CHENNAI · 2027</span></div>
+          <div className="mn27-date"><small>JANUARY</small><strong>08<span>—</span>09</strong><b>2027</b></div>
+          <div className="mn27-event-facts">
+            <div><CalendarDays /><span><small>DATES</small><b>8—9 JANUARY 2027</b></span></div>
+            <div><Clock3 /><span><small>TIME</small><b>9:00 AM — 4:00 PM · BOTH DAYS</b></span></div>
+            <div><MapPin /><span><small>DAY 1 VENUE</small><b>AB3 GALLERY CLASSROOMS</b></span></div>
+            <div><MapPin /><span><small>DAY 2 VENUE</small><b>KAMARAJ AUDITORIUM</b></span></div>
+            <div><Users /><span><small>ELIGIBILITY</small><b>ALL COLLEGES · TEAMS OF 1—5</b></span></div>
+            <div><Zap /><span><small>FORMAT</small><b>HYBRID · NO OVERNIGHT STAY</b></span></div>
+          </div>
+          <div className="mn27-board-foot"><span>HOSTED BY ASME VIT CHENNAI STUDENT SECTION</span><span>MN / 027</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section className="mn27-next mn27-wrap">
+      <div className="mn27-section-tag"><span>06</span> REGISTRATION STATUS <i /></div>
+      <div className="mn27-next-grid"><div><p className="mn27-overline">MECHNOVA / NEW YEAR EDITION</p><h2>THE NEXT<br />EDITION IS<br /><em>BEING BUILT.</em></h2><p>Bring a team of 1–5, choose the engineering domain that interests you and get ready to work through a practical challenge.</p><a className="mn27-btn mn27-btn-lime" href={registerHref}>{unstopUrl ? "REGISTER ON UNSTOP" : "REGISTRATION LINK COMING SOON"} <ArrowUpRight size={15} /></a></div>
+        <div className="mn27-status-board"><div className="mn27-board-head"><span>EVENT STATUS</span><span>MN / 2027</span></div>
+          {[["EDITION","NEW YEAR 2027"],["ORGANISER","ASME VIT CHENNAI"],["VENUE","VIT CHENNAI"],["TRACKS","05 TECHNICAL DOMAINS"],["TEAM SIZE","01—05 MEMBERS"],["PARTNER ENQUIRIES","OPEN"]].map(([k,v])=><div className="mn27-status-row" key={k}><span>{k}</span><b>{v}</b><i /></div>)}
+          <div className="mn27-status-note"><span>PARTICIPANT INFORMATION</span><p>Official registration and submission updates will be published through the MechNova event page.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section className="mn27-why mn27-wrap" id="why">
+      <div className="mn27-section-tag"><span>07</span> WHY MECHNOVA <i /></div>
+      <div className="mn27-heading-row"><div><p className="mn27-overline">MAKE THE TIME COUNT</p><h2>LEARN BY<br /><em>WORKING THROUGH IT.</em></h2></div><p>Not just a place to share an idea. A place to question it, test the reasoning and communicate what you have learned.</p></div>
+      <div className="mn27-reasons">{reasons.map(([n, title, desc]) => <article key={n}><span>{n}</span><h3>{title}</h3><p>{desc}</p></article>)}</div>
+    </section>
+
+    <section className="mn27-register-panel" id="registration">
+      <div className="mn27-wrap mn27-register-layout">
+        <div><div className="mn27-section-tag"><span>08</span> PARTICIPATION <i /></div><p className="mn27-overline">YOUR IDEA HAS A PLACE HERE</p><h2>READY TO<br /><em>GET TO WORK?</em></h2><p>Bring your curiosity, build a team and take on the challenge with MechNova.</p><a className="mn27-btn mn27-btn-dark" href={registerHref}>{unstopUrl ? "REGISTER ON UNSTOP" : "UNSTOP LINK COMING SOON"} <ArrowUpRight size={15} /></a></div>
+        <div className="mn27-register-card"><div className="mn27-register-card-head"><Users /><span>PARTICIPANT INFORMATION</span></div><h3>Make your next idea count.</h3><p>Registration, eligibility and official submission instructions will be maintained on the MechNova Unstop event page.</p><div className="mn27-register-state"><i className={unstopUrl ? "is-live" : ""} />{unstopUrl ? "REGISTRATION LINK CONNECTED" : "OFFICIAL LINK TO BE ANNOUNCED"}</div><div className="mn27-register-foot"><Activity size={15} /><span><b>TEAM SIZE</b><small>1–5 MEMBERS · OPEN TO ALL COLLEGES</small></span></div></div>
+      </div>
+    </section>
+
+    <section className="mn27-faq mn27-wrap" id="faq">
+      <div className="mn27-section-tag"><span>09</span> FREQUENTLY ASKED <i /></div>
+      <div className="mn27-heading-row"><div><p className="mn27-overline">GOOD TO KNOW</p><h2>QUESTIONS,<br /><em>ANSWERED.</em></h2></div><p>Details to help you plan your participation at MechNova.</p></div>
+      <div className="mn27-faq-list">{faqs.map(([q, a], i) => <article className={openFaq === i ? "is-open" : ""} key={q}><button onClick={() => setOpenFaq(openFaq === i ? null : i)} aria-expanded={openFaq === i}><span>{String(i + 1).padStart(2, "0")}</span><b>{q}</b><ChevronDown size={17} /></button>{openFaq === i && <p>{a}</p>}</article>)}</div>
+    </section>
+
+    <section className="mn27-contact" id="contact">
+      <div className="mn27-wrap mn27-contact-layout">
+        <div className="mn27-contact-copy"><div className="mn27-section-tag"><span>10</span> GET IN TOUCH <i /></div><p className="mn27-overline">PARTNER · MENTOR · JUDGE</p><h2>BUILD THE<br /><em>NEXT THING.</em></h2><p>Interested in supporting MechNova through sponsorship, mentoring, judging or technical collaboration? We would like to hear from you.</p><a className="mn27-textlink" href="mailto:asme.vitc@gmail.com">CONTACT THE ORGANISING TEAM <ArrowUpRight size={14} /></a><div className="mn27-host-lockup"><span>A</span><b>ASME VIT CHENNAI<small>STUDENT SECTION</small></b></div></div>
+        <form className="mn27-contact-form" onSubmit={submitEnquiry}>
+          <div className="mn27-form-head"><span>PARTNER ENQUIRY</span><span>MN / CONTACT</span></div>
+          <label>Your name<input required maxLength={100} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="Name" /></label>
+          <label>Email address<input required type="email" maxLength={254} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder="you@example.com" /></label>
+          <label>How would you like to collaborate?<textarea required maxLength={3000} rows={4} value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} placeholder="Tell us about your organisation or idea..." /></label>
+          <button className="mn27-btn mn27-btn-lime" disabled={formState.loading}>{formState.loading ? "SENDING..." : "SEND ENQUIRY"} <Send size={14} /></button>
+          {formState.message && <p className={formState.error ? "mn27-form-message error" : "mn27-form-message"}>{formState.error ? null : <CheckCircle2 size={14} />} {formState.message}</p>}
+        </form>
+      </div>
+    </section>
+
+    <footer className="mn27-footer">
+      <a className="mn27-brand" href="#top"><span className="mn27-brand-mark">M<span>.</span></span><span>MECHNOVA<small>ASME · VIT CHENNAI</small></span></a>
+      <p>THINK IT. ENGINEER IT. MAKE IT WORK.</p>
+      <div><a href={asmeUrl} target="_blank" rel="noreferrer">ASME VIT CHENNAI <ExternalLink size={12} /></a><a href="#top">BACK TO TOP <ArrowUpRight size={12} /></a></div>
+      <small>© 2027 MECHNOVA · VIT CHENNAI</small>
+    </footer>
+  </main>;
 }
