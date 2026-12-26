@@ -1,9 +1,12 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowDownRight, ArrowUpRight, CalendarDays, CheckCircle2, Clock3, MapPin, Menu, Send, Users, X, Zap } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, CalendarDays, CheckCircle2, Clock3, MapPin, Menu, Send, Users, X, Zap, Cog, Activity, ExternalLink } from "lucide-react";
+import { motion } from "framer-motion";
+import MechanicalScene from "@/components/MechanicalScene";
 
 const unstopUrl = process.env.NEXT_PUBLIC_UNSTOP_URL || "";
+const asmeUrl = "https://asme-vit-chennai-student-chapter.vercel.app/";
 const tracks = [
   { n: "01", title: "Machine Design & Mechanisms", desc: "Reimagine mechanisms, machine elements and practical product design.", icon: "⚙" },
   { n: "02", title: "Thermal & Energy Systems", desc: "Tackle challenges in thermal engineering, energy conversion and efficiency.", icon: "◉" },
@@ -70,19 +73,19 @@ export default function Home() {
     <header className="nav">
       <a className="brand" href="#" aria-label="MechNova home"><span className="brand-mark">M<span>.</span></span><span className="brand-copy">MECHNOVA<small>ASME VIT CHENNAI</small></span></a>
       <nav className="desktop-nav">{nav}</nav>
-      <a className="nav-cta" href={unstopUrl || "#registration"}>{unstopUrl ? "Register now" : "Registration info"} <ArrowUpRight size={15}/></a>
+      <div className="nav-actions"><a className="asme-nav-link" href={asmeUrl} target="_blank" rel="noreferrer">ASME VITC <ExternalLink size={13}/></a><a className="nav-cta" href={unstopUrl ? "/register" : "#registration"}>{unstopUrl ? "Register now" : "Registration info"} <ArrowUpRight size={15}/></a></div>
       <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X/> : <Menu/>}</button>
     </header>
     {menuOpen && <nav className="mobile-nav">{nav}</nav>}
 
     <section className="hero">
-      <div className="hero-noise" />
+      <div className="hero-noise" /><MechanicalScene />
       <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
       <div className="hero-inner">
         <div className="hero-kicker"><span /> THE ENGINEERING HACKATHON · 2027</div>
-        <h1>THINK<br/><em>BEYOND</em><br/>THE <span>BLUEPRINT.</span></h1>
+        <motion.h1 initial={{ opacity: 0, y: 38 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: "easeOut" }}>THINK<br/><em>BEYOND</em><br/>THE <span>BLUEPRINT.</span></motion.h1>
         <p className="hero-description">24 hours. Real engineering challenges. Bold ideas built by the next generation of problem-solvers. Bring your curiosity. Leave your mark.</p>
-        <div className="hero-buttons"><a className="button button-primary" href={unstopUrl || "#registration"}>{unstopUrl ? "Register on Unstop" : "Registration opening soon"} <ArrowUpRight size={17}/></a><a className="button button-ghost" href="#about">Discover MechNova <ArrowDownRight size={16}/></a></div>
+        <div className="hero-buttons"><a className="button button-primary" href={unstopUrl ? "/register" : "#registration"}>{unstopUrl ? "Register on Unstop" : "Registration opening soon"} <ArrowUpRight size={17}/></a><a className="button button-ghost" href="#about">Discover MechNova <ArrowDownRight size={16}/></a></div>
         <div className="hero-bottom">
           <div className="hero-facts"><div><CalendarDays/><span><b>08—09 JAN 2027</b><small>TWO-DAY EVENT</small></span></div><div><MapPin/><span><b>VIT CHENNAI</b><small>HYBRID FORMAT</small></span></div><div><Clock3/><span><b>24 HOURS</b><small>BUILD. TEST. PRESENT.</small></span></div></div>
           <div className="scroll-hint">SCROLL TO EXPLORE <span>↓</span></div>
@@ -102,7 +105,7 @@ export default function Home() {
 
     <section className="section tracks-section" id="tracks">
       <div className="section-top"><div><div className="section-tag">02 / EXPLORE THE DOMAINS</div><h2>FIVE TRACKS.<br/><em>LIMITLESS</em> THINKING.</h2></div><p>Choose a domain. Challenge assumptions. Find a better way to solve the problem.</p></div>
-      <div className="track-grid">{tracks.map(t=><article className="track-card" key={t.n}><div className="track-card-top"><span>TRACK / {t.n}</span><b>{t.icon}</b></div><div><h3>{t.title}</h3><p>{t.desc}</p></div><div className="track-card-bottom"><span>ENGINEER YOUR IDEA</span><ArrowUpRight size={17}/></div></article>)}</div>
+      <div className="track-grid">{tracks.map(t=><motion.article className="track-card" key={t.n} whileHover={{ y: -8, rotateX: 2, rotateY: -2 }} transition={{ type: "spring", stiffness: 260, damping: 18 }}><div className="track-card-top"><span>TRACK / {t.n}</span><b>{t.icon}</b></div><div><h3>{t.title}</h3><p>{t.desc}</p></div><div className="track-card-bottom"><span>ENGINEER YOUR IDEA</span><ArrowUpRight size={17}/></div></motion.article>)}</div>
     </section>
 
     <section className="section format-section" id="format">
@@ -124,6 +127,6 @@ export default function Home() {
 
     <section className="contact-section" id="contact"><div className="contact-copy"><div className="section-tag">07 / CONNECT WITH US</div><h2>LET'S BUILD<br/><em>SOMETHING.</em></h2><p>Interested in sponsoring, judging, mentoring or collaborating with MechNova? Tell us how you'd like to be part of it.</p><div className="contact-asme"><span className="asme-monogram">A</span><span><b>ASME VIT CHENNAI</b><small>STUDENT SECTION</small></span></div></div><form className="contact-form" onSubmit={submitEnquiry}><label>Your name<input required maxLength={100} value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Name"/></label><label>Email address<input required type="email" maxLength={254} value={form.email} onChange={e=>setForm({...form,email:e.target.value})} placeholder="you@example.com"/></label><label>How can we collaborate?<textarea required maxLength={3000} rows={4} value={form.message} onChange={e=>setForm({...form,message:e.target.value})} placeholder="Tell us a little about your idea..."/></label><button className="button button-primary" disabled={formState.loading}>{formState.loading ? "Sending..." : "Send enquiry"} <Send size={16}/></button>{formState.message && <p className={formState.error ? "form-message error" : "form-message"}>{formState.error ? null : <CheckCircle2 size={15}/>} {formState.message}</p>}</form></section>
 
-    <footer className="footer"><a className="brand" href="#"><span className="brand-mark">M<span>.</span></span><span className="brand-copy">MECHNOVA<small>ASME VIT CHENNAI</small></span></a><p>BUILD. SOLVE. ENGINEER.</p><span>© 2027 MECHNOVA · VIT CHENNAI</span><a href="#top" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});}}>BACK TO TOP ↑</a></footer>
+    <footer className="footer"><a className="brand" href="#"><span className="brand-mark">M<span>.</span></span><span className="brand-copy">MECHNOVA<small>ASME VIT CHENNAI</small></span></a><p>BUILD. SOLVE. ENGINEER.</p><span>© 2027 MECHNOVA · VIT CHENNAI</span><a className="footer-asme" href={asmeUrl} target="_blank" rel="noreferrer">ASME VIT CHENNAI <ExternalLink size={12}/></a><a href="#top" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});}}>BACK TO TOP ↑</a></footer>
   </main>;
 }
