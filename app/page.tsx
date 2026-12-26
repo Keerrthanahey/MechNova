@@ -66,7 +66,7 @@ export default function Home() {
     }
   }
 
-  const nav = <><a href="#about" onClick={() => setMenuOpen(false)}>About</a><a href="#tracks" onClick={() => setMenuOpen(false)}>Tracks</a><a href="#format" onClick={() => setMenuOpen(false)}>Format</a><a href="#faq" onClick={() => setMenuOpen(false)}>FAQs</a><a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a></>;
+  const nav = <><a href="#about" onClick={() => setMenuOpen(false)}>About</a><a href="#tracks" onClick={() => setMenuOpen(false)}>Tracks</a><a href="#format" onClick={() => setMenuOpen(false)}>Format</a><a href="#faq" onClick={() => setMenuOpen(false)}>FAQs</a><a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a><a href={asmeUrl} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>ASME Chapter ↗</a></>;
 
   return <main>
     <div className="announcement"><span className="live-dot" /> NEW YEAR EDITION <i /> 08—09 JANUARY 2027 <i /> VIT CHENNAI</div>
