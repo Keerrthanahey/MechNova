@@ -79,7 +79,7 @@ function EngineAssembly() {
 
   return (
     <group ref={root}>
-      <mesh ref={ring as any}>
+      <mesh ref={ring}>
         <torusGeometry args={[2.05, 0.12, 20, 120]} />
         <meshStandardMaterial color="#8e65d2" metalness={0.86} roughness={0.2} emissive="#38205e" emissiveIntensity={0.3} />
       </mesh>
