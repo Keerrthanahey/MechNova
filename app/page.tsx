@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowDownRight, ArrowUpRight, CalendarDays, CheckCircle2, Clock3, MapPin, Menu, Send, Users, X, Zap, Activity, ExternalLink } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, CalendarDays, CheckCircle2, Clock3, MapPin, Menu, Send, Users, X, Zap, Activity, ExternalLink, Cog, CircleDot, Waves, Bot, CarFront } from "lucide-react";
 import { motion } from "framer-motion";
 import dynamic from "next/dynamic";
 const MechanicalScene = dynamic(() => import("@/components/MechanicalScene"), { ssr: false, loading: () => <div className="mechanical-scene scene-fallback" aria-hidden="true" /> });
@@ -9,11 +9,11 @@ const MechanicalScene = dynamic(() => import("@/components/MechanicalScene"), { 
 const unstopUrl = process.env.NEXT_PUBLIC_UNSTOP_URL || "";
 const asmeUrl = "https://asme-vit-chennai-student-chapter.vercel.app/";
 const tracks = [
-  { n: "01", title: "Machine Design & Mechanisms", desc: "Reimagine mechanisms, machine elements and practical product design.", icon: "⚙" },
-  { n: "02", title: "Thermal & Energy Systems", desc: "Tackle challenges in thermal engineering, energy conversion and efficiency.", icon: "◉" },
-  { n: "03", title: "Sustainable Energy & Materials", desc: "Explore cleaner energy, responsible materials and sustainable solutions.", icon: "⌁" },
-  { n: "04", title: "Robotics & Automation", desc: "Create intelligent systems that sense, decide and act.", icon: "⌘" },
-  { n: "05", title: "Automobile Innovation", desc: "Engineer the next generation of mobility, performance and safety.", icon: "↗" },
+  { n: "01", title: "Machine Design & Mechanisms", desc: "Reimagine mechanisms, machine elements and practical product design.", icon: Cog },
+  { n: "02", title: "Thermal & Energy Systems", desc: "Tackle challenges in thermal engineering, energy conversion and efficiency.", icon: CircleDot },
+  { n: "03", title: "Sustainable Energy & Materials", desc: "Explore cleaner energy, responsible materials and sustainable solutions.", icon: Waves },
+  { n: "04", title: "Robotics & Automation", desc: "Create intelligent systems that sense, decide and act.", icon: Bot },
+  { n: "05", title: "Automobile Innovation", desc: "Engineer the next generation of mobility, performance and safety.", icon: CarFront },
 ];
 const rounds = [
   ["01", "Online idea submission", "Submit your team's idea deck through the official Unstop event page."],
@@ -106,7 +106,7 @@ export default function Home() {
 
     <section className="section tracks-section" id="tracks">
       <div className="section-top"><div><div className="section-tag">02 / EXPLORE THE DOMAINS</div><h2>FIVE TRACKS.<br/><em>LIMITLESS</em> THINKING.</h2></div><p>Choose a domain. Challenge assumptions. Find a better way to solve the problem.</p></div>
-      <div className="track-grid">{tracks.map(t=><motion.article className="track-card" key={t.n} whileHover={{ y: -8, rotateX: 2, rotateY: -2 }} transition={{ type: "spring", stiffness: 260, damping: 18 }}><div className="track-card-top"><span>TRACK / {t.n}</span><b>{t.icon}</b></div><div><h3>{t.title}</h3><p>{t.desc}</p></div><div className="track-card-bottom"><span>ENGINEER YOUR IDEA</span><ArrowUpRight size={17}/></div></motion.article>)}</div>
+      <div className="track-grid">{tracks.map(t=><motion.article className="track-card" key={t.n} whileHover={{ y: -8, rotateX: 2, rotateY: -2 }} transition={{ type: "spring", stiffness: 260, damping: 18 }}><div className="track-card-top"><span>TRACK / {t.n}</span><b><t.icon size={23} strokeWidth={1.7} aria-hidden="true" /></b></div><div><h3>{t.title}</h3><p>{t.desc}</p></div><div className="track-card-bottom"><span>ENGINEER YOUR IDEA</span><ArrowUpRight size={17}/></div></motion.article>)}</div>
     </section>
 
     <section className="section format-section" id="format">
