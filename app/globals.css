@@ -1043,3 +1043,79 @@ body{background:var(--mn-bg);color:var(--mn-ink)}
  .mn27 :is(p,.mn27-heading-row>p,.mn27-about-copy p,.mn27-stage>p,.mn27-track-main p,.mn27-reasons p,.mn27-register-card>p,.mn27-faq-list article>p){font-size:14px!important}
  .mn27 .mn27-hero-desc{font-size:15px!important}
 }
+
+
+/* Unified MechNova visual system — one continuous graphite canvas */
+.mn27{
+  --mn-surface:#0b1012;
+  --mn-surface-raised:#101719;
+  --mn-border:rgba(220,235,229,.13);
+  --mn-accent:#c7f36b;
+  background:#0b1012!important;
+  color:#e8eeeb;
+}
+.mn27 :is(.mn27-hero,.mn27-stats,.mn27-about,.mn27-build,.mn27-code-section,
+.mn27-works,.mn27-archive,.mn27-proof,.mn27-event,.mn27-tracks,.mn27-why,
+.mn27-next,.mn27-faq,.mn27-register-panel,.mn27-contact,.mn27-footer){
+  background:#0b1012!important;
+  background-image:none!important;
+  color:inherit;
+  position:relative;
+}
+.mn27 :is(.mn27-hero,.mn27-stats,.mn27-about,.mn27-build,.mn27-code-section,
+.mn27-works,.mn27-archive,.mn27-proof,.mn27-event,.mn27-tracks,.mn27-why,
+.mn27-next,.mn27-faq,.mn27-register-panel,.mn27-contact){
+  border-color:transparent!important;
+}
+.mn27 :is(.mn27-stage,.mn27-track,.mn27-console,.mn27-event-board,.mn27-register-card,
+.mn27-contact-form,.mn27-prototype,.archive-card,.mn27-reasons article,.mn27-faq-list article){
+  background:rgba(255,255,255,.025)!important;
+  border-color:var(--mn-border)!important;
+  box-shadow:none!important;
+}
+.mn27 :is(.mn27-stage,.mn27-track,.mn27-register-card,.mn27-console,.mn27-contact-form){
+  backdrop-filter:blur(8px);
+}
+.mn27-nav{
+  position:sticky!important;top:0;z-index:1000;
+  background:rgba(11,16,18,.76)!important;
+  border-bottom:1px solid rgba(220,235,229,.1)!important;
+  backdrop-filter:blur(12px) saturate(135%);
+  -webkit-backdrop-filter:blur(12px) saturate(135%);
+  transition:background .25s ease,backdrop-filter .25s ease,box-shadow .25s ease;
+}
+.mn27-nav.is-scrolled{
+  background:rgba(8,12,14,.94)!important;
+  backdrop-filter:blur(22px) saturate(150%);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);
+  box-shadow:0 10px 30px rgba(0,0,0,.22);
+}
+.mn27 :is(.mn27-hero,.mn27-stats,.mn27-about,.mn27-build,.mn27-code-section,
+.mn27-works,.mn27-archive,.mn27-proof,.mn27-event,.mn27-tracks,.mn27-why,
+.mn27-next,.mn27-faq,.mn27-register-panel,.mn27-contact)::after{
+  content:"";position:absolute;left:6.5vw;right:6.5vw;bottom:0;height:1px;
+  pointer-events:none;
+  background:linear-gradient(90deg,transparent,rgba(199,243,107,.35),rgba(220,235,229,.14),transparent);
+}
+.mn27 .mn27-track{
+  transform-style:preserve-3d;perspective:900px;
+  transition:transform .3s ease,border-color .3s ease,background .3s ease;
+}
+.mn27 .mn27-track:hover{
+  transform:perspective(900px) rotateX(1.2deg) rotateY(-1.2deg) translateY(-3px);
+  border-color:rgba(199,243,107,.34)!important;
+}
+.mn27 .mn27-stage:hover,.mn27 .archive-card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(199,243,107,.3)!important;
+}
+.mn27 .mn27-ticker{background:#0b1012!important;border-color:var(--mn-border)!important}
+@media(max-width:900px){
+  .mn27-nav{position:sticky!important}
+  .mn27 :is(.mn27-hero,.mn27-stats,.mn27-about,.mn27-build,.mn27-code-section,
+  .mn27-works,.mn27-archive,.mn27-proof,.mn27-event,.mn27-tracks,.mn27-why,
+  .mn27-next,.mn27-faq,.mn27-register-panel,.mn27-contact)::after{left:6vw;right:6vw}
+}
+@media(prefers-reduced-motion:reduce){
+  .mn27-nav,.mn27 .mn27-track,.mn27 .mn27-stage,.mn27 .archive-card{transition:none!important}
+}
