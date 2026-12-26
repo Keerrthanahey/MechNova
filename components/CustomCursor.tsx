@@ -18,6 +18,8 @@ export default function CustomCursor() {
     let dragging = false;
     const pointer: Point = { x: -100, y: -100 };
     const ring: Point = { x: -100, y: -100 };
+    let magnetX = 0;
+    let magnetY = 0;
     const body = document.body;
     const setState = (value: string) => { body.dataset.cursorState = value; };
 
@@ -28,6 +30,11 @@ export default function CustomCursor() {
       body.classList.add("cursor-ready");
       const target = event.target instanceof Element ? event.target : null;
       const interactive = target?.closest("a,button,[role='button'],summary") ?? null;
+      if (interactive) {
+        const rect = interactive.getBoundingClientRect();
+        magnetX = Math.max(-5, Math.min(5, (rect.left + rect.width / 2 - event.clientX) * 0.07));
+        magnetY = Math.max(-5, Math.min(5, (rect.top + rect.height / 2 - event.clientY) * 0.07));
+      } else { magnetX = 0; magnetY = 0; }
       const card = target?.closest(".track-card,.registration-note,.event-panel,.round") ?? null;
       const editable = target?.closest("input,textarea,select,[contenteditable='true']") ?? null;
       if (dragging) setState("grabbing");
@@ -49,8 +56,8 @@ export default function CustomCursor() {
       const inner = innerRef.current;
       const outer = ringRef.current;
       if (inner && outer) {
-        ring.x += (pointer.x - ring.x) * 0.22;
-        ring.y += (pointer.y - ring.y) * 0.22;
+        ring.x += (pointer.x + magnetX - ring.x) * 0.22;
+        ring.y += (pointer.y + magnetY - ring.y) * 0.22;
         inner.style.transform = `translate3d(${pointer.x}px,${pointer.y}px,0) translate(-50%,-50%)`;
         outer.style.transform = `translate3d(${ring.x}px,${ring.y}px,0) translate(-50%,-50%)`;
         inner.style.opacity = visible ? "1" : "0";
