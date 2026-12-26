@@ -67,7 +67,7 @@ export default function Home() {
     }
   }
 
-  const nav = <><a href="#about" onClick={() => setMenuOpen(false)}>About</a><a href="#tracks" onClick={() => setMenuOpen(false)}>Tracks</a><a href="#format" onClick={() => setMenuOpen(false)}>Format</a><a href="#faq" onClick={() => setMenuOpen(false)}>FAQs</a><a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a><a href={asmeUrl} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>ASME Chapter ↗</a></>;
+  const nav = <><a href="#about" onClick={() => setMenuOpen(false)}>About</a><a href="#tracks" onClick={() => setMenuOpen(false)}>Tracks</a><a href="#format" onClick={() => setMenuOpen(false)}>Format</a><a href="#faq" onClick={() => setMenuOpen(false)}>FAQs</a><a href="#contact" onClick={() => setMenuOpen(false)}>Contact</a><a href={asmeUrl} target="_blank" rel="noreferrer" onClick={() => setMenuOpen(false)}>ASME Chapter <ExternalLink size={12} aria-hidden="true" /></a></>;
 
   return <main>
     <div className="announcement"><span className="live-dot" /> NEW YEAR EDITION <i /> 08—09 JANUARY 2027 <i /> VIT CHENNAI</div>
@@ -89,7 +89,7 @@ export default function Home() {
         <div className="hero-buttons"><a className="button button-primary" href={unstopUrl ? "/register" : "#registration"}>{unstopUrl ? "Register on Unstop" : "Registration opening soon"} <ArrowUpRight size={17}/></a><a className="button button-ghost" href="#about">Discover MechNova <ArrowDownRight size={16}/></a></div>
         <div className="hero-bottom">
           <div className="hero-facts"><div><CalendarDays/><span><b>08—09 JAN 2027</b><small>TWO-DAY EVENT</small></span></div><div><MapPin/><span><b>VIT CHENNAI</b><small>HYBRID FORMAT</small></span></div><div><Clock3/><span><b>24 HOURS</b><small>BUILD. TEST. PRESENT.</small></span></div></div>
-          <div className="scroll-hint">SCROLL TO EXPLORE <span>↓</span></div>
+          <div className="scroll-hint">SCROLL TO EXPLORE <ArrowDownRight size={14} aria-hidden="true" /></div>
         </div>
       </div>
       <div className="hero-side-label">ASME VIT CHENNAI STUDENT SECTION</div>
@@ -128,6 +128,6 @@ export default function Home() {
 
     <section className="contact-section" id="contact"><div className="contact-copy"><div className="section-tag">07 / CONNECT WITH US</div><h2>LET&apos;S BUILD<br/><em>SOMETHING.</em></h2><p>Interested in sponsoring, judging, mentoring or collaborating with MechNova? Tell us how you&apos;d like to be part of it.</p><div className="contact-asme"><span className="asme-monogram">A</span><span><b>ASME VIT CHENNAI</b><small>STUDENT SECTION</small></span></div></div><form className="contact-form" onSubmit={submitEnquiry}><label>Your name<input required maxLength={100} value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Name"/></label><label>Email address<input required type="email" maxLength={254} value={form.email} onChange={e=>setForm({...form,email:e.target.value})} placeholder="you@example.com"/></label><label>How can we collaborate?<textarea required maxLength={3000} rows={4} value={form.message} onChange={e=>setForm({...form,message:e.target.value})} placeholder="Tell us a little about your idea..."/></label><button className="button button-primary" disabled={formState.loading}>{formState.loading ? "Sending..." : "Send enquiry"} <Send size={16}/></button>{formState.message && <p className={formState.error ? "form-message error" : "form-message"}>{formState.error ? null : <CheckCircle2 size={15}/>} {formState.message}</p>}</form></section>
 
-    <footer className="footer"><a className="brand" href="#"><span className="brand-mark">M<span>.</span></span><span className="brand-copy">MECHNOVA<small>ASME VIT CHENNAI</small></span></a><p>BUILD. SOLVE. ENGINEER.</p><span>© 2027 MECHNOVA · VIT CHENNAI</span><a className="footer-asme" href={asmeUrl} target="_blank" rel="noreferrer">ASME VIT CHENNAI <ExternalLink size={12}/></a><a href="#top" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});}}>BACK TO TOP ↑</a></footer>
+    <footer className="footer"><a className="brand" href="#"><span className="brand-mark">M<span>.</span></span><span className="brand-copy">MECHNOVA<small>ASME VIT CHENNAI</small></span></a><p>BUILD. SOLVE. ENGINEER.</p><span>© 2027 MECHNOVA · VIT CHENNAI</span><a className="footer-asme" href={asmeUrl} target="_blank" rel="noreferrer">ASME VIT CHENNAI <ExternalLink size={12}/></a><a href="#top" onClick={e=>{e.preventDefault();window.scrollTo({top:0,behavior:"smooth"});}} >BACK TO TOP <ArrowUpRight size={12} aria-hidden="true" /></a></footer>
   </main>;
 }
