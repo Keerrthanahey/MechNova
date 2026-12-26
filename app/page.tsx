@@ -76,6 +76,35 @@ export default function Home() {
   const [formState, setFormState] = useState({ loading: false, message: "", error: false });
   const [openFaq, setOpenFaq] = useState<number | null>(0);
 
+  useEffect(() => {
+    const root = document.querySelector<HTMLElement>(".mn27");
+    if (!root || window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const dot = document.createElement("span");
+    const ring = document.createElement("span");
+    dot.className = "mn27-cursor-dot";
+    ring.className = "mn27-cursor-ring";
+    root.append(dot, ring);
+    let frame = 0, x = -100, y = -100, rx = -100, ry = -100;
+    const move = (event: PointerEvent) => {
+      const bounds = root.getBoundingClientRect();
+      x = event.clientX - bounds.left; y = event.clientY - bounds.top;
+      dot.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
+      if (!frame) frame = requestAnimationFrame(function animate() {
+        rx += (x-rx)*.22; ry += (y-ry)*.22;
+        ring.style.transform = `translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;
+        if (Math.abs(x-rx)+Math.abs(y-ry)>.2) frame=requestAnimationFrame(animate); else frame=0;
+      });
+      ring.classList.toggle("is-hover", Boolean((event.target as HTMLElement | null)?.closest("a,button,input,textarea,.mn27-track,.mn27-stage")));
+    };
+    const leave = () => { dot.style.opacity="0"; ring.style.opacity="0"; };
+    const enter = () => { dot.style.opacity="1"; ring.style.opacity="1"; };
+    root.addEventListener("pointermove",move); root.addEventListener("pointerleave",leave); root.addEventListener("pointerenter",enter);
+    return () => {
+      root.removeEventListener("pointermove",move); root.removeEventListener("pointerleave",leave); root.removeEventListener("pointerenter",enter);
+      if(frame) cancelAnimationFrame(frame); dot.remove(); ring.remove();
+    };
+  }, []);
+
   async function submitEnquiry(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setFormState({ loading: true, message: "", error: false });
@@ -105,6 +134,7 @@ export default function Home() {
   const registerHref = unstopUrl || "#registration";
 
   return <main className="mn27" id="top">
+    <span className="mn27-cursor-hint" aria-hidden="true">MOVE TO EXPLORE</span>
     <a className="mn27-skip" href="#registration">SKIP TO REGISTRATION <ArrowUpRight size={13} /></a>
     <div className="mn27-ticker">
       <div>08—09 JAN 2027 · VIT CHENNAI <b>✳</b> ENGINEERING HACKATHON <b>✳</b> FIVE TECHNICAL TRACKS <b>✳</b> OPEN TO ALL COLLEGES <b>✳</b> PARTNER ENQUIRIES OPEN <b>✳</b> 08—09 JAN 2027 <b>✳</b> ENGINEERING HACKATHON <b>✳</b> FIVE TECHNICAL TRACKS <b>✳</b> OPEN TO ALL COLLEGES <b>✳</b></div>
