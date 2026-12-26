@@ -33,7 +33,7 @@ html{scroll-behavior:auto}
 .nav-actions{display:flex;align-items:center;gap:18px}
 .asme-nav-link,.footer-asme{display:inline-flex;align-items:center;gap:7px;color:#b8c7c3;font-size:9px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;transition:color .2s}
 .asme-nav-link:hover,.footer-asme:hover{color:var(--cyan)}
-.mechanical-scene{position:absolute;width:min(48vw,690px);height:min(48vw,690px);right:3.5vw;top:50%;transform:translateY(-50%);z-index:-1;opacity:.92;pointer-events:auto;filter:drop-shadow(0 15px 55px rgba(60,210,190,.12))}
+.mechanical-scene{position:fixed;width:min(48vw,690px);height:min(48vw,690px);right:3.5vw;top:50%;transform:translateY(-50%);z-index:0;opacity:.92;pointer-events:auto;filter:drop-shadow(0 15px 55px rgba(60,210,190,.12))}
 .mechanical-scene canvas{width:100%!important;height:100%!important;touch-action:pan-y}
 .scene-label{position:absolute;right:12%;bottom:14%;font:700 8px 'DM Sans';letter-spacing:.2em;color:rgba(117,229,220,.65);pointer-events:none}
 .scene-crosshair{position:absolute;left:12%;top:20%;font-size:20px;color:rgba(255,107,66,.65);pointer-events:none}
@@ -70,3 +70,8 @@ html{scroll-behavior:auto}
 :root[data-theme="light"] .button-primary:hover{background:#60349f}
 :root[data-theme="light"] .nav-cta{color:var(--cyan)}
 @media(max-width:760px){.mobile-theme-toggle{display:inline-grid;margin-left:auto;margin-right:8px}.menu-toggle{display:block}}
+
+/* Keep the 3D assembly in view while the page chapters scroll past it. */
+.hero,.countdown-section,.section,.event-section,.contact-section,.footer{position:relative;z-index:1}
+.hero{isolation:auto}
+@media(max-width:760px){.mechanical-scene{position:fixed;top:38%;z-index:0}}
