@@ -3,7 +3,8 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowDownRight, ArrowUpRight, CalendarDays, CheckCircle2, Clock3, MapPin, Menu, Send, Users, X, Zap, Activity, ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
-import MechanicalScene from "@/components/MechanicalScene";
+import dynamic from "next/dynamic";
+const MechanicalScene = dynamic(() => import("@/components/MechanicalScene"), { ssr: false, loading: () => <div className="mechanical-scene scene-fallback" aria-hidden="true" /> });
 
 const unstopUrl = process.env.NEXT_PUBLIC_UNSTOP_URL || "";
 const asmeUrl = "https://asme-vit-chennai-student-chapter.vercel.app/";
