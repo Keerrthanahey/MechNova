@@ -68,7 +68,6 @@ export default function MechanicalScene() {
         <OrbitControls enablePan={false} enableZoom={false} minPolarAngle={Math.PI / 3} maxPolarAngle={Math.PI / 1.7} autoRotate autoRotateSpeed={0.35} />
       </Canvas>
       <span className="scene-label">MECHANISM / 001</span>
-      <span className="scene-crosshair">✳</span>
     </div>
   );
 }
