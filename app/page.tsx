@@ -85,28 +85,36 @@ export default function Home() {
       <div className="hero-noise" /><MechanicalScene />
       <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
       <div className="hero-inner">
-        <div className="hero-kicker"><span /> THE ENGINEERING HACKATHON · 2027</div>
-        <motion.h1 initial={{ opacity: 0, y: 38 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: "easeOut" }}>THINK<br/><em>BEYOND</em><br/>THE <span>BLUEPRINT.</span></motion.h1>
-        <p className="hero-description">A 14-hour engineering challenge for curious minds across colleges. Work in teams of 1–5, take on real-world problem tracks and turn a bold idea into a working solution.</p>
-        <div className="hero-buttons"><a className="button button-primary" href={unstopUrl ? "/register" : "#registration"}>{unstopUrl ? "Register on Unstop" : "Registration opening soon"} <ArrowUpRight size={17}/></a><a className="button button-ghost" href="#about">Discover MechNova <ArrowDownRight size={16}/></a></div>
-        <div className="hero-bottom">
-          <div className="hero-facts"><div><CalendarDays/><span><b>08—09 JAN 2027</b><small>TWO-DAY EVENT</small></span></div><div><MapPin/><span><b>VIT CHENNAI</b><small>AB3 GALLERY · KAMARAJ</small></span></div><div><Clock3/><span><b>14 HOURS</b><small>BUILD. TEST. PRESENT.</small></span></div></div>
-          <div className="scroll-hint">SCROLL TO EXPLORE <ArrowDownRight size={14} aria-hidden="true" /></div>
-        </div>
+        <div className="hero-kicker"><span /> ASME VIT CHENNAI PRESENTS <b>/ 2027</b></div>
+        <div className="hero-edition">ENGINEERING HACKATHON · NEW YEAR EDITION</div>
+        <h1>IDEAS INTO<br/><em>ENGINEERED</em><br/>REALITY<span>.</span></h1>
+        <p className="hero-description">Fourteen hours. Five engineering domains. One challenge: take a real problem, work through the constraints and make your solution stand up to scrutiny.</p>
+        <div className="hero-buttons"><a className="button button-primary" href={unstopUrl ? "/register" : "#registration"}>{unstopUrl ? "Enter the challenge" : "Registration details"} <ArrowUpRight size={17}/></a><a className="button button-ghost" href="#tracks">Explore the tracks <ArrowDownRight size={16}/></a></div>
+        <div className="hero-bottom"><div className="hero-facts"><div><CalendarDays/><span><b>08—09 JAN 2027</b><small>EVENT DATES</small></span></div><div><MapPin/><span><b>VIT CHENNAI</b><small>AB3 GALLERY · KAMARAJ</small></span></div><div><Clock3/><span><b>14 HOURS</b><small>IDEA TO SOLUTION</small></span></div></div></div>
       </div>
-      <div className="hero-side-label">ASME VIT CHENNAI STUDENT SECTION</div>
-      <div className="hero-index">01 / 06</div>
+      <aside className="hero-spec-card">
+        <div className="spec-card-head"><span>MECHNOVA / FIELD NOTES</span><span className="spec-live"><i/> OPEN BRIEF</span></div>
+        <div className="spec-visual"><div className="spec-crosshair">+</div><div className="spec-ring ring-a"/><div className="spec-ring ring-b"/><div className="spec-core">M<span>.</span></div><span className="spec-axis axis-x">X — 01</span><span className="spec-axis axis-y">Y — 02</span></div>
+        <div className="spec-readout"><div><small>DOMAINS</small><b>05</b></div><div><small>TEAM SIZE</small><b>01—05</b></div><div><small>FORMAT</small><b>HYBRID</b></div></div>
+        <div className="spec-card-foot"><span>DESIGN / ANALYSE / PRESENT</span><span>MN—027</span></div>
+      </aside>
+      <div className="hero-index">01 <i/> 07</div>
     </section>
 
     <section className="countdown-section"><div className="countdown-label"><span className="live-dot"/> THE COUNTDOWN IS ON</div><Countdown/><div className="countdown-note">UNTIL THE BUILD BEGINS</div></section>
 
     <section className="build-process" aria-label="The MechNova engineering process">
-      <div className="build-process-heading"><span>THE WORKFLOW / 001</span><p>IDEAS ARE ONLY THE START.</p></div>
+      <div className="build-process-heading"><span>THE BUILD / 001—003</span><p>FROM FIRST PRINCIPLES TO FINAL PITCH.</p></div>
       <div className="build-process-grid">
-        <article><span>01 — DESIGN</span><h3>START WITH<br/>THE PROBLEM.</h3><p>Understand the brief, define what matters and sketch a solution worth testing.</p></article>
-        <article><span>02 — ENGINEER</span><h3>MAKE IT<br/>MAKE SENSE.</h3><p>Work through constraints, evaluate trade-offs and build around real engineering.</p></article>
-        <article><span>03 — PRESENT</span><h3>SHOW HOW<br/>IT WORKS.</h3><p>Explain your decisions, demonstrate the outcome and defend the details.</p></article>
+        <article><span>01 — DEFINE THE BRIEF</span><h3>FIND THE<br/>REAL PROBLEM.</h3><p>Read the challenge, identify the user and turn a broad brief into a focused engineering problem.</p><small>OUTPUT / PROBLEM DEFINITION</small></article>
+        <article><span>02 — ENGINEER A SOLUTION</span><h3>DESIGN. TEST.<br/>REFINE.</h3><p>Compare concepts, check constraints, estimate feasibility and develop a solution with technical reasoning.</p><small>OUTPUT / CONCEPT + CONSTRAINT ANALYSIS</small></article>
+        <article><span>03 — DEFEND THE DESIGN</span><h3>MAKE YOUR<br/>CASE.</h3><p>Present the working logic, explain trade-offs and show the jury why your solution deserves to move forward.</p><small>OUTPUT / FINAL PRESENTATION</small></article>
       </div>
+    </section>
+    <section className="engineering-console">
+      <div className="console-heading"><span>MECHNOVA / ENGINEERING DOMAINS</span><span>ALL SYSTEMS — READY FOR IDEAS</span></div>
+      <div className="console-main"><div><small>THE CHALLENGE</small><h2>NOT JUST<br/>ANOTHER<br/><em>HACKATHON.</em></h2><p>Bring mechanical thinking to the table. Combine design judgement, analysis and creativity to solve problems that matter beyond the screen.</p><a className="text-link" href="#format">HOW THE CHALLENGE WORKS <ArrowUpRight size={16}/></a></div>
+        <div className="console-diagram"><div className="diagram-top"><span>MN / SYSTEM MAP</span><span>FIG. 01</span></div><div className="diagram-grid"><div className="diagram-node node-main">ENGINEERING<br/>THINKING</div><div className="diagram-node node-a">DESIGN</div><div className="diagram-node node-b">ANALYSIS</div><div className="diagram-node node-c">BUILD</div><div className="diagram-node node-d">IMPACT</div><svg viewBox="0 0 420 280" aria-hidden="true"><path d="M210 140 L85 65 M210 140 L335 65 M210 140 L85 220 M210 140 L335 220"/></svg></div><div className="diagram-foot"><span>CONCEPT → CONSTRAINT → SOLUTION</span><span>08—09 / 01 / 27</span></div></div></div>
     </section>
 
     <section className="section about-section" id="about">
