@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowDownRight, ArrowUpRight, CalendarDays, CheckCircle2, Clock3, MapPin, Menu, Send, Users, X, Zap, Cog, Activity, ExternalLink } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, CalendarDays, CheckCircle2, Clock3, MapPin, Menu, Send, Users, X, Zap, Activity, ExternalLink } from "lucide-react";
 import { motion } from "framer-motion";
 import MechanicalScene from "@/components/MechanicalScene";
 
@@ -115,12 +115,12 @@ export default function Home() {
     </section>
 
     <section className="event-section">
-      <div className="event-panel"><div className="section-tag">04 / SAVE THE DATE</div><h2>YOUR NEXT<br/><em>CHAPTER</em><br/>STARTS HERE.</h2><div className="event-details"><div><CalendarDays/><span><small>WHEN</small><b>08—09 JANUARY 2027</b></span></div><div><MapPin/><span><small>WHERE</small><b>VIT CHENNAI</b></span></div><div><Zap/><span><small>FORMAT</small><b>HYBRID · 24 HOURS</b></span></div></div><a className="button button-primary" href={unstopUrl || "#registration"}>{unstopUrl ? "Secure your spot" : "Registration link pending"} <ArrowUpRight size={17}/></a></div>
+      <div className="event-panel"><div className="section-tag">04 / SAVE THE DATE</div><h2>YOUR NEXT<br/><em>CHAPTER</em><br/>STARTS HERE.</h2><div className="event-details"><div><CalendarDays/><span><small>WHEN</small><b>08—09 JANUARY 2027</b></span></div><div><MapPin/><span><small>WHERE</small><b>VIT CHENNAI</b></span></div><div><Zap/><span><small>FORMAT</small><b>HYBRID · 24 HOURS</b></span></div></div><a className="button button-primary" href={unstopUrl ? "/register" : "#registration"}>{unstopUrl ? "Secure your spot" : "Registration link pending"} <ArrowUpRight size={17}/></a></div>
       <div className="event-aside"><div className="aside-symbol">M<span>.</span></div><p>BRING YOUR<br/>CURIOSITY.<br/><em>BUILD WHAT'S NEXT.</em></p><span>MECHNOVA 2027</span></div>
     </section>
 
     <section className="section registration-section" id="registration">
-      <div className="section-tag">05 / JOIN THE CHALLENGE</div><div className="registration-grid"><div><h2>READY TO<br/><em>MAKE IT REAL?</em></h2><p>Participant registration will be managed through Unstop. The official link will be activated here as soon as the event listing is published.</p><a className="button button-primary" href={unstopUrl || "#registration"}>{unstopUrl ? "Continue to Unstop" : "Unstop link coming soon"} <ArrowUpRight size={17}/></a></div><div className="registration-note"><Users/><h3>For participants</h3><p>Check the Unstop page for eligibility, team size, deadlines, problem statements and submission instructions. All official registration details will be maintained there.</p><div className="note-status"><span className={unstopUrl ? "status-ready" : ""}/>{unstopUrl ? "REGISTRATION LINK CONNECTED" : "AWAITING OFFICIAL UNSTOP LINK"}</div></div></div>
+      <div className="section-tag">05 / JOIN THE CHALLENGE</div><div className="registration-grid"><div><h2>READY TO<br/><em>MAKE IT REAL?</em></h2><p>Participant registration will be managed through Unstop. The official link will be activated here as soon as the event listing is published.</p><a className="button button-primary" href={unstopUrl || "#registration"}>{unstopUrl ? "Continue to Unstop" : "Unstop link coming soon"} <ArrowUpRight size={17}/></a></div><div className="registration-note"><Users/><h3>For participants</h3><p>Check the Unstop page for eligibility, team size, deadlines, problem statements and submission instructions. All official registration details will be maintained there.</p><div className="note-status"><span className={unstopUrl ? "status-ready" : ""}/>{unstopUrl ? "REGISTRATION LINK CONNECTED" : "AWAITING OFFICIAL UNSTOP LINK"}</div><div className="participant-data-note"><Activity size={16}/><span><b>PARTICIPANT DATA</b><small>Registration totals will be displayed after the Unstop organiser data connection is configured. The full participant roster will be restricted to authorised event organisers.</small></span></div></div></div>
     </section>
 
     <section className="section faq-section" id="faq"><div className="section-tag">06 / NEED TO KNOW</div><div className="section-top"><h2>QUESTIONS?<br/><em>WE'VE GOT YOU.</em></h2><p>Some quick answers before you get started.</p></div><div className="faq-list">{faqs.map(([q,a],i)=><article className={openFaq===i ? "faq-item active" : "faq-item"} key={q}><button onClick={()=>setOpenFaq(openFaq===i?null:i)}><span>{String(i+1).padStart(2,"0")}</span><b>{q}</b><i>{openFaq===i ? "−" : "+"}</i></button>{openFaq===i && <p>{a}</p>}</article>)}</div></section>
