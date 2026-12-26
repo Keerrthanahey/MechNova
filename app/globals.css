@@ -648,3 +648,30 @@ body{background:var(--mn-bg);color:var(--mn-ink)}
 .mn27-track-modal-card .mn27-btn{display:inline-flex}
 @media(max-width:900px){.mn27-hero{min-height:auto;grid-template-columns:1fr;padding-top:70px}.mn27-hero-model{justify-self:start;max-width:100%;width:100%}.mn27-works-layout{grid-template-columns:1fr;gap:35px}.mn27-archive-grid{grid-template-columns:1fr 1fr}.archive-card.archive-wide{grid-row:auto;grid-column:1/-1}.archive-wide .archive-art{height:300px}}
 @media(max-width:620px){.mn27-hero h1{font-size:clamp(72px,18vw,112px)}.mn27-board-stage{min-height:290px}.mn27-board{height:205px;width:84%}.mn27-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.mn27-archive-grid{grid-template-columns:1fr}.archive-card.archive-wide{grid-column:auto}.archive-art,.archive-wide .archive-art{height:230px}.mn27-archive-note{flex-wrap:wrap}.mn27-prototype-visual{height:250px}}
+
+
+/* Typography calibration — closer to Makeathon's editorial scale */
+.mn27-hero h1{font-size:clamp(68px,8.1vw,116px);line-height:.82;letter-spacing:-.05em}
+.mn27-heading-row h2,.mn27-about h2,.mn27-event h2,.mn27-why h2,.mn27-register-layout h2,.mn27-contact h2{font-size:clamp(48px,5.7vw,82px);line-height:.88;letter-spacing:-.04em}
+.mn27-works-layout h2{font-size:clamp(48px,5.8vw,82px);line-height:.86}
+.mn27-hero-desc{font-size:13px;line-height:1.75;max-width:430px}
+.mn27-heading-row>p,.mn27-about-copy p,.mn27-code-copy>p:not(.mn27-overline),.mn27-proof-copy>p:not(.mn27-overline),.mn27-next-grid>div:first-child>p:not(.mn27-overline),.mn27-contact-copy>p:not(.mn27-overline){font-size:12px;line-height:1.8}
+.mn27-about-copy h3{font-size:24px;line-height:1.2}
+.mn27-stage h3{font-size:27px}
+.mn27-track-main h3{font-size:21px}
+.mn27-reasons h3{font-size:21px}
+.mn27-register-card h3{font-size:28px}
+.mn27-works-layout>div:first-child>p:last-child{font-size:12px;line-height:1.8}
+.mn27-hero-model{max-width:500px}
+.mn27-board-stage{min-height:390px}
+.mn27-board{width:min(78%,430px);height:285px}
+@media(max-width:900px){
+  .mn27-hero h1{font-size:clamp(64px,10vw,100px)}
+  .mn27-heading-row h2,.mn27-about h2,.mn27-event h2,.mn27-why h2,.mn27-register-layout h2,.mn27-contact h2,.mn27-works-layout h2{font-size:clamp(46px,8vw,72px)}
+}
+@media(max-width:620px){
+  .mn27-hero h1{font-size:clamp(56px,14vw,88px)}
+  .mn27-heading-row h2,.mn27-about h2,.mn27-event h2,.mn27-why h2,.mn27-register-layout h2,.mn27-contact h2,.mn27-works-layout h2{font-size:clamp(42px,11vw,62px)}
+  .mn27-hero-desc{font-size:12px}
+  .mn27-about-copy h3{font-size:22px}
+}
