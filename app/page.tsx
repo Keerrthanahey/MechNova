@@ -85,10 +85,10 @@ export default function Home() {
       <div className="hero-inner">
         <div className="hero-kicker"><span /> THE ENGINEERING HACKATHON · 2027</div>
         <motion.h1 initial={{ opacity: 0, y: 38 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.9, ease: "easeOut" }}>THINK<br/><em>BEYOND</em><br/>THE <span>BLUEPRINT.</span></motion.h1>
-        <p className="hero-description">24 hours. Real engineering challenges. Bold ideas built by the next generation of problem-solvers. Bring your curiosity. Leave your mark.</p>
+        <p className="hero-description">14 hours of focused building. Real engineering challenges. Bold ideas built by the next generation of problem-solvers. Bring your curiosity. Leave your mark.</p>
         <div className="hero-buttons"><a className="button button-primary" href={unstopUrl ? "/register" : "#registration"}>{unstopUrl ? "Register on Unstop" : "Registration opening soon"} <ArrowUpRight size={17}/></a><a className="button button-ghost" href="#about">Discover MechNova <ArrowDownRight size={16}/></a></div>
         <div className="hero-bottom">
-          <div className="hero-facts"><div><CalendarDays/><span><b>08—09 JAN 2027</b><small>TWO-DAY EVENT</small></span></div><div><MapPin/><span><b>VIT CHENNAI</b><small>HYBRID FORMAT</small></span></div><div><Clock3/><span><b>24 HOURS</b><small>BUILD. TEST. PRESENT.</small></span></div></div>
+          <div className="hero-facts"><div><CalendarDays/><span><b>08—09 JAN 2027</b><small>TWO-DAY EVENT</small></span></div><div><MapPin/><span><b>VIT CHENNAI</b><small>HYBRID FORMAT</small></span></div><div><Clock3/><span><b>14 HOURS</b><small>BUILD. TEST. PRESENT.</small></span></div></div>
           <div className="scroll-hint">SCROLL TO EXPLORE <ArrowDownRight size={14} aria-hidden="true" /></div>
         </div>
       </div>
@@ -101,7 +101,7 @@ export default function Home() {
     <section className="section about-section" id="about">
       <div className="section-tag">01 / THE MISSION</div>
       <div className="about-grid"><div><h2>ENGINEERING<br/>IS A <em>VERB.</em></h2><div className="accent-line"/></div><div className="about-copy"><p className="lead">MechNova is where engineering ideas move off the page and into action.</p><p>Hosted by the ASME VIT Chennai Student Section, MechNova brings students together to think critically, collaborate across disciplines and approach practical engineering challenges. It&apos;s not just about having an idea — it&apos;s about understanding the constraints, defending your decisions and building a solution that makes sense.</p><p>Whether you think in mechanisms, energy systems, code or mobility, there&apos;s a place for your perspective.</p><a className="text-link" href="#tracks">FIND YOUR TRACK <ArrowUpRight size={16}/></a></div></div>
-      <div className="stats-strip"><div><strong>24<span>H</span></strong><small>HACKATHON</small></div><div><strong>05</strong><small>ENGINEERING TRACKS</small></div><div><strong>02</strong><small>EVENT DAYS</small></div><div><strong>01</strong><small>BIG IDEA</small></div></div>
+      <div className="stats-strip"><div><strong>14<span>H</span></strong><small>HACKATHON</small></div><div><strong>05</strong><small>ENGINEERING TRACKS</small></div><div><strong>02</strong><small>EVENT DAYS</small></div><div><strong>01</strong><small>BIG IDEA</small></div></div>
     </section>
 
     <section className="section tracks-section" id="tracks">
@@ -116,7 +116,7 @@ export default function Home() {
     </section>
 
     <section className="event-section">
-      <div className="event-panel"><div className="section-tag">04 / SAVE THE DATE</div><h2>YOUR NEXT<br/><em>CHAPTER</em><br/>STARTS HERE.</h2><div className="event-details"><div><CalendarDays/><span><small>WHEN</small><b>08—09 JANUARY 2027</b></span></div><div><MapPin/><span><small>WHERE</small><b>VIT CHENNAI</b></span></div><div><Zap/><span><small>FORMAT</small><b>HYBRID · 24 HOURS</b></span></div></div><a className="button button-primary" href={unstopUrl ? "/register" : "#registration"}>{unstopUrl ? "Secure your spot" : "Registration link pending"} <ArrowUpRight size={17}/></a></div>
+      <div className="event-panel"><div className="section-tag">04 / SAVE THE DATE</div><h2>YOUR NEXT<br/><em>CHAPTER</em><br/>STARTS HERE.</h2><div className="event-details"><div><CalendarDays/><span><small>WHEN</small><b>08—09 JANUARY 2027</b></span></div><div><MapPin/><span><small>WHERE</small><b>VIT CHENNAI</b></span></div><div><Zap/><span><small>FORMAT</small><b>HYBRID · 14 HOURS</b></span></div></div><a className="button button-primary" href={unstopUrl ? "/register" : "#registration"}>{unstopUrl ? "Secure your spot" : "Registration link pending"} <ArrowUpRight size={17}/></a></div>
       <div className="event-aside"><div className="aside-symbol">M<span>.</span></div><p>BRING YOUR<br/>CURIOSITY.<br/><em>BUILD WHAT&apos;S NEXT.</em></p><span>MECHNOVA 2027</span></div>
     </section>
 
