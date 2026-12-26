@@ -286,14 +286,6 @@ export default function Home() {
       <div className="mn27-archive-note"><span>MECHNOVA / 2027</span><b>FIVE DOMAINS. ONE ENGINEERING MINDSET.</b><span>VIT CHENNAI</span></div>
     </section>
 
-    <section className="mn27-tracks mn27-wrap" id="tracks">
-      <div className="mn27-section-tag"><span>04</span> TECHNICAL DOMAINS <i /></div>
-      <div className="mn27-heading-row"><div><p className="mn27-overline">PICK YOUR STARTING POINT</p><h2>FIVE TRACKS.<br /><em>ONE MINDSET.</em></h2></div><p>Choose the engineering field that interests you. Bring your perspective, then follow the problem wherever it leads.</p></div>
-      <div className="mn27-track-list">
-        {tracks.map(t => <article className="mn27-track" key={t.n} role="button" tabIndex={0} onClick={() => setSelectedTrack(t.n)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelectedTrack(t.n); } }}><span className="mn27-track-no">{t.n}</span><div className="mn27-track-icon"><t.icon size={24} strokeWidth={1.4} /></div><div className="mn27-track-main"><h3>{t.title}</h3><p>{t.desc}</p></div><div className="mn27-track-detail"><small>{t.short}</small><p>{t.detail}</p></div><ArrowUpRight className="mn27-track-arrow" size={18} /></article>)}
-      </div>
-    </section>
-
     <section className="mn27-proof" id="event">
       <div className="mn27-wrap mn27-proof-layout">
         <div className="mn27-proof-copy"><div className="mn27-section-tag"><span>05</span> EVENT / 2027 <i /></div><p className="mn27-overline">THE NEXT CHALLENGE IS HERE</p><h2>TWO DAYS.<br /><em>ONE SHARED</em><br />CHALLENGE.</h2><p>Meet us at VIT Chennai for two days of engineering discussions, problem-solving and ideas shaped by constraints.</p><a className="mn27-btn mn27-btn-lime" href={registerHref}>PARTICIPATION DETAILS <ArrowUpRight size={15} /></a></div>
@@ -313,16 +305,6 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="mn27-floor mn27-wrap" id="floor">
-      <div className="mn27-section-tag"><span>05</span> ENGINEERING IN FRAME <i /></div>
-      <div className="mn27-heading-row"><div><p className="mn27-overline">IDEAS TAKE DIFFERENT FORMS</p><h2>THINK IN<br /><em>THREE DIMENSIONS.</em></h2></div><p>From a mechanism on the workbench to a system ready for the real world, engineering begins with curiosity and becomes clearer through making.</p></div>
-      <div className="mn27-floor-grid">
-        <article className="mn27-floor-card floor-machine"><div className="mn27-floor-art"><div className="mn27-art-gear"><Cog /><span /></div><i className="floor-axis" /><b className="floor-coordinate">X 042 · Y 018</b></div><div className="mn27-floor-caption"><span>01 / MECHANICAL SYSTEMS</span><b>DESIGN THE MOTION.</b></div></article>
-        <article className="mn27-floor-card floor-thermal"><div className="mn27-floor-art"><div className="mn27-thermal-core"><Waves /><span /></div><i className="floor-heat heat-one" /><i className="floor-heat heat-two" /><b className="floor-coordinate">THERMAL STUDY / 02</b></div><div className="mn27-floor-caption"><span>02 / ENERGY + MATERIALS</span><b>UNDERSTAND THE FLOW.</b></div></article>
-        <article className="mn27-floor-card floor-robot"><div className="mn27-floor-art"><div className="mn27-robot-arm"><span /><i /><b /></div><b className="floor-coordinate">CONTROL LOOP / 03</b></div><div className="mn27-floor-caption"><span>03 / AUTOMATION + MOBILITY</span><b>MAKE SYSTEMS RESPOND.</b></div></article>
-      </div>
-    </section>
-
     <section className="mn27-next mn27-wrap">
       <div className="mn27-section-tag"><span>06</span> REGISTRATION STATUS <i /></div>
       <div className="mn27-next-grid"><div><p className="mn27-overline">MECHNOVA / NEW YEAR EDITION</p><h2>THE NEXT<br />EDITION IS<br /><em>BEING BUILT.</em></h2><p>Bring a team of 1–5, choose the engineering domain that interests you and get ready to work through a practical challenge.</p><a className="mn27-btn mn27-btn-lime" href={registerHref}>{unstopUrl ? "REGISTER ON UNSTOP" : "REGISTRATION LINK COMING SOON"} <ArrowUpRight size={15} /></a></div>
@@ -332,6 +314,15 @@ export default function Home() {
         </div>
       </div>
     </section>
+
+    <section className="mn27-tracks mn27-wrap" id="tracks">
+      <div className="mn27-section-tag"><span>04</span> TECHNICAL DOMAINS <i /></div>
+      <div className="mn27-heading-row"><div><p className="mn27-overline">PICK YOUR STARTING POINT</p><h2>FIVE TRACKS.<br /><em>ONE MINDSET.</em></h2></div><p>Choose the engineering field that interests you. Bring your perspective, then follow the problem wherever it leads.</p></div>
+      <div className="mn27-track-list">
+        {tracks.map(t => <article className="mn27-track" key={t.n} role="button" tabIndex={0} onClick={() => setSelectedTrack(t.n)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelectedTrack(t.n); } }}><span className="mn27-track-no">{t.n}</span><div className="mn27-track-icon"><t.icon size={24} strokeWidth={1.4} /></div><div className="mn27-track-main"><h3>{t.title}</h3><p>{t.desc}</p></div><div className="mn27-track-detail"><small>{t.short}</small><p>{t.detail}</p></div><ArrowUpRight className="mn27-track-arrow" size={18} /></article>)}
+      </div>
+    </section>
+
 
     <section className="mn27-why mn27-wrap" id="why">
       <div className="mn27-section-tag"><span>07</span> WHY MECHNOVA <i /></div>
