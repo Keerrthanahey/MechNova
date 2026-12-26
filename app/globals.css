@@ -765,3 +765,17 @@ body{background:var(--mn-bg);color:var(--mn-ink)}
  .mn27-hero-editorial .mn27-model-head,.mn27-hero-editorial .mn27-model-foot{font-size:6px}
  .mn27-about h2,.mn27-heading-row h2,.mn27-proof h2,.mn27-next h2,.mn27-register-layout h2,.mn27-contact h2,.mn27-event h2,.mn27-why h2,.mn27-works-layout h2{font-size:clamp(36px,9vw,48px)!important}
 }
+
+
+/* Restore the custom cursor on desktop — hidden on touch devices */
+@media(pointer:fine){
+ .mn27,.mn27 a,.mn27 button,.mn27 [role="button"],.mn27 input,.mn27 textarea,.mn27 select{cursor:none!important}
+ .mn27-cursor-dot,.mn27-cursor-ring{display:block!important;position:fixed!important;top:0!important;left:0!important;z-index:99999!important;pointer-events:none!important;opacity:0;will-change:transform}
+ .mn27-cursor-dot{width:6px;height:6px;border-radius:50%;background:var(--mn-lime);box-shadow:0 0 10px rgba(199,243,107,.65)}
+ .mn27-cursor-ring{width:30px;height:30px;border:1px solid rgba(199,243,107,.8);border-radius:50%;background:transparent;transition:width .18s ease,height .18s ease,border-color .18s ease,background .18s ease,opacity .15s ease}
+ .mn27-cursor-ring.is-hover{width:46px;height:46px;border-color:var(--mn-cyan);background:rgba(117,213,220,.07)}
+}
+@media(pointer:coarse){
+ .mn27-cursor-dot,.mn27-cursor-ring,.mn27-cursor-hint{display:none!important}
+ .mn27,.mn27 a,.mn27 button{cursor:auto!important}
+}
