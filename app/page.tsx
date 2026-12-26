@@ -29,7 +29,7 @@ const faqs = [
 function Countdown() {
   const [left, setLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   useEffect(() => {
-    const target = new Date("2027-01-08T09:00:00+05:30").getTime();
+    const target = new Date("2027-01-08T00:00:00+05:30").getTime();
     const tick = () => {
       const diff = Math.max(0, target - Date.now());
       setLeft({ days: Math.floor(diff / 86400000), hours: Math.floor(diff / 3600000) % 24, minutes: Math.floor(diff / 60000) % 60, seconds: Math.floor(diff / 1000) % 60 });
