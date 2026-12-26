@@ -1090,13 +1090,7 @@ body{background:var(--mn-bg);color:var(--mn-ink)}
   -webkit-backdrop-filter:blur(22px) saturate(150%);
   box-shadow:0 10px 30px rgba(0,0,0,.22);
 }
-.mn27 :is(.mn27-hero,.mn27-stats,.mn27-about,.mn27-build,.mn27-code-section,
-.mn27-works,.mn27-archive,.mn27-proof,.mn27-event,.mn27-tracks,.mn27-why,
-.mn27-next,.mn27-faq,.mn27-register-panel,.mn27-contact)::after{
-  content:"";position:absolute;left:6.5vw;right:6.5vw;bottom:0;height:1px;
-  pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(199,243,107,.35),rgba(220,235,229,.14),transparent);
-}
+/* Section separators removed: keep one continuous canvas with no gradient dividers. */
 .mn27 .mn27-track{
   transform-style:preserve-3d;perspective:900px;
   transition:transform .3s ease,border-color .3s ease,background .3s ease;
@@ -1112,9 +1106,7 @@ body{background:var(--mn-bg);color:var(--mn-ink)}
 .mn27 .mn27-ticker{background:#0b1012!important;border-color:var(--mn-border)!important}
 @media(max-width:900px){
   .mn27-nav{position:sticky!important}
-  .mn27 :is(.mn27-hero,.mn27-stats,.mn27-about,.mn27-build,.mn27-code-section,
-  .mn27-works,.mn27-archive,.mn27-proof,.mn27-event,.mn27-tracks,.mn27-why,
-  .mn27-next,.mn27-faq,.mn27-register-panel,.mn27-contact)::after{left:6vw;right:6vw}
+
 }
 @media(prefers-reduced-motion:reduce){
   .mn27-nav,.mn27 .mn27-track,.mn27 .mn27-stage,.mn27 .archive-card{transition:none!important}
