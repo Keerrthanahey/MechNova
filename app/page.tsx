@@ -5,7 +5,7 @@ import {
   ArrowDown, ArrowDownRight, ArrowUpRight, Activity, CalendarDays,
   CheckCircle2, Clock3, Cog, ExternalLink, MapPin, Menu, Send,
   Users, Waves, Bot, CarFront, CircleDot, X, Zap, Cpu, Layers3,
-  Gauge, CircuitBoard, MoveUpRight, ChevronDown
+  Gauge, ChevronDown
 } from "lucide-react";
 import dynamic from "next/dynamic";
 
