@@ -675,3 +675,11 @@ body{background:var(--mn-bg);color:var(--mn-ink)}
   .mn27-hero-desc{font-size:12px}
   .mn27-about-copy h3{font-size:22px}
 }
+
+
+/* MechNova identity lockup */
+.mn27-brand{display:flex;align-items:center;flex:none;width:clamp(154px,17vw,205px);line-height:0}
+.mn27-brand img{display:block;width:100%;height:auto;max-height:42px;object-fit:contain;object-position:left center}
+.mn27-footer .mn27-brand{width:190px}
+.mn27-footer .mn27-brand img{max-height:38px}
+@media(max-width:620px){.mn27-brand{width:164px}.mn27-brand img{max-height:36px}}
