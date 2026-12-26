@@ -84,6 +84,44 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    const nav = document.querySelector<HTMLElement>(".mn27-nav");
+    const onScroll = () => nav?.classList.toggle("is-scrolled", window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const stats = document.querySelector(".mn27-stats");
+    const values = stats ? Array.from(stats.querySelectorAll<HTMLElement>(":scope > div:not(.mn27-count-cell) strong")) : [];
+    const originals = values.map((el) => el.textContent || "");
+    let observer: IntersectionObserver | undefined;
+    if (stats && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        values.forEach((el, index) => {
+          const raw = originals[index];
+          if (!/^\\d+$/.test(raw)) return;
+          const target = Number(raw);
+          const start = performance.now();
+          const duration = 900;
+          const frame = (now: number) => {
+            const progress = Math.min(1, (now - start) / duration);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = String(Math.round(target * eased)).padStart(raw.length, "0");
+            if (progress < 1) requestAnimationFrame(frame);
+          };
+          requestAnimationFrame(frame);
+        });
+        observer?.disconnect();
+      }, { threshold: 0.35 });
+      observer.observe(stats);
+    }
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      observer?.disconnect();
+      values.forEach((el, index) => { el.textContent = originals[index]; });
+    };
+  }, []);
+
+  useEffect(() => {
     const root = document.querySelector<HTMLElement>(".mn27");
     const finePointer = window.matchMedia("(pointer: fine)").matches;
     if (!root || !finePointer) return;
