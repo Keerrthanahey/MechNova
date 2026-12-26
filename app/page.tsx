@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ArrowDownRight, ArrowRight, ArrowUpRight, CalendarDays, CheckCircle2, Clock3, Cpu, Mail, MapPin, Menu, Send, Trophy, Users, X, Zap } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, CalendarDays, CheckCircle2, Clock3, MapPin, Menu, Send, Users, X, Zap } from "lucide-react";
 
 const unstopUrl = process.env.NEXT_PUBLIC_UNSTOP_URL || "";
 const tracks = [
