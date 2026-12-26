@@ -53,25 +53,3 @@ html{scroll-behavior:auto}
 @media(max-width:1100px){.mechanical-scene{right:-7vw;opacity:.58;width:56vw;height:56vw}.hero-inner{max-width:780px}}
 @media(max-width:760px){.nav-actions{display:none}.mechanical-scene{width:92vw;height:92vw;right:-34vw;top:38%;opacity:.36}.hero-inner{pointer-events:auto}.hero h1{text-shadow:0 5px 28px #080b0e}.scene-label,.scene-crosshair{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-
-
-/* Premium custom cursor — enabled only after fine-pointer support is confirmed */
-.custom-cursor{position:fixed;inset:0;z-index:10000;pointer-events:none;overflow:visible;--cursor-active:var(--cursor-accent-active,var(--cyan))}
-.cursor-glow,.cursor-ring{position:fixed;left:0;top:0;pointer-events:none;border-radius:50%;opacity:0;will-change:transform,opacity}
-.cursor-glow{width:7px;height:7px;background:var(--cursor-active);box-shadow:0 0 10px 3px color-mix(in srgb,var(--cursor-active) 65%,transparent),0 0 28px 8px color-mix(in srgb,var(--cursor-active) 25%,transparent);animation:cursor-pulse 2.4s ease-in-out infinite}
-.cursor-glow span{position:absolute;inset:-9px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--cursor-active) 18%,transparent),transparent 72%)}
-.cursor-ring{width:34px;height:34px;border:1px solid color-mix(in srgb,var(--cursor-active) 75%,transparent);background:color-mix(in srgb,var(--cursor-active) 5%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--cursor-active) 12%,transparent);transition:width .22s ease,height .22s ease,border-color .22s ease,background .22s ease,opacity .18s ease}
-.cursor-ripple{position:absolute;inset:-1px;border:1px solid var(--cursor-active);border-radius:50%;opacity:0;transform:scale(.65)}
-body.cursor-ready,body.cursor-ready *{cursor:none!important}
-body.cursor-ready input,body.cursor-ready textarea,body.cursor-ready select,body.cursor-ready [contenteditable="true"]{cursor:text!important}
-body[data-cursor-state="interactive"] .cursor-ring{width:51px;height:51px;background:color-mix(in srgb,var(--cursor-active) 9%,transparent);border-color:var(--cursor-active);box-shadow:0 0 22px color-mix(in srgb,var(--cursor-active) 24%,transparent)}
-body[data-cursor-state="interactive"] .cursor-glow{box-shadow:0 0 13px 5px color-mix(in srgb,var(--cursor-active) 80%,transparent),0 0 35px 12px color-mix(in srgb,var(--cursor-active) 34%,transparent)}
-body[data-cursor-state="card"] .cursor-ring{width:44px;height:44px;border-color:var(--cursor-active);background:color-mix(in srgb,var(--cursor-active) 7%,transparent)}
-body[data-cursor-state="grabbing"] .cursor-ring{width:25px;height:25px;border-width:2px;background:color-mix(in srgb,var(--cursor-active) 18%,transparent)}
-body[data-cursor-state="text"] .custom-cursor{opacity:0}body[data-cursor-state="text"] *{cursor:text!important}
-body.cursor-click .cursor-ring{width:25px;height:25px}
-body.cursor-click .cursor-ripple{animation:cursor-ripple .48s ease-out}
-@keyframes cursor-pulse{0%,100%{opacity:.78;scale:1}50%{opacity:1;scale:1.18}}
-@keyframes cursor-ripple{0%{opacity:.8;transform:scale(.65)}100%{opacity:0;transform:scale(2.8)}}
-@media(hover:none),(pointer:coarse){.custom-cursor{display:none!important}}
-@media(prefers-reduced-motion:reduce){.custom-cursor{display:none!important}}
