@@ -5,7 +5,7 @@ import {
   ArrowDown, ArrowDownRight, ArrowUpRight, Activity, CalendarDays,
   CheckCircle2, Clock3, Cog, ExternalLink, MapPin, Menu, Send,
   Users, Waves, Bot, CarFront, CircleDot, X, Zap, Cpu, Layers3,
-  Gauge, ChevronDown, CircuitBoard, Cpu, Radio, Cable, Lightbulb
+  Gauge, ChevronDown, CircuitBoard, Radio, Cable, Lightbulb
 } from "lucide-react";
 
 const unstopUrl = process.env.NEXT_PUBLIC_UNSTOP_URL || "";
@@ -70,6 +70,7 @@ export default function Home() {
   const [formState, setFormState] = useState({ loading: false, message: "", error: false });
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [boardTilt, setBoardTilt] = useState({ x: -8, y: 12 });
+  const [selectedTrack, setSelectedTrack] = useState<string | null>(null);
 
   useEffect(() => {
     const root = document.querySelector<HTMLElement>(".mn27");
@@ -133,8 +134,9 @@ export default function Home() {
   const nav = <>
     <a href="#about" onClick={() => setMenuOpen(false)}>ABOUT</a>
     <a href="#build" onClick={() => setMenuOpen(false)}>THE BUILD</a>
-    <a href="#tracks" onClick={() => setMenuOpen(false)}>TRACKS</a>
-    <a href="#floor" onClick={() => setMenuOpen(false)}>THE FLOOR</a>
+    <a href="#archive" onClick={() => setMenuOpen(false)}>ARCHIVE</a>
+    <a href="#tracks" onClick={() => setMenuOpen(false)}>PROBLEMS</a>
+    
     <a href="#event" onClick={() => setMenuOpen(false)}>EVENT</a>
     <a href="#why" onClick={() => setMenuOpen(false)}>WHY MECHNOVA</a>
     <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
@@ -259,11 +261,36 @@ export default function Home() {
       </div>
     </section>
 
+
+    <section className="mn27-works mn27-wrap" id="works">
+      <div className="mn27-section-tag"><span>03</span> THE STANDARD <i /></div>
+      <div className="mn27-works-layout">
+        <div><p className="mn27-overline">NOT JUST A PRESENTATION</p><h2>IT HAS TO<br /><em>WORK.</em></h2><p>A strong solution goes beyond a good-looking slide. It should answer the brief, respect the constraints and explain how the idea can work in practice.</p></div>
+        <div className="mn27-prototype">
+          <div className="mn27-prototype-head"><span><i /> SYSTEM CHECK / MN-27</span><span>LIVE CONCEPT</span></div>
+          <div className="mn27-prototype-visual"><div className="mn27-prototype-orbit orbit-a" /><div className="mn27-prototype-orbit orbit-b" /><div className="mn27-prototype-core"><Cog /><small>MECHANISM<br />01</small></div><div className="mn27-prototype-node node-a">INPUT</div><div className="mn27-prototype-node node-b">CONTROL</div><div className="mn27-prototype-node node-c">OUTPUT</div></div>
+          <div className="mn27-prototype-foot"><span>CONCEPT → ANALYSIS → VALIDATION</span><b><i /> SYSTEM READY</b></div>
+        </div>
+      </div>
+    </section>
+
+    <section className="mn27-archive mn27-wrap" id="archive">
+      <div className="mn27-section-tag"><span>04</span> ENGINEERING IN FRAME <i /></div>
+      <div className="mn27-heading-row"><div><p className="mn27-overline">THE WORK IS THE STORY</p><h2>IDEAS ON<br /><em>THE BENCH.</em></h2></div><p>A look at the kinds of thinking MechNova brings together: mechanisms, thermal systems, sustainable materials, robotics and mobility.</p></div>
+      <div className="mn27-archive-grid">
+        <article className="archive-card archive-wide"><div className="archive-art archive-art-one"><div className="archive-blueprint"><Cog /><span>MECHANICAL<br />ASSEMBLY / 01</span></div><i /></div><div><small>01 / MACHINE DESIGN</small><b>THE MECHANISM STUDY</b></div></article>
+        <article className="archive-card"><div className="archive-art archive-art-two"><Waves /><span>THERMAL<br />FLOW / 02</span></div><div><small>02 / THERMAL SYSTEMS</small><b>FOLLOW THE ENERGY</b></div></article>
+        <article className="archive-card"><div className="archive-art archive-art-three"><Bot /><span>AUTOMATION<br />CONTROL / 03</span></div><div><small>03 / ROBOTICS</small><b>DESIGN THE RESPONSE</b></div></article>
+        <article className="archive-card"><div className="archive-art archive-art-four"><CarFront /><span>MOBILITY<br />SYSTEM / 04</span></div><div><small>04 / AUTOMOTIVE</small><b>ENGINEER THE MOVE</b></div></article>
+      </div>
+      <div className="mn27-archive-note"><span>MECHNOVA / 2027</span><b>FIVE DOMAINS. ONE ENGINEERING MINDSET.</b><span>VIT CHENNAI</span></div>
+    </section>
+
     <section className="mn27-tracks mn27-wrap" id="tracks">
       <div className="mn27-section-tag"><span>04</span> TECHNICAL DOMAINS <i /></div>
       <div className="mn27-heading-row"><div><p className="mn27-overline">PICK YOUR STARTING POINT</p><h2>FIVE TRACKS.<br /><em>ONE MINDSET.</em></h2></div><p>Choose the engineering field that interests you. Bring your perspective, then follow the problem wherever it leads.</p></div>
       <div className="mn27-track-list">
-        {tracks.map(t => <article className="mn27-track" key={t.n}><span className="mn27-track-no">{t.n}</span><div className="mn27-track-icon"><t.icon size={24} strokeWidth={1.4} /></div><div className="mn27-track-main"><h3>{t.title}</h3><p>{t.desc}</p></div><div className="mn27-track-detail"><small>{t.short}</small><p>{t.detail}</p></div><ArrowUpRight className="mn27-track-arrow" size={18} /></article>)}
+        {tracks.map(t => <article className="mn27-track" key={t.n} role="button" tabIndex={0} onClick={() => setSelectedTrack(t.n)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelectedTrack(t.n); } }}><span className="mn27-track-no">{t.n}</span><div className="mn27-track-icon"><t.icon size={24} strokeWidth={1.4} /></div><div className="mn27-track-main"><h3>{t.title}</h3><p>{t.desc}</p></div><div className="mn27-track-detail"><small>{t.short}</small><p>{t.detail}</p></div><ArrowUpRight className="mn27-track-arrow" size={18} /></article>)}
       </div>
     </section>
 
@@ -338,6 +365,14 @@ export default function Home() {
         </form>
       </div>
     </section>
+
+
+    {selectedTrack && <div className="mn27-track-modal" role="dialog" aria-modal="true" aria-label="Track details" onClick={() => setSelectedTrack(null)}>
+      <div className="mn27-track-modal-card" onClick={e => e.stopPropagation()}>
+        <button className="mn27-modal-close" onClick={() => setSelectedTrack(null)} aria-label="Close track details"><X /></button>
+        {tracks.filter(t => t.n === selectedTrack).map(t => <div key={t.n}><p className="mn27-overline">MECHNOVA / TRACK {t.n}</p><t.icon size={38} strokeWidth={1.2} /><h2>{t.title}</h2><p>{t.detail}</p><a className="mn27-btn mn27-btn-lime" href={registerHref} onClick={() => setSelectedTrack(null)}>REGISTER FOR MECHNOVA <ArrowUpRight size={15} /></a></div>)}
+      </div>
+    </div>}
 
     <footer className="mn27-footer">
       <a className="mn27-brand" href="#top"><span className="mn27-brand-mark">M<span>.</span></span><span>MECHNOVA<small>ASME · VIT CHENNAI</small></span></a>
