@@ -134,6 +134,7 @@ export default function Home() {
     <a href="#about" onClick={() => setMenuOpen(false)}>ABOUT</a>
     <a href="#build" onClick={() => setMenuOpen(false)}>THE BUILD</a>
     <a href="#tracks" onClick={() => setMenuOpen(false)}>TRACKS</a>
+    <a href="#floor" onClick={() => setMenuOpen(false)}>THE FLOOR</a>
     <a href="#event" onClick={() => setMenuOpen(false)}>EVENT</a>
     <a href="#why" onClick={() => setMenuOpen(false)}>WHY MECHNOVA</a>
     <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
@@ -282,6 +283,16 @@ export default function Home() {
           </div>
           <div className="mn27-board-foot"><span>HOSTED BY ASME VIT CHENNAI STUDENT SECTION</span><span>MN / 027</span></div>
         </div>
+      </div>
+    </section>
+
+    <section className="mn27-floor mn27-wrap" id="floor">
+      <div className="mn27-section-tag"><span>05</span> ENGINEERING IN FRAME <i /></div>
+      <div className="mn27-heading-row"><div><p className="mn27-overline">IDEAS TAKE DIFFERENT FORMS</p><h2>THINK IN<br /><em>THREE DIMENSIONS.</em></h2></div><p>From a mechanism on the workbench to a system ready for the real world, engineering begins with curiosity and becomes clearer through making.</p></div>
+      <div className="mn27-floor-grid">
+        <article className="mn27-floor-card floor-machine"><div className="mn27-floor-art"><div className="mn27-art-gear"><Cog /><span /></div><i className="floor-axis" /><b className="floor-coordinate">X 042 · Y 018</b></div><div className="mn27-floor-caption"><span>01 / MECHANICAL SYSTEMS</span><b>DESIGN THE MOTION.</b></div></article>
+        <article className="mn27-floor-card floor-thermal"><div className="mn27-floor-art"><div className="mn27-thermal-core"><Waves /><span /></div><i className="floor-heat heat-one" /><i className="floor-heat heat-two" /><b className="floor-coordinate">THERMAL STUDY / 02</b></div><div className="mn27-floor-caption"><span>02 / ENERGY + MATERIALS</span><b>UNDERSTAND THE FLOW.</b></div></article>
+        <article className="mn27-floor-card floor-robot"><div className="mn27-floor-art"><div className="mn27-robot-arm"><span /><i /><b /></div><b className="floor-coordinate">CONTROL LOOP / 03</b></div><div className="mn27-floor-caption"><span>03 / AUTOMATION + MOBILITY</span><b>MAKE SYSTEMS RESPOND.</b></div></article>
       </div>
     </section>
 
