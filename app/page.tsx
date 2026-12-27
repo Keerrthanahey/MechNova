@@ -310,7 +310,7 @@ export default function Home() {
         <div className="mn27-kicker"><i /> ASME VIT CHENNAI PRESENTS <span>· NEW YEAR EDITION / 2027</span></div>
         <p className="mn27-hero-label">14-HOUR HYBRID ENGINEERING HACKATHON · 9 AM—4 PM BOTH DAYS</p>
         <h1>THINK IT.<br /><em>ENGINEER</em> IT.<br />MAKE IT <span>WORK.</span></h1>
-        <p className="mn27-hero-desc">A 14-hour hybrid mechanical, robotics and smart-systems hackathon. Choose a track, define a real-world problem, build your solution and present it to the jury.</p>
+        <p className="mn27-hero-desc">A 14-hour hybrid mechanical, robotics and smart-systems hackathon, with seven scheduled hours each day from 9:00 AM to 4:00 PM. Choose a track, define a real-world problem, build your solution and present it to the jury.</p>
         <div className="mn27-hero-ctas">
           <RegistrationLink className="mn27-btn mn27-btn-lime">REGISTER AS A PARTICIPANT <ArrowUpRight size={16} /></RegistrationLink>
           <a className="mn27-btn mn27-btn-quiet" href="#build">EXPLORE THE BUILD <ArrowDownRight size={16} /></a>
@@ -418,7 +418,7 @@ export default function Home() {
           <div className="mn27-date"><small>JANUARY</small><strong>08<span>—</span>09</strong><b>2027</b></div>
           <div className="mn27-event-facts">
             <div><CalendarDays /><span><small>DATES</small><b>8—9 JANUARY 2027</b></span></div>
-            <div><Clock3 /><span><small>TIME</small><b>ON-CAMPUS HOURS · 9 AM—4 PM</b></span></div>
+            <div><Clock3 /><span><small>TIME</small><b>14 HOURS · 9 AM—4 PM BOTH DAYS</b></span></div>
             <div><MapPin /><span><small>DAY 1 VENUE</small><b>AB3 · ROOMS 201, 301 &amp; 401</b></span></div>
             <div><MapPin /><span><small>DAY 2 VENUE</small><b>KAMARAJ AUDITORIUM</b></span></div>
             <div><Users /><span><small>ELIGIBILITY</small><b>ALL COLLEGES · TEAMS OF 1—5</b></span></div>
