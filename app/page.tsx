@@ -122,6 +122,69 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    const wheel = document.querySelector<HTMLElement>("[data-mechnova-wheel]");
+    if (!wheel) return;
+    let dragStartX = 0;
+    let dragStartAngle = 0;
+    let dragAngle = 0;
+    let dragging = false;
+    const readBase = () => Number.parseFloat(wheel.dataset.dragAngle || "0") || 0;
+    const updateAngle = () => {
+      const scrollAngle = window.scrollY * 0.12;
+      wheel.style.setProperty("--wheel-angle", `${scrollAngle + dragAngle}deg`);
+    };
+    const onScroll = () => updateAngle();
+    const onPointerDown = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      dragging = true;
+      dragStartX = event.clientX;
+      dragStartAngle = readBase();
+      wheel.setPointerCapture(event.pointerId);
+      wheel.classList.add("is-dragging");
+    };
+    const onPointerMove = (event: PointerEvent) => {
+      if (!dragging) return;
+      dragAngle = dragStartAngle + (event.clientX - dragStartX) * 0.8;
+      wheel.dataset.dragAngle = String(dragAngle);
+      updateAngle();
+    };
+    const onPointerUp = () => {
+      dragging = false;
+      wheel.classList.remove("is-dragging");
+    };
+    const onTouchStart = (event: PointerEvent) => {
+      if (event.pointerType !== "touch") return;
+      dragging = true;
+      dragStartX = event.clientX;
+      dragStartAngle = readBase();
+      wheel.classList.add("is-dragging");
+    };
+    const onTouchMove = (event: PointerEvent) => {
+      if (event.pointerType !== "touch" || !dragging) return;
+      dragAngle = dragStartAngle + (event.clientX - dragStartX) * 0.8;
+      wheel.dataset.dragAngle = String(dragAngle);
+      updateAngle();
+    };
+    wheel.addEventListener("pointerdown", onPointerDown);
+    wheel.addEventListener("pointermove", onPointerMove);
+    wheel.addEventListener("pointerup", onPointerUp);
+    wheel.addEventListener("pointercancel", onPointerUp);
+    wheel.addEventListener("pointerdown", onTouchStart);
+    wheel.addEventListener("pointermove", onTouchMove);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    updateAngle();
+    return () => {
+      wheel.removeEventListener("pointerdown", onPointerDown);
+      wheel.removeEventListener("pointermove", onPointerMove);
+      wheel.removeEventListener("pointerup", onPointerUp);
+      wheel.removeEventListener("pointercancel", onPointerUp);
+      wheel.removeEventListener("pointerdown", onTouchStart);
+      wheel.removeEventListener("pointermove", onTouchMove);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
+
+  useEffect(() => {
     const root = document.querySelector<HTMLElement>(".mn27");
     const finePointer = window.matchMedia("(pointer: fine)").matches;
     if (!root || !finePointer) return;
@@ -224,7 +287,12 @@ export default function Home() {
         <div className="mn27-model-head"><span>MECHNOVA / ENGINEERING FIELDS</span><span>01 — 05</span></div>
         <div className="mn27-hero-visual">
           <span className="mn27-hero-visual-index">FIG. 001 / ENGINEERING, APPLIED</span>
-          <div className="mn27-hero-gear"><Cog strokeWidth={1} /></div>
+          <div className="mn27-wheel-scene" aria-label="Interactive three-dimensional engineering wheel">
+            <div className="mn27-wheel" data-mechnova-wheel role="img" aria-label="Drag horizontally to rotate the 3D engineering wheel. Scroll the page to rotate it.">
+              <div className="mn27-wheel-face"><span className="mn27-wheel-spoke spoke-1" /><span className="mn27-wheel-spoke spoke-2" /><span className="mn27-wheel-spoke spoke-3" /><span className="mn27-wheel-spoke spoke-4" /><span className="mn27-wheel-spoke spoke-5" /><span className="mn27-wheel-spoke spoke-6" /><span className="mn27-wheel-spoke spoke-7" /><span className="mn27-wheel-spoke spoke-8" /><div className="mn27-wheel-hub"><b>MN</b><small>2027</small></div></div>
+            </div>
+            <span className="mn27-wheel-caption">DRAG TO ROTATE · SCROLL TO TURN</span>
+          </div>
           <div className="mn27-hero-visual-copy">
             <span>IDEA → DESIGN → SOLUTION</span>
             <strong>BUILT ON<br /><em>ENGINEERING.</em></strong>
