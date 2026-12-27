@@ -24,7 +24,7 @@ export function GET() {
         number: 0,
         title: "Online PPT/PDF shortlisting",
         mandatory: true,
-        platform: "Unstop",
+        platform: "Email instructions",
         details: "Submit chosen track, identified problem, concept and proposed methodology. Only shortlisted teams advance."
       },
       {
@@ -64,7 +64,7 @@ export function GET() {
       "VIT participants will not be provided On Duty (OD); check attendance and academic schedules before registering."
     ],
     prizes: "Prizes and certificates will be announced soon.",
-    registrationPlatform: "Unstop",
-    registrationUrl: process.env.NEXT_PUBLIC_UNSTOP_URL || "https://unstop.com/hackathons/mechnova-new-year-edition-vellore-institute-of-technology-vit-chennai-1894842"
+    registrationPlatform: "MechNova website",
+    registrationUrl: "https://mechnova-asme.vercel.app/register"
   }, { headers: { "Cache-Control": "public, max-age=300" } });
 }
