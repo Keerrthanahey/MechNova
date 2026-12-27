@@ -42,16 +42,20 @@ const reasons = [
 ];
 
 const faqs = [
-  ["When is MechNova?", "MechNova takes place on 8–9 January 2027 at VIT Chennai."],
-  ["Where are the venues?", "On 8 January, MechNova will use AB3 classrooms 201, 301 and 401 at VIT Chennai. On 9 January, the event will be held at Kamaraj Auditorium."],
-  ["Who is eligible to participate?", "Students from all colleges and academic disciplines are welcome. You do not need to be a mechanical engineering student to take part."],
-  ["Can I participate individually?", "Yes. You can participate individually or as a team of up to 5 members."],
-  ["What are the event timings?", "The scheduled event hours are 9:00 AM–4:00 PM on both days."],
-  ["Is MechNova an overnight hackathon?", "No. The event runs during the day on 8 and 9 January. There is no overnight stay at the venue."],
-  ["What are the five problem tracks?", "Machine Design & Mechanisms; Thermal & Energy Systems; Sustainable Energy & Materials; Robotics & Automation; and Automobile Innovation."],
-  ["How do I register?", "Registration and official participation instructions will be published on the MechNova Unstop event page. Follow the REGISTER link on this website when the listing is live."],
-  ["Where will updates and submission instructions be shared?", "The Unstop event page will be the official source for registration updates, eligibility details and submission instructions."],
-  ["Can an organisation collaborate with MechNova?", "Yes. We welcome sponsorship, technical resources, goodies, vouchers, mentoring, judging and other forms of support. Please use the contact form below to reach the organising team."]
+  ["What is MechNova?", "MechNova: New Year Edition is a 24-hour hybrid mechanical, robotics and smart-systems hackathon organised by the American Society of Mechanical Engineers – VIT Chennai Student Section (ASME VITC), on 8–9 January 2027."],
+  ["Who can participate and what is the fee?", "Undergraduate and postgraduate students from all colleges and universities may participate. Teams can have 1–5 members, and registration is free (₹0). Individual participation is also allowed."],
+  ["Are fixed problem statements provided?", "No. This is open innovation within your chosen track. Select one of the five tracks, identify a real-world problem and define your own solution."],
+  ["What are the five tracks?", "Machine Design & Mechanism; Thermal & Energy Systems; Sustainable Energy and Materials; Robotics & Automation; and Automobile Innovation."],
+  ["What is Round 0?", "Round 0 is mandatory online PPT/PDF shortlisting through Unstop. Every team must describe its chosen track, identified problem, concept and proposed methodology. Only shortlisted teams advance."],
+  ["Is Day 1 attendance on campus compulsory?", "No. The 8 January build phase is hybrid. Teams may work remotely from anywhere or optionally report to AB3 – 201 (Gallery Classroom), VIT Chennai."],
+  ["What must teams submit during the build phase?", "Every team must maintain a public GitHub repository for project files, CAD models, simulations, code and progress, then submit the repository link on Unstop at scheduled checkpoints. Exact timings and judging criteria will be emailed to shortlisted teams."],
+  ["Is the Day 2 finale compulsory?", "Yes. The 9 January final review and live demonstration at Kamaraj Auditorium, VIT Chennai is strictly offline. Every shortlisted team must attend in person; absence results in disqualification."],
+  ["What software and hardware can we use?", "Use any software or simulation tools you choose, including SolidWorks, ANSYS, Fusion 360, MATLAB, Python or AI-based tools. Bring your own hardware, microcontrollers, fabrication tools and licensed software. Organisers do not provide these."],
+  ["Is overnight stay or accommodation provided?", "No. Overnight stay on the VIT Chennai campus is strictly prohibited. On-campus sessions conclude by evening. Participants arrange their own travel and accommodation; organisers do not provide accommodation or meals."],
+  ["Will VIT students receive OD?", "No. VIT participants will not be provided On Duty (OD). Please check your attendance and academic schedule before registering."],
+  ["Are prizes announced?", "Exciting prizes and certificates will be announced soon. Follow official updates for details."],
+  ["How do I register?", "Every participant must submit an individual registration on this website and complete their own official Unstop registration. Use the same email address on both platforms."],
+  ["How can an organisation support MechNova?", "We welcome sponsorship, industry partnerships, technical resources, mentoring, judging and other support. Use the Contact page to reach the organising team."]
 ];
 
 function Countdown() {
@@ -305,9 +309,9 @@ export default function Home() {
       <ParticleField />
       <div className="mn27-hero-copy">
         <div className="mn27-kicker"><i /> ASME VIT CHENNAI PRESENTS <span>· NEW YEAR EDITION / 2027</span></div>
-        <p className="mn27-hero-label">THE ENGINEERING HACKATHON</p>
+        <p className="mn27-hero-label">24-HOUR HYBRID ENGINEERING HACKATHON</p>
         <h1>THINK IT.<br /><em>ENGINEER</em> IT.<br />MAKE IT <span>WORK.</span></h1>
-        <p className="mn27-hero-desc">A challenge for curious minds who want to do more than imagine. Take on an engineering problem, work through the constraints and make a case for your solution.</p>
+        <p className="mn27-hero-desc">A 24-hour hybrid mechanical, robotics and smart-systems hackathon. Choose a track, define a real-world problem, build your solution and present it to the jury.</p>
         <div className="mn27-hero-ctas">
           <RegistrationLink className="mn27-btn mn27-btn-lime">{unstopUrl ? "REGISTER YOUR TEAM" : "REGISTRATION LINK TO BE ANNOUNCED"} <ArrowUpRight size={16} /></RegistrationLink>
           <a className="mn27-btn mn27-btn-quiet" href="#build">EXPLORE THE BUILD <ArrowDownRight size={16} /></a>
@@ -340,8 +344,8 @@ export default function Home() {
         <div><p className="mn27-overline">REAL PROBLEMS. ENGINEERING THINKING.</p><h2>IDEAS ARE<br />ONLY THE <em>START.</em></h2></div>
         <div className="mn27-about-copy">
           <h3>Engineering is what happens after the idea.</h3>
-          <p>MechNova is an inter-college engineering hackathon hosted by the ASME VIT Chennai Student Section. It brings students together to approach practical challenges with curiosity, technical reasoning and collaboration.</p>
-          <p>Explore a domain, question assumptions, compare possible solutions and communicate the thinking behind your work. The focus is on the process that turns an idea into a considered engineering solution.</p>
+          <p>MechNova: New Year Edition is a 24-hour hybrid mechanical, robotics and smart-systems hackathon organised by the American Society of Mechanical Engineers – VIT Chennai Student Section (ASME VITC), on 8 and 9 January 2027 at Vellore Institute of Technology, Chennai.</p>
+          <p>There are no fixed problem statements. Teams choose one of five tracks, identify a real-world problem and develop their own solution. The event moves from mandatory online PPT/PDF shortlisting to a hybrid build phase and a strictly offline final evaluation.</p>
           <a className="mn27-textlink" href="#build">SEE HOW THE CHALLENGE WORKS <ArrowUpRight size={14} /></a>
         </div>
       </div>
@@ -350,7 +354,7 @@ export default function Home() {
     <section className="mn27-build" id="build">
       <div className="mn27-wrap">
         <div className="mn27-section-tag"><span>02</span> THE BUILD <i /></div>
-        <div className="mn27-heading-row"><div><p className="mn27-overline">FROM BRIEF TO ENGINEERING DECISION</p><h2>EVERY BUILD<br />STARTS IN <em>PIECES.</em></h2></div><p>Good engineering is a sequence of decisions. Understand the problem, work through the constraints and show why your solution makes sense.</p></div>
+        <div className="mn27-heading-row"><div><p className="mn27-overline">FROM BRIEF TO ENGINEERING DECISION</p><h2>EVERY BUILD<br />STARTS IN <em>PIECES.</em></h2></div><p>MechNova is open innovation: choose one track, define your own problem, document the work and explain why your solution makes sense.</p></div>
         <div className="mn27-stage-grid">
           {stages.map((s, i) => <article className="mn27-stage" key={s.n}>
             <div className="mn27-stage-top"><span>{s.n} / 03</span><span>{s.label}</span></div>
@@ -409,17 +413,17 @@ export default function Home() {
 
     <section className="mn27-proof" id="event">
       <div className="mn27-wrap mn27-proof-layout">
-        <div className="mn27-proof-copy"><div className="mn27-section-tag"><span>05</span> EVENT / 2027 <i /></div><p className="mn27-overline">THE NEXT CHALLENGE IS HERE</p><h2>TWO DAYS.<br /><em>ONE SHARED</em><br />CHALLENGE.</h2><p>Meet us at VIT Chennai for two days of engineering discussions, problem-solving and ideas shaped by constraints.</p><RegistrationLink className="mn27-btn mn27-btn-lime">{unstopUrl ? "PARTICIPATION DETAILS" : "REGISTRATION LINK TO BE ANNOUNCED"} <ArrowUpRight size={15} /></RegistrationLink></div>
+        <div className="mn27-proof-copy"><div className="mn27-section-tag"><span>05</span> EVENT / 2027 <i /></div><p className="mn27-overline">THE NEXT CHALLENGE IS HERE</p><h2>TWO DAYS.<br /><em>ONE SHARED</em><br />CHALLENGE.</h2><p>A 24-hour hybrid mechanical, robotics and smart-systems hackathon, ending with a mandatory in-person final review and live demo at Kamaraj Auditorium.</p><RegistrationLink className="mn27-btn mn27-btn-lime">{unstopUrl ? "PARTICIPATION DETAILS" : "REGISTRATION LINK TO BE ANNOUNCED"} <ArrowUpRight size={15} /></RegistrationLink></div>
         <div className="mn27-event-board">
           <div className="mn27-board-head"><span>MECHNOVA / EVENT SPECIFICATION</span><span>CHENNAI · 2027</span></div>
           <div className="mn27-date"><small>JANUARY</small><strong>08<span>—</span>09</strong><b>2027</b></div>
           <div className="mn27-event-facts">
             <div><CalendarDays /><span><small>DATES</small><b>8—9 JANUARY 2027</b></span></div>
-            <div><Clock3 /><span><small>TIME</small><b>9:00 AM — 4:00 PM · BOTH DAYS</b></span></div>
+            <div><Clock3 /><span><small>TIME</small><b>ON-CAMPUS HOURS · 9 AM—4 PM</b></span></div>
             <div><MapPin /><span><small>DAY 1 VENUE</small><b>AB3 · ROOMS 201, 301 &amp; 401</b></span></div>
             <div><MapPin /><span><small>DAY 2 VENUE</small><b>KAMARAJ AUDITORIUM</b></span></div>
             <div><Users /><span><small>ELIGIBILITY</small><b>ALL COLLEGES · TEAMS OF 1—5</b></span></div>
-            <div><Zap /><span><small>FORMAT</small><b>HYBRID · NO OVERNIGHT STAY</b></span></div>
+            <div><Zap /><span><small>FORMAT</small><b>HYBRID BUILD · OFFLINE FINALE</b></span></div>
           </div>
           <div className="mn27-board-foot"><span>HOSTED BY ASME VIT CHENNAI STUDENT SECTION</span><span>MN / 027</span></div>
         </div>
@@ -428,10 +432,10 @@ export default function Home() {
 
     <section className="mn27-next mn27-wrap">
       <div className="mn27-section-tag"><span>06</span> REGISTRATION STATUS <i /></div>
-      <div className="mn27-next-grid"><div><p className="mn27-overline">MECHNOVA / NEW YEAR EDITION</p><h2>THE NEXT<br />EDITION IS<br /><em>BEING BUILT.</em></h2><p>Bring a team of 1–5, choose the engineering domain that interests you and get ready to work through a practical challenge.</p><RegistrationLink className="mn27-btn mn27-btn-lime">{unstopUrl ? "REGISTER ON UNSTOP" : "REGISTRATION LINK TO BE ANNOUNCED"} <ArrowUpRight size={15} /></RegistrationLink></div>
+      <div className="mn27-next-grid"><div><p className="mn27-overline">MECHNOVA / NEW YEAR EDITION</p><h2>THE NEXT<br />EDITION IS<br /><em>BEING BUILT.</em></h2><p>Open to undergraduate and postgraduate students from all colleges. Teams of 1–5. Registration fee: ₹0. Every participant registers individually on this website and on Unstop.</p><RegistrationLink className="mn27-btn mn27-btn-lime">{unstopUrl ? "REGISTER ON UNSTOP" : "REGISTRATION LINK TO BE ANNOUNCED"} <ArrowUpRight size={15} /></RegistrationLink></div>
         <div className="mn27-status-board"><div className="mn27-board-head"><span>EVENT STATUS</span><span>MN / 2027</span></div>
           {[["EDITION","NEW YEAR 2027"],["ORGANISER","ASME VIT CHENNAI"],["VENUE","VIT CHENNAI"],["TRACKS","05 TECHNICAL DOMAINS"],["TEAM SIZE","01—05 MEMBERS"],["PARTNER ENQUIRIES","OPEN"]].map(([k,v])=><div className="mn27-status-row" key={k}><span>{k}</span><b>{v}</b><i /></div>)}
-          <div className="mn27-status-note"><span>PARTICIPANT INFORMATION</span><p>Official registration and submission updates will be published through the MechNova event page.</p></div>
+          <div className="mn27-status-note"><span>PARTICIPANT INFORMATION</span><p>Every participant must register on this website and Unstop. Round 0 PPT/PDF shortlisting and checkpoint submissions are managed through Unstop.</p></div>
         </div>
       </div>
     </section>
@@ -454,7 +458,7 @@ export default function Home() {
     <section className="mn27-register-panel" id="registration">
       <div className="mn27-wrap mn27-register-layout">
         <div><div className="mn27-section-tag"><span>08</span> PARTICIPATION <i /></div><p className="mn27-overline">YOUR IDEA HAS A PLACE HERE</p><h2>READY TO<br /><em>GET TO WORK?</em></h2><p>Bring your curiosity, build a team and take on the challenge with MechNova.</p><RegistrationLink className="mn27-btn mn27-btn-dark">{unstopUrl ? "REGISTER ON UNSTOP" : "REGISTRATION LINK TO BE ANNOUNCED"} <ArrowUpRight size={15} /></RegistrationLink></div>
-        <div className="mn27-register-card"><div className="mn27-register-card-head"><Users /><span>PARTICIPANT INFORMATION</span></div><h3>Make your next idea count.</h3><p>Registration, eligibility and official submission instructions will be maintained on the MechNova Unstop event page.</p><div className="mn27-register-state"><i className={unstopUrl ? "is-live" : ""} />{unstopUrl ? "REGISTRATION LINK CONNECTED" : "OFFICIAL LINK TO BE ANNOUNCED"}</div><div className="mn27-register-foot"><Activity size={15} /><span><b>TEAM SIZE</b><small>1–5 MEMBERS · OPEN TO ALL COLLEGES</small></span></div></div>
+        <div className="mn27-register-card"><div className="mn27-register-card-head"><Users /><span>PARTICIPANT INFORMATION</span></div><h3>Make your next idea count.</h3><p>Submit your own participant details here, then complete your own Unstop registration. Shortlisted teams must attend the offline finale at Kamaraj Auditorium on 9 January.</p><div className="mn27-register-state"><i className={unstopUrl ? "is-live" : ""} />{unstopUrl ? "REGISTRATION LINK CONNECTED" : "OFFICIAL LINK TO BE ANNOUNCED"}</div><div className="mn27-register-foot"><Activity size={15} /><span><b>TEAM SIZE</b><small>1–5 MEMBERS · OPEN TO ALL COLLEGES</small></span></div></div>
       </div>
     </section>
 
