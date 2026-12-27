@@ -36,7 +36,7 @@ export function GET() {
       {
         number: 2,
         title: "GitHub checkpoint submissions",
-        platform: "Unstop",
+        platform: "Email instructions",
         details: "Maintain a public GitHub repository and submit its link at scheduled checkpoints. Exact timings and judging criteria will be emailed to shortlisted teams."
       },
       {
