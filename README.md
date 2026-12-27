@@ -1,6 +1,6 @@
 # MechNova 2027 Website
 
-Official event website for **MechNova – A 24-Hour Hybrid Hackathon (New Year Edition)**, hosted by ASME VIT Chennai Student Section on 8–9 January 2027 at VIT Chennai.
+Official event website for **MechNova – The Engineering Hackathon (New Year Edition)**, hosted by the ASME VIT Chennai Student Section on 8–9 January 2027 at VIT Chennai. The published schedule is 9:00 AM–4:00 PM on both days; the event does not include an overnight stay.
 
 ## Stack
 - Next.js App Router + React + TypeScript
