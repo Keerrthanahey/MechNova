@@ -32,7 +32,8 @@ export default function RegisterPage() {
       <Link className="mn-page-nav-cta" href="#apply">REGISTER <ArrowUpRight size={15}/></Link>
     </header>
 
-    <section className="mn-page-hero mn-register-hero">\n      <PageExperience/>
+    <section className="mn-page-hero mn-register-hero">
+      <PageExperience/>
       <div className="mn-page-eyebrow"><i/> PARTICIPANT DESK / 2027</div>
       <p className="mn-page-index">ASME VIT CHENNAI STUDENT SECTION PRESENTS · NEW YEAR EDITION</p>
       <h1>14 HOURS.<br/><em>ENGINEER</em><br/>WHAT’S NEXT.</h1>
