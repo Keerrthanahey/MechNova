@@ -1753,3 +1753,57 @@ body{background:var(--mn-bg);color:var(--mn-ink)}
   .mn27 .mn27-particle-field{display:none!important}
   .mn27 .mn27-nav,.mn27 .mn27-track{transition:none!important}
 }
+
+
+/* Complete the scroll-reveal map for the current semantic markup. */
+.mn27.motion-ready .mn27-faq-item,
+.mn27.motion-ready .mn27-archive-grid .archive-card,
+.mn27.motion-ready .mn27-archive-note,
+.mn27.motion-ready .mn27-status-row,
+.mn27.motion-ready .mn27-build-caption,
+.mn27.motion-ready .mn27-contact-form{
+  opacity:0;
+  transform:translateY(22px);
+  transition:opacity .68s cubic-bezier(.2,.7,.2,1),transform .68s cubic-bezier(.2,.7,.2,1),border-color .28s ease,box-shadow .28s ease;
+}
+.mn27.motion-ready .mn27-faq-item.mn27-revealed,
+.mn27.motion-ready .mn27-archive-grid .archive-card.mn27-revealed,
+.mn27.motion-ready .mn27-archive-note.mn27-revealed,
+.mn27.motion-ready .mn27-status-row.mn27-revealed,
+.mn27.motion-ready .mn27-build-caption.mn27-revealed,
+.mn27.motion-ready .mn27-contact-form.mn27-revealed{
+  opacity:1;
+  transform:translateY(0);
+}
+.mn27.motion-ready .mn27-archive-grid .archive-card:nth-child(2),
+.mn27.motion-ready .mn27-status-row:nth-child(2),
+.mn27.motion-ready .mn27-faq-item:nth-child(2){transition-delay:.06s}
+.mn27.motion-ready .mn27-archive-grid .archive-card:nth-child(3),
+.mn27.motion-ready .mn27-status-row:nth-child(3),
+.mn27.motion-ready .mn27-faq-item:nth-child(3){transition-delay:.12s}
+.mn27.motion-ready .mn27-archive-grid .archive-card:nth-child(4),
+.mn27.motion-ready .mn27-status-row:nth-child(4),
+.mn27.motion-ready .mn27-faq-item:nth-child(4){transition-delay:.18s}
+.mn27 .mn27-track,.mn27 .archive-card,.mn27 .mn27-stage{
+  transform-style:preserve-3d;
+  transition:transform .32s cubic-bezier(.2,.7,.2,1),opacity .65s ease,border-color .28s ease,box-shadow .28s ease,background .28s ease;
+}
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .mn27 .mn27-track:hover,.mn27 .archive-card:hover,.mn27 .mn27-stage:hover{
+    transform:perspective(1000px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) translateY(-4px);
+    box-shadow:0 16px 34px rgba(15,22,24,.12);
+  }
+}
+@media(hover:none),(max-width:760px){
+  .mn27 .mn27-track,.mn27 .archive-card,.mn27 .mn27-stage{transform:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .mn27.motion-ready .mn27-faq-item,
+  .mn27.motion-ready .mn27-archive-grid .archive-card,
+  .mn27.motion-ready .mn27-archive-note,
+  .mn27.motion-ready .mn27-status-row,
+  .mn27.motion-ready .mn27-build-caption,
+  .mn27.motion-ready .mn27-contact-form{
+    opacity:1!important;transform:none!important;transition:none!important;
+  }
+}
