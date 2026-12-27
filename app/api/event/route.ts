@@ -7,7 +7,7 @@ export function GET() {
     dates: ["2027-01-08", "2027-01-09"],
     organiser: "American Society of Mechanical Engineers – VIT Chennai Student Section (ASME VITC)",
     institution: "Vellore Institute of Technology (VIT), Chennai",
-    format: "14-hour hybrid hackathon · 9:00 AM–4:00 PM on both days · mandatory offline finale",
+    format: "14-hour hybrid hackathon · 7 scheduled hours per day · 9:00 AM–4:00 PM on 8 and 9 January · mandatory offline finale",\n    durationHours: 14,\n    dailySchedule: { start: "09:00", end: "16:00", scheduledHoursPerDay: 7, days: 2, timezone: "Asia/Kolkata" },
     registrationFeeINR: 0,
     eligibility: "Undergraduate and postgraduate students from all colleges and universities",
     teamSize: { minimum: 1, maximum: 5 },
