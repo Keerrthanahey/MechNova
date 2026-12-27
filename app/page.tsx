@@ -302,7 +302,7 @@ export default function Home() {
       </div>
       <button className="mn27-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
     </header>
-    {menuOpen && <nav className="mn27-mobile">{nav}<button className="mn27-theme-toggle" type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? <Sun size={16} /> : <Moon size={16} />} {theme === "dark" ? "LIGHT MODE" : "DARK MODE"}</button><RegistrationLink className="mn27-mobile-register">{unstopUrl ? "REGISTER NOW" : "REGISTRATION SOON"} <ArrowUpRight size={14} /></RegistrationLink><a href={asmeUrl} target="_blank" rel="noreferrer">ASME CHAPTER <ExternalLink size={12} /></a></nav>}
+    {menuOpen && <nav className="mn27-mobile">{nav}<button className="mn27-theme-toggle" type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? <Sun size={16} /> : <Moon size={16} />} {theme === "dark" ? "LIGHT MODE" : "DARK MODE"}</button><RegistrationLink className="mn27-mobile-register">"REGISTER AS A PARTICIPANT" <ArrowUpRight size={14} /></RegistrationLink><a href={asmeUrl} target="_blank" rel="noreferrer">ASME CHAPTER <ExternalLink size={12} /></a></nav>}
 
     <section className="mn27-hero">
       <div className="mn27-hero-grid" />
@@ -313,7 +313,7 @@ export default function Home() {
         <h1>THINK IT.<br /><em>ENGINEER</em> IT.<br />MAKE IT <span>WORK.</span></h1>
         <p className="mn27-hero-desc">A 24-hour hybrid mechanical, robotics and smart-systems hackathon. Choose a track, define a real-world problem, build your solution and present it to the jury.</p>
         <div className="mn27-hero-ctas">
-          <RegistrationLink className="mn27-btn mn27-btn-lime">{unstopUrl ? "REGISTER YOUR TEAM" : "REGISTRATION LINK TO BE ANNOUNCED"} <ArrowUpRight size={16} /></RegistrationLink>
+          <RegistrationLink className="mn27-btn mn27-btn-lime">"REGISTER AS A PARTICIPANT" <ArrowUpRight size={16} /></RegistrationLink>
           <a className="mn27-btn mn27-btn-quiet" href="#build">EXPLORE THE BUILD <ArrowDownRight size={16} /></a>
         </div>
         <div className="mn27-hero-data">
@@ -413,7 +413,7 @@ export default function Home() {
 
     <section className="mn27-proof" id="event">
       <div className="mn27-wrap mn27-proof-layout">
-        <div className="mn27-proof-copy"><div className="mn27-section-tag"><span>05</span> EVENT / 2027 <i /></div><p className="mn27-overline">THE NEXT CHALLENGE IS HERE</p><h2>TWO DAYS.<br /><em>ONE SHARED</em><br />CHALLENGE.</h2><p>A 24-hour hybrid mechanical, robotics and smart-systems hackathon, ending with a mandatory in-person final review and live demo at Kamaraj Auditorium.</p><RegistrationLink className="mn27-btn mn27-btn-lime">{unstopUrl ? "PARTICIPATION DETAILS" : "REGISTRATION LINK TO BE ANNOUNCED"} <ArrowUpRight size={15} /></RegistrationLink></div>
+        <div className="mn27-proof-copy"><div className="mn27-section-tag"><span>05</span> EVENT / 2027 <i /></div><p className="mn27-overline">THE NEXT CHALLENGE IS HERE</p><h2>TWO DAYS.<br /><em>ONE SHARED</em><br />CHALLENGE.</h2><p>A 24-hour hybrid mechanical, robotics and smart-systems hackathon, ending with a mandatory in-person final review and live demo at Kamaraj Auditorium.</p><RegistrationLink className="mn27-btn mn27-btn-lime">"PARTICIPANT DETAILS" <ArrowUpRight size={15} /></RegistrationLink></div>
         <div className="mn27-event-board">
           <div className="mn27-board-head"><span>MECHNOVA / EVENT SPECIFICATION</span><span>CHENNAI · 2027</span></div>
           <div className="mn27-date"><small>JANUARY</small><strong>08<span>—</span>09</strong><b>2027</b></div>
@@ -432,7 +432,7 @@ export default function Home() {
 
     <section className="mn27-next mn27-wrap">
       <div className="mn27-section-tag"><span>06</span> REGISTRATION STATUS <i /></div>
-      <div className="mn27-next-grid"><div><p className="mn27-overline">MECHNOVA / NEW YEAR EDITION</p><h2>THE NEXT<br />EDITION IS<br /><em>BEING BUILT.</em></h2><p>Open to undergraduate and postgraduate students from all colleges. Teams of 1–5. Registration fee: ₹0. Every participant registers individually on this website and on Unstop.</p><RegistrationLink className="mn27-btn mn27-btn-lime">{unstopUrl ? "REGISTER ON UNSTOP" : "REGISTRATION LINK TO BE ANNOUNCED"} <ArrowUpRight size={15} /></RegistrationLink></div>
+      <div className="mn27-next-grid"><div><p className="mn27-overline">MECHNOVA / NEW YEAR EDITION</p><h2>THE NEXT<br />EDITION IS<br /><em>BEING BUILT.</em></h2><p>Open to undergraduate and postgraduate students from all colleges. Teams of 1–5. Registration fee: ₹0. Every participant registers individually on this website and on Unstop.</p><RegistrationLink className="mn27-btn mn27-btn-lime">"REGISTER AS A PARTICIPANT" <ArrowUpRight size={15} /></RegistrationLink></div>
         <div className="mn27-status-board"><div className="mn27-board-head"><span>EVENT STATUS</span><span>MN / 2027</span></div>
           {[["EDITION","NEW YEAR 2027"],["ORGANISER","ASME VIT CHENNAI"],["VENUE","VIT CHENNAI"],["TRACKS","05 TECHNICAL DOMAINS"],["TEAM SIZE","01—05 MEMBERS"],["PARTNER ENQUIRIES","OPEN"]].map(([k,v])=><div className="mn27-status-row" key={k}><span>{k}</span><b>{v}</b><i /></div>)}
           <div className="mn27-status-note"><span>PARTICIPANT INFORMATION</span><p>Every participant must register on this website and Unstop. Round 0 PPT/PDF shortlisting and checkpoint submissions are managed through Unstop.</p></div>
@@ -486,7 +486,7 @@ export default function Home() {
     {selectedTrack && <div className="mn27-track-modal" role="dialog" aria-modal="true" aria-label="Track details" onClick={() => setSelectedTrack(null)}>
       <div className="mn27-track-modal-card" onClick={e => e.stopPropagation()}>
         <button className="mn27-modal-close" onClick={() => setSelectedTrack(null)} aria-label="Close track details"><X /></button>
-        {tracks.filter(t => t.n === selectedTrack).map(t => <div key={t.n}><p className="mn27-overline">MECHNOVA / TRACK {t.n}</p><t.icon size={38} strokeWidth={1.2} /><h2>{t.title}</h2><p>{t.detail}</p><RegistrationLink className="mn27-btn mn27-btn-lime">{unstopUrl ? "REGISTER FOR MECHNOVA" : "REGISTRATION LINK TO BE ANNOUNCED"} <ArrowUpRight size={15} /></RegistrationLink></div>)}
+        {tracks.filter(t => t.n === selectedTrack).map(t => <div key={t.n}><p className="mn27-overline">MECHNOVA / TRACK {t.n}</p><t.icon size={38} strokeWidth={1.2} /><h2>{t.title}</h2><p>{t.detail}</p><RegistrationLink className="mn27-btn mn27-btn-lime">"PARTICIPANT REGISTRATION" <ArrowUpRight size={15} /></RegistrationLink></div>)}
       </div>
     </div>}
 
