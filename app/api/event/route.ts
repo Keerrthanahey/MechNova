@@ -3,11 +3,11 @@ import { NextResponse } from "next/server";
 export function GET() {
   return NextResponse.json({
     name: "MechNova: New Year Edition",
-    description: "24-hour hybrid mechanical, robotics and smart-systems hackathon",
+    description: "14-hour hybrid mechanical, robotics and smart-systems hackathon",
     dates: ["2027-01-08", "2027-01-09"],
     organiser: "American Society of Mechanical Engineers – VIT Chennai Student Section (ASME VITC)",
     institution: "Vellore Institute of Technology (VIT), Chennai",
-    format: "24-hour hybrid hackathon with mandatory offline finale",
+    format: "14-hour hybrid hackathon · 9:00 AM–4:00 PM on both days · mandatory offline finale",
     registrationFeeINR: 0,
     eligibility: "Undergraduate and postgraduate students from all colleges and universities",
     teamSize: { minimum: 1, maximum: 5 },
