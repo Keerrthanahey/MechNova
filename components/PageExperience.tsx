@@ -33,7 +33,7 @@ export default function PageExperience() {
       rx += (x-rx)*0.17; ry += (y-ry)*0.17;
       if (dot) dot.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
       if (ring) ring.style.transform = `translate3d(${rx}px,${ry}px,0) translate(-50%,-50%)`;
-      raf = requestAnimationFrame(render);
+      if (Math.abs(x-rx)+Math.abs(y-ry)>0.35) raf = requestAnimationFrame(render);\n      else raf = 0;
     };
     const leave = () => { if(dot)dot.style.opacity="0"; if(ring)ring.style.opacity="0"; };
     const scroll = () => {
@@ -57,7 +57,7 @@ export default function PageExperience() {
     if(finePointer && !reduced) {
       window.addEventListener("pointermove",move,{passive:true});
       window.addEventListener("pointerleave",leave);
-      cards.forEach(card=>{card.addEventListener("pointermove",tilt);card.addEventListener("pointerleave",reset);});
+      cards.forEach(card=>{card.addEventListener("pointermove",tilt);card.addEventListener("pointerleave",onLeave);});
     }
     window.addEventListener("scroll",scroll,{passive:true});
     scroll();
@@ -66,7 +66,7 @@ export default function PageExperience() {
       window.removeEventListener("pointermove",move);
       window.removeEventListener("pointerleave",leave);
       window.removeEventListener("scroll",scroll);
-      cards.forEach(card=>{card.removeEventListener("pointermove",tilt);card.removeEventListener("pointerleave",reset);reset({currentTarget:card} as unknown as PointerEvent);});
+      cards.forEach(card=>{card.removeEventListener("pointermove",tilt);card.removeEventListener("pointerleave",onLeave);reset(card);});
     };
   }, []);
 
