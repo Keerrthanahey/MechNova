@@ -2144,3 +2144,9 @@ body{background:var(--mn-bg);color:var(--mn-ink)}
  .mn-page-cursor-dot,.mn-page-cursor-ring{display:none!important}
  .mn-page :is(.mn-page-track-grid article,.mn-event-rounds article,.mn-event-tool-grid article,.mn-contact-coordinator-grid article,.mn-contact-route-grid a,.mn-event-prizes){transform:none!important;transition:none!important}
 }
+
+
+/* Keep sticky glass navigation active without clipping the document scroll container */
+.mn27,.mn-page{overflow:clip!important}
+.mn27-nav{position:sticky!important;top:0;z-index:80}
+.mn-page-nav{position:sticky!important;top:0;z-index:80}
