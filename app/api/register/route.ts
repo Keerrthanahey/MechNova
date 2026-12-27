@@ -24,10 +24,9 @@ export async function POST(request:NextRequest) {
     const teamSize=Number(body.teamSize);
     const track=clean(body.track,80);
     const teamMembers=clean(body.teamMembers,1200);
-    const unstopId=clean(body.unstopId,80);
-    const unstopConfirmed=body.unstopConfirmed===true || body.unstopConfirmed==="yes";
-    if(fullName.length<2 || !validEmail(email) || phone.length<8 || college.length<2 || !yearOfStudy || !["Individual","Team Lead","Team Member"].includes(participationType) || !Number.isInteger(teamSize) || teamSize<1 || teamSize>5 || !tracks.has(track)) {
-      return NextResponse.json({error:"Please complete all required fields, choose a valid track and complete the required fields."},{status:400});
+    const consent=body.consent===true || body.consent==="yes";
+    if(fullName.length<2 || !validEmail(email) || phone.length<8 || college.length<2 || !yearOfStudy || !["Individual","Team Lead","Team Member"].includes(participationType) || !Number.isInteger(teamSize) || teamSize<1 || teamSize>5 || !tracks.has(track) || !consent) {
+      return NextResponse.json({error:"Please complete all required fields and confirm that your details are accurate."},{status:400});
     }
     if(participationType==="Individual" && teamSize!==1) return NextResponse.json({error:"Individual registrations must have a team size of one."},{status:400});
     if(participationType!=="Individual" && !teamName) return NextResponse.json({error:"Please enter your team name."},{status:400});
@@ -46,14 +45,12 @@ export async function POST(request:NextRequest) {
       team_size INTEGER NOT NULL CHECK (team_size BETWEEN 1 AND 5),
       track TEXT NOT NULL,
       team_members TEXT,
-      unstop_id TEXT,
-      unstop_confirmed BOOLEAN NOT NULL DEFAULT FALSE,
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
       updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     )`;
     const rows=await sql`INSERT INTO mechnova_registrations
-      (full_name,email,phone,college,year_of_study,participation_type,team_name,team_size,track,team_members,unstop_id,unstop_confirmed)
-      VALUES (${fullName},${email},${phone},${college},${yearOfStudy},${participationType},${teamName||null},${teamSize},${track},${teamMembers||null},${unstopId||null},TRUE)
+      (full_name,email,phone,college,year_of_study,participation_type,team_name,team_size,track,team_members)
+      VALUES (${fullName},${email},${phone},${college},${yearOfStudy},${participationType},${teamName||null},${teamSize},${track},${teamMembers||null})
       ON CONFLICT (email) DO UPDATE SET full_name=EXCLUDED.full_name,phone=EXCLUDED.phone,college=EXCLUDED.college,year_of_study=EXCLUDED.year_of_study,participation_type=EXCLUDED.participation_type,team_name=EXCLUDED.team_name,team_size=EXCLUDED.team_size,track=EXCLUDED.track,team_members=EXCLUDED.team_members,updated_at=NOW()
       RETURNING id`;
     return NextResponse.json({ok:true,registrationId:rows[0].id,message:"Your MechNova website registration has been saved. Check your registered email for further instructions."},{headers:{"Cache-Control":"no-store"}});
