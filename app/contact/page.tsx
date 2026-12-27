@@ -52,7 +52,7 @@ export default function ContactPage() {
 
     <section className="mn-page-section mn-contact-faq">
       <div className="mn-page-section-label"><span>03</span> BEFORE YOU WRITE <i/></div>
-      <div className="mn-page-section-heading"><div><p className="mn-page-overline">QUICK ROUTING</p><h2>THE RIGHT<br/><em>CONVERSATION.</em></h2></div><p>For participant registration and official entry instructions, use Unstop. For all other questions, use the enquiry form.</p></div>
+      <div className="mn-page-section-heading"><div><p className="mn-page-overline">QUICK ROUTING</p><h2>THE RIGHT<br/><em>CONVERSATION.</em></h2></div><p>For participant registration, use the MechNova registration page. For all other questions, use the enquiry form.</p></div>
       <div className="mn-contact-route-grid"><Link href="/register"><span>01 / PARTICIPANTS</span><b>Registration and event information</b><ArrowUpRight/></Link><a href="#enquiry"><span>02 / PARTNERS</span><b>Sponsorship, resources and collaboration</b><ArrowUpRight/></a><a href="#coordinators"><span>03 / COORDINATORS</span><b>Speak directly with the student team</b><ArrowUpRight/></a></div>
     </section>
     <footer className="mn-page-footer"><Link href="/"><ArrowLeft size={14}/> BACK TO MECHNOVA</Link><span>ASME VIT CHENNAI STUDENT SECTION · 2027</span><Link href="/register">PARTICIPANT REGISTRATION <ArrowUpRight size={14}/></Link></footer>
