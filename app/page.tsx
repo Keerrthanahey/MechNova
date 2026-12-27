@@ -41,7 +41,7 @@ const reasons = [
 ];
 
 const faqs = [
-  ["What is MechNova?", "MechNova: New Year Edition is a 24-hour hybrid mechanical, robotics and smart-systems hackathon organised by the American Society of Mechanical Engineers – VIT Chennai Student Section (ASME VITC), on 8–9 January 2027."],
+  ["What is MechNova?", "MechNova: New Year Edition is a 14-hour hybrid mechanical, robotics and smart-systems hackathon organised by the American Society of Mechanical Engineers – VIT Chennai Student Section (ASME VITC), on 8–9 January 2027."],
   ["Who can participate and what is the fee?", "Undergraduate and postgraduate students from all colleges and universities may participate. Teams can have 1–5 members, and registration is free (₹0). Individual participation is also allowed."],
   ["Are fixed problem statements provided?", "No. This is open innovation within your chosen track. Select one of the five tracks, identify a real-world problem and define your own solution."],
   ["What are the five tracks?", "Machine Design & Mechanism; Thermal & Energy Systems; Sustainable Energy and Materials; Robotics & Automation; and Automobile Innovation."],
@@ -310,7 +310,7 @@ export default function Home() {
         <div className="mn27-kicker"><i /> ASME VIT CHENNAI PRESENTS <span>· NEW YEAR EDITION / 2027</span></div>
         <p className="mn27-hero-label">24-HOUR HYBRID ENGINEERING HACKATHON</p>
         <h1>THINK IT.<br /><em>ENGINEER</em> IT.<br />MAKE IT <span>WORK.</span></h1>
-        <p className="mn27-hero-desc">A 24-hour hybrid mechanical, robotics and smart-systems hackathon. Choose a track, define a real-world problem, build your solution and present it to the jury.</p>
+        <p className="mn27-hero-desc">A 14-hour hybrid mechanical, robotics and smart-systems hackathon. Choose a track, define a real-world problem, build your solution and present it to the jury.</p>
         <div className="mn27-hero-ctas">
           <RegistrationLink className="mn27-btn mn27-btn-lime">REGISTER AS A PARTICIPANT <ArrowUpRight size={16} /></RegistrationLink>
           <a className="mn27-btn mn27-btn-quiet" href="#build">EXPLORE THE BUILD <ArrowDownRight size={16} /></a>
@@ -343,7 +343,7 @@ export default function Home() {
         <div><p className="mn27-overline">REAL PROBLEMS. ENGINEERING THINKING.</p><h2>IDEAS ARE<br />ONLY THE <em>START.</em></h2></div>
         <div className="mn27-about-copy">
           <h3>Engineering is what happens after the idea.</h3>
-          <p>MechNova: New Year Edition is a 24-hour hybrid mechanical, robotics and smart-systems hackathon organised by the American Society of Mechanical Engineers – VIT Chennai Student Section (ASME VITC), on 8 and 9 January 2027 at Vellore Institute of Technology, Chennai.</p>
+          <p>MechNova: New Year Edition is a 14-hour hybrid mechanical, robotics and smart-systems hackathon organised by the American Society of Mechanical Engineers – VIT Chennai Student Section (ASME VITC), on 8 and 9 January 2027 at Vellore Institute of Technology, Chennai.</p>
           <p>There are no fixed problem statements. Teams choose one of five tracks, identify a real-world problem and develop their own solution. The event moves from mandatory online PPT/PDF shortlisting to a hybrid build phase and a strictly offline final evaluation.</p>
           <a className="mn27-textlink" href="#build">SEE HOW THE CHALLENGE WORKS <ArrowUpRight size={14} /></a>
         </div>
@@ -412,7 +412,7 @@ export default function Home() {
 
     <section className="mn27-proof" id="event">
       <div className="mn27-wrap mn27-proof-layout">
-        <div className="mn27-proof-copy"><div className="mn27-section-tag"><span>05</span> EVENT / 2027 <i /></div><p className="mn27-overline">THE NEXT CHALLENGE IS HERE</p><h2>TWO DAYS.<br /><em>ONE SHARED</em><br />CHALLENGE.</h2><p>A 24-hour hybrid mechanical, robotics and smart-systems hackathon, ending with a mandatory in-person final review and live demo at Kamaraj Auditorium.</p><RegistrationLink className="mn27-btn mn27-btn-lime">PARTICIPANT DETAILS <ArrowUpRight size={15} /></RegistrationLink></div>
+        <div className="mn27-proof-copy"><div className="mn27-section-tag"><span>05</span> EVENT / 2027 <i /></div><p className="mn27-overline">THE NEXT CHALLENGE IS HERE</p><h2>TWO DAYS.<br /><em>ONE SHARED</em><br />CHALLENGE.</h2><p>A 14-hour hybrid mechanical, robotics and smart-systems hackathon, ending with a mandatory in-person final review and live demo at Kamaraj Auditorium.</p><RegistrationLink className="mn27-btn mn27-btn-lime">PARTICIPANT DETAILS <ArrowUpRight size={15} /></RegistrationLink></div>
         <div className="mn27-event-board">
           <div className="mn27-board-head"><span>MECHNOVA / EVENT SPECIFICATION</span><span>CHENNAI · 2027</span></div>
           <div className="mn27-date"><small>JANUARY</small><strong>08<span>—</span>09</strong><b>2027</b></div>
