@@ -172,28 +172,79 @@ export default function Home() {
     if (!root || !finePointer) return;
     const dot = root.querySelector<HTMLElement>(".mn27-cursor-dot");
     const ring = root.querySelector<HTMLElement>(".mn27-cursor-ring");
+    const hint = root.querySelector<HTMLElement>(".mn27-cursor-hint");
     if (!dot || !ring) return;
+
+    let pointerX = -100, pointerY = -100;
+    let ringX = -100, ringY = -100;
+    let raf = 0;
+    let activeMagnet: HTMLElement | null = null;
+    const magneticTargets = root.querySelectorAll<HTMLElement>(".mn27-btn,.mn27-register,.mn27-navlinks a,.mn27-track");
+
+    const render = () => {
+      ringX += (pointerX - ringX) * 0.16;
+      ringY += (pointerY - ringY) * 0.16;
+      dot.style.transform = `translate3d(${pointerX}px,${pointerY}px,0) translate(-50%,-50%)`;
+      ring.style.transform = `translate3d(${ringX}px,${ringY}px,0) translate(-50%,-50%)`;
+      raf = requestAnimationFrame(render);
+    };
     const move = (event: PointerEvent) => {
-      const position = `translate3d(${event.clientX}px,${event.clientY}px,0) translate(-50%,-50%)`;
-      dot.style.transform = position;
-      ring.style.transform = position;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
       dot.style.opacity = "1";
       ring.style.opacity = "1";
+      if (!raf) raf = requestAnimationFrame(render);
+
+      const target = (event.target as HTMLElement).closest<HTMLElement>(".mn27-btn,.mn27-register");
+      if (activeMagnet && activeMagnet !== target) {
+        activeMagnet.style.removeProperty("--magnet-x");
+        activeMagnet.style.removeProperty("--magnet-y");
+      }
+      activeMagnet = target;
+      if (activeMagnet) {
+        const rect = activeMagnet.getBoundingClientRect();
+        const dx = (event.clientX - (rect.left + rect.width / 2)) * 0.10;
+        const dy = (event.clientY - (rect.top + rect.height / 2)) * 0.10;
+        activeMagnet.style.setProperty("--magnet-x", `${dx}px`);
+        activeMagnet.style.setProperty("--magnet-y", `${dy}px`);
+      }
     };
-    const enter = (event: PointerEvent) => {
-      if ((event.target as HTMLElement).closest("a,button,[role='button'],input,textarea,select")) ring.classList.add("is-hover");
-      else ring.classList.remove("is-hover");
+    const setHover = (event: PointerEvent) => {
+      const target = event.target as HTMLElement;
+      const interactive = target.closest("a,button,[role='button'],input,textarea,select,.mn27-wheel");
+      ring.classList.toggle("is-hover", Boolean(interactive));
+      ring.classList.toggle("is-drag", Boolean(target.closest(".mn27-wheel.is-dragging")));
+      if (hint) hint.textContent = target.closest(".mn27-wheel") ? "DRAG TO ROTATE" : "MOVE TO EXPLORE";
     };
-    const leave = () => { dot.style.opacity = "0"; ring.style.opacity = "0"; };
-    window.addEventListener("pointermove", move);
-    root.addEventListener("pointerover", enter);
-    root.addEventListener("pointerout", enter);
+    const down = () => ring.classList.add("is-press");
+    const up = () => ring.classList.remove("is-press");
+    const leave = () => {
+      dot.style.opacity = "0";
+      ring.style.opacity = "0";
+      if (activeMagnet) {
+        activeMagnet.style.removeProperty("--magnet-x");
+        activeMagnet.style.removeProperty("--magnet-y");
+        activeMagnet = null;
+      }
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("pointerdown", down);
+    window.addEventListener("pointerup", up);
+    root.addEventListener("pointerover", setHover);
+    root.addEventListener("pointerout", setHover);
     root.addEventListener("pointerleave", leave);
     return () => {
       window.removeEventListener("pointermove", move);
-      root.removeEventListener("pointerover", enter);
-      root.removeEventListener("pointerout", enter);
+      window.removeEventListener("pointerdown", down);
+      window.removeEventListener("pointerup", up);
+      root.removeEventListener("pointerover", setHover);
+      root.removeEventListener("pointerout", setHover);
       root.removeEventListener("pointerleave", leave);
+      cancelAnimationFrame(raf);
+      if (activeMagnet) {
+        activeMagnet.style.removeProperty("--magnet-x");
+        activeMagnet.style.removeProperty("--magnet-y");
+      }
     };
   }, []);
 
