@@ -30,7 +30,7 @@ export default function SmoothScroll() {
       if (!page) return;
 
       const reveal = [
-        ".mn-page-hero > *:not(.mn-page-visual-layer)",
+        ".mn-page-hero .mn-page-eyebrow",\n        ".mn-page-hero .mn-page-index",\n        ".mn-page-hero h1",\n        ".mn-page-hero .mn-page-lead",\n        ".mn-page-hero .mn-page-actions",\n        ".mn-page-hero .mn-page-hero-meta",\n        ".mn-page-hero .mn-page-hero-mark",
         ".mn-page-section-label",
         ".mn-page-section-heading",
         ".mn-page-split",
