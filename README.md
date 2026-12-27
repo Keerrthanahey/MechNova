@@ -4,9 +4,9 @@ Official event website for **MechNova – The Engineering Hackathon (New Year Ed
 
 ## Confirmed event information
 - Format: 24-hour hybrid mechanical, robotics and smart-systems hackathon.
-- Round 0: mandatory online PPT/PDF shortlisting through Unstop; only shortlisted teams advance.
+- Round 0: mandatory online PPT/PDF shortlisting; submission instructions are emailed to website-registered participants.
 - Day 1 (8 Jan): hybrid build phase; remote participation is allowed and optional campus reporting is at AB3 – 201 (Gallery Classroom).
-- Checkpoints: each team maintains a public GitHub repository and submits its link through Unstop at scheduled checkpoints; details are emailed to shortlisted teams.
+- Checkpoints: each team maintains a public GitHub repository and submits its link at scheduled checkpoints using instructions emailed to shortlisted teams.
 - Day 2 (9 Jan): mandatory strictly offline final review and live demo at Kamaraj Auditorium; absence means disqualification.
 - Campus hours: 9:00 AM–4:00 PM; no overnight campus stay. Participants arrange their own travel and accommodation; meals are not provided.
 - VIT students are not provided OD; check attendance and academic schedules.
@@ -22,12 +22,10 @@ Official event website for **MechNova – The Engineering Hackathon (New Year Ed
 - Responsive custom CSS
 - Neon PostgreSQL for participant registration
 - Resend for contact enquiry email delivery
-- Unstop for official event-platform registration
 
 ## Participant registration
-The `/register` page collects each participant’s own details. Every participant, including every team member, must submit an individual MechNova website form and complete an individual official Unstop registration, using the same email on both platforms.
+The `/register` page is the sole participant registration channel. Every participant, including every team member, must submit an individual MechNova website form.
 
-Official listing: https://unstop.com/hackathons/mechnova-new-year-edition-vellore-institute-of-technology-vit-chennai-1894842
 
 - `POST /api/register` validates and stores registrations in Neon PostgreSQL.
 - `GET /api/registrations` returns the latest 500 entries only with `Authorization: Bearer <MECHNOVA_ADMIN_TOKEN>`.
@@ -44,7 +42,6 @@ Official listing: https://unstop.com/hackathons/mechnova-new-year-edition-vellor
 Set these in Vercel:
 - `DATABASE_URL` – Neon PostgreSQL connection string (required for participant registration).
 - `MECHNOVA_ADMIN_TOKEN` – long random secret for private registration records endpoint.
-- `NEXT_PUBLIC_UNSTOP_URL` – official Unstop listing URL.
 - `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` – optional contact email delivery.
 
 Apply `db/migrations/001_mechnova_registrations.sql` to Neon before opening registration. The APIs also create their tables defensively on first submission.
