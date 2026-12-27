@@ -37,7 +37,7 @@ const reasons = [
 
 const faqs = [
   ["When is MechNova?", "MechNova takes place on 8–9 January 2027 at VIT Chennai."],
-  ["Where are the venues?", "Day 1 will be held in the AB3 classrooms. Day 2 will be held at Kamaraj Auditorium, VIT Chennai."],
+  ["Where are the venues?", "On 8 January, MechNova will use AB3 classrooms 201, 301 and 401 at VIT Chennai. On 9 January, the event will be held at Kamaraj Auditorium."],
   ["Who is eligible to participate?", "Students from all colleges and academic disciplines are welcome. You do not need to be a mechanical engineering student to take part."],
   ["Can I participate individually?", "Yes. You can participate individually or as a team of up to 5 members."],
   ["What are the event timings?", "The scheduled event hours are 9:00 AM–4:00 PM on both days."],
@@ -442,7 +442,7 @@ export default function Home() {
           <div className="mn27-event-facts">
             <div><CalendarDays /><span><small>DATES</small><b>8—9 JANUARY 2027</b></span></div>
             <div><Clock3 /><span><small>TIME</small><b>9:00 AM — 4:00 PM · BOTH DAYS</b></span></div>
-            <div><MapPin /><span><small>DAY 1 VENUE</small><b>AB3 GALLERY CLASSROOMS</b></span></div>
+            <div><MapPin /><span><small>DAY 1 VENUE</small><b>AB3 · ROOMS 201, 301 &amp; 401</b></span></div>
             <div><MapPin /><span><small>DAY 2 VENUE</small><b>KAMARAJ AUDITORIUM</b></span></div>
             <div><Users /><span><small>ELIGIBILITY</small><b>ALL COLLEGES · TEAMS OF 1—5</b></span></div>
             <div><Zap /><span><small>FORMAT</small><b>HYBRID · NO OVERNIGHT STAY</b></span></div>
