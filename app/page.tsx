@@ -277,6 +277,8 @@ export default function Home() {
     <a href="#event" onClick={() => setMenuOpen(false)}>EVENT</a>
     <a href="#why" onClick={() => setMenuOpen(false)}>WHY MECHNOVA</a>
     <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
+    <a href="/register" onClick={() => setMenuOpen(false)}>PARTICIPANTS</a>
+    <a href="/contact" onClick={() => setMenuOpen(false)}>CONTACT</a>
   </>;
 
   return <main className="mn27" id="top" data-theme={theme}>
@@ -490,7 +492,7 @@ export default function Home() {
     <footer className="mn27-footer">
       <a className="mn27-brand" href="#top" aria-label="MechNova home"><img src="/mechnova-logo.svg" alt="MechNova — ASME VIT Chennai" /></a>
       <p>THINK IT. ENGINEER IT. MAKE IT WORK.</p>
-      <div><a href={asmeUrl} target="_blank" rel="noreferrer">ASME VIT CHENNAI <ExternalLink size={12} /></a><a href="#top">BACK TO TOP <ArrowUpRight size={12} /></a></div>
+      <div><a href="/register">PARTICIPANT REGISTRATION <ArrowUpRight size={12} /></a><a href="/contact">CONTACT THE TEAM <ArrowUpRight size={12} /></a><a href={asmeUrl} target="_blank" rel="noreferrer">ASME VIT CHENNAI <ExternalLink size={12} /></a><a href="#top">BACK TO TOP <ArrowUpRight size={12} /></a></div>
       <small>© 2027 MECHNOVA · VIT CHENNAI</small>
     </footer>
   </main>;
