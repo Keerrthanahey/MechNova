@@ -131,7 +131,6 @@ export default function MechanicalScene() {
         <Sparkles count={52} scale={6.2} size={1.5} speed={0.16} color="#f4d98a" />
         <OrbitControls enablePan={false} enableZoom={false} enableRotate rotateSpeed={0.45} minPolarAngle={Math.PI / 3} maxPolarAngle={Math.PI / 1.7} />
       </Canvas>
-      <span className="scene-label">MECHANISM / SCROLL TO DISASSEMBLE</span>
     </div>
   );
 }
