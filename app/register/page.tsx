@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, CalendarDays, Clock3, MapPin, Users, Wrench, Layers3, ClipboardCheck, Presentation, Github, Laptop, ShieldAlert, Trophy, FileText, Monitor, Code2 } from "lucide-react";
 import RegistrationForm from "@/components/RegistrationForm";
+import PageExperience from "@/components/PageExperience";
 
 const tracks = [
   "Machine Design & Mechanism",
@@ -24,17 +25,17 @@ const rounds = [
 
 export default function RegisterPage() {
   return <main className="mn-page">
-    <div className="mn-page-ticker">MECHNOVA 2027 <span>·</span> 24-HOUR HYBRID HACKATHON <span>·</span> 08—09 JANUARY <span>·</span> VIT CHENNAI</div>
+    <div className="mn-page-ticker">MECHNOVA 2027 <span>·</span> 14-HOUR HYBRID HACKATHON · 9 AM—4 PM BOTH DAYS <span>·</span> 08—09 JANUARY <span>·</span> VIT CHENNAI</div>
     <header className="mn-page-nav">
       <Link href="/" className="mn-page-brand"><img src="/mechnova-logo.svg" alt="MechNova — ASME VIT Chennai" /></Link>
       <nav><Link href="/">HOME</Link><Link href="/contact">CONTACT</Link><a href="#eligibility">ELIGIBILITY</a><a href="#tracks">TRACKS</a><a href="#format">FORMAT</a><a href="#guidelines">GUIDELINES</a></nav>
       <Link className="mn-page-nav-cta" href="#apply">REGISTER <ArrowUpRight size={15}/></Link>
     </header>
 
-    <section className="mn-page-hero mn-register-hero">
+    <section className="mn-page-hero mn-register-hero">\n      <PageExperience/>
       <div className="mn-page-eyebrow"><i/> PARTICIPANT DESK / 2027</div>
       <p className="mn-page-index">ASME VIT CHENNAI STUDENT SECTION PRESENTS · NEW YEAR EDITION</p>
-      <h1>24 HOURS.<br/><em>ENGINEER</em><br/>WHAT’S NEXT.</h1>
+      <h1>14 HOURS.<br/><em>ENGINEER</em><br/>WHAT’S NEXT.</h1>
       <p className="mn-page-lead">A 14-hour hybrid mechanical, robotics and smart-systems hackathon, with sessions from 9:00 AM to 4:00 PM on both days. Define a real-world problem, develop your own engineering solution and present it to the jury.</p>
       <div className="mn-page-actions">
         <a className="mn-page-primary" href="#apply">REGISTER ON MECHNOVA <ArrowUpRight size={16}/></a>
