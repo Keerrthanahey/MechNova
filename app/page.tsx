@@ -17,8 +17,7 @@ const unstopUrl = process.env.NEXT_PUBLIC_UNSTOP_URL || "https://unstop.com/hack
 const asmeUrl = "https://asme-vit-chennai-student-chapter.vercel.app/";
 
 function RegistrationLink({ className, children }: { className: string; children: ReactNode }) {
-  if (unstopUrl) return <a className={className} href={unstopUrl} target="_blank" rel="noreferrer">{children}</a>;
-  return <span className={`${className} mn27-register-pending`} aria-disabled="true" title="The official Unstop registration link will be added once published">{children}</span>;
+  return <a className={className} href="/register">{children}</a>;
 }
 
 const tracks = [
