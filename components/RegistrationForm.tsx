@@ -30,13 +30,12 @@ export default function RegistrationForm() {
     <div className="mn-registration-intro">
       <p className="mn-page-overline">01 / MECHNOVA WEBSITE REGISTRATION</p>
       <h3>First, register<br/>your <em>details here.</em></h3>
-      <p>Every participant, including every member of a team, must submit their own registration on this website. Use the same team name and team size for all members of your team.</p>
+      <p>Every participant, including every member of a team, must submit their own registration on this website. Team members should use the same team name and team size in their individual entries.</p>
       <ol className="mn-registration-steps">
-        <li><b>01</b><span><strong>Submit this form</strong><small>Each participant saves their own details and shared team information in the MechNova registration database.</small></span></li>
-        <li><b>02</b><span><strong>Complete Unstop registration</strong><small>Open the official event listing and follow its instructions.</small></span></li>
-        <li><b>03</b><span><strong>Keep your confirmation</strong><small>Use the same email address on both platforms.</small></span></li>
+        <li><b>01</b><span><strong>Complete your details</strong><small>Enter your personal, academic and team information.</small></span></li>
+        <li><b>02</b><span><strong>Submit your registration</strong><small>Your details are recorded for the MechNova organising team.</small></span></li>
+        <li><b>03</b><span><strong>Watch your email</strong><small>Further event instructions and shortlisted-team updates will be shared with your registered email.</small></span></li>
       </ol>
-      <a className="mn-page-secondary mn-registration-unstop" href={unstopUrl} target="_blank" rel="noreferrer">OPEN OFFICIAL UNSTOP PAGE <ExternalLink size={14}/></a>
     </div>
     <form className="mn-registration-form" onSubmit={submit}>
       <div className="mn-contact-form-head"><span>MECHNOVA / PARTICIPANT ENTRY</span><span>2027 EDITION</span></div>
@@ -51,13 +50,12 @@ export default function RegistrationForm() {
         <label>TEAM SIZE *<select name="teamSize" value={teamSize} onChange={e=>setTeamSize(e.target.value)} required>{[1,2,3,4,5].map(n=><option key={n} value={n}>{n} {n===1?"member":"members"}</option>)}</select></label>
         <label className="mn-registration-full">PREFERRED PROBLEM TRACK *<select name="track" required defaultValue=""><option value="" disabled>Choose a track</option>{tracks.map(t=><option key={t}>{t}</option>)}</select></label>
         <label className="mn-registration-full">TEAM MEMBERS <small>IF APPLICABLE · INCLUDE NAMES AND EMAIL ADDRESSES</small><textarea name="teamMembers" rows={4} maxLength={1200} placeholder="One member per line: Full name — email address"/></label>
-        <label className="mn-registration-full">UNSTOP APPLICATION / TEAM ID <small>OPTIONAL IF NOT YET GENERATED</small><input name="unstopId" maxLength={80} placeholder="Enter your Unstop application or team ID"/></label>
       </div>
       <div className="mn-registration-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
-      <label className="mn-registration-consent"><input name="consent" type="checkbox" value="yes" required/><span>I confirm that the information above is accurate and that each participant in my team will complete their own MechNova website registration.</span></label>
+      <label className="mn-registration-consent"><input name="consent" type="checkbox" value="yes" required/><span>I confirm that the information above is accurate. I understand that each participant must complete their own MechNova website registration.</span></label>
       <button className="mn-registration-submit" type="submit" disabled={busy}>{busy?<><LoaderCircle size={16} className="mn-registration-spinner"/> SAVING REGISTRATION…</>:<>SUBMIT WEBSITE REGISTRATION <ArrowUpRight size={16}/></>}</button>
       {error&&<p className="mn-registration-feedback is-error" role="alert">{error}</p>}
-      {saved&&<div className="mn-registration-success" role="status"><CheckCircle2 size={19}/><div><b>Your MechNova registration has been saved.</b><p>Your participant details have been recorded. Please check your registered email for further event instructions.</p></div></div>}
+      {saved&&<div className="mn-registration-success" role="status"><CheckCircle2 size={19}/><div><b>Your MechNova registration has been saved.</b><p>Please check your registered email for further event instructions.</p></div></div>}
       <p className="mn-registration-privacy">Your details are collected for MechNova registration and event coordination. Each team member must submit this form separately. Do not submit sensitive personal information.</p>
     </form>
   </div>;
