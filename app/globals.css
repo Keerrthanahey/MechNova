@@ -1631,3 +1631,17 @@ body{background:var(--mn-bg);color:var(--mn-ink)}
   .mn27 .mechanical-scene canvas{display:none}
   .mn27 .mn27-theme-toggle{transition:none!important}
 }
+
+
+/* Keep the 3D mechanism visible even when reduced-motion is requested. */
+@media(prefers-reduced-motion:reduce){
+  .mn27 .mechanical-scene canvas{display:block!important}
+  .mn27 .mechanical-scene .scene-label{opacity:1!important}
+}
+.mn27 .mn27-hero-visual .mechanical-scene{z-index:2!important}
+.mn27 .mn27-hero-visual-copy{z-index:4!important}
+.mn27 .mn27-hero-visual-index,.mn27 .mn27-hero-track-index,.mn27 .mn27-hero-visual-rule{z-index:5!important}
+.mn27 .mn27-theme-toggle:focus-visible,.mn27 a:focus-visible,.mn27 button:focus-visible{
+  outline:2px solid var(--mn-cyan)!important;
+  outline-offset:3px!important;
+}
