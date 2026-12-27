@@ -2,33 +2,69 @@ import { NextResponse } from "next/server";
 
 export function GET() {
   return NextResponse.json({
-    name: "MechNova 2027 – The Engineering Hackathon",
-    edition: "New Year Edition",
+    name: "MechNova: New Year Edition",
+    description: "24-hour hybrid mechanical, robotics and smart-systems hackathon",
     dates: ["2027-01-08", "2027-01-09"],
-    schedule: { start: "09:00", end: "16:00", timezone: "Asia/Kolkata", days: 2 },
-    overnightStay: false,
-    format: "Hybrid",
-    organiser: "ASME VIT Chennai Student Section",
-    venue: {
-      campus: "VIT Chennai",
-      day1: { date: "2027-01-08", name: "AB3", rooms: ["201", "301", "401"] },
-      day2: { date: "2027-01-09", name: "Kamaraj Auditorium" }
-    },
-    eligibility: "Open to students from all colleges",
+    organiser: "American Society of Mechanical Engineers – VIT Chennai Student Section (ASME VITC)",
+    institution: "Vellore Institute of Technology (VIT), Chennai",
+    format: "24-hour hybrid hackathon with mandatory offline finale",
+    registrationFeeINR: 0,
+    eligibility: "Undergraduate and postgraduate students from all colleges and universities",
     teamSize: { minimum: 1, maximum: 5 },
     tracks: [
-      "Machine Design & Mechanisms",
+      "Machine Design & Mechanism",
       "Thermal & Energy Systems",
-      "Sustainable Energy & Materials",
+      "Sustainable Energy and Materials",
       "Robotics & Automation",
       "Automobile Innovation"
     ],
-    stages: [
-      "Problem understanding and definition",
-      "Concept development and constraint analysis",
-      "Final presentation and jury review"
+    problemStatements: "No fixed problem statements. Open innovation within one chosen track; teams define their own problem and solution.",
+    rounds: [
+      {
+        number: 0,
+        title: "Online PPT/PDF shortlisting",
+        mandatory: true,
+        platform: "Unstop",
+        details: "Submit chosen track, identified problem, concept and proposed methodology. Only shortlisted teams advance."
+      },
+      {
+        number: 1,
+        title: "Hybrid build phase",
+        date: "2027-01-08",
+        details: "Remote participation permitted. Optional campus reporting at AB3 – 201 (Gallery Classroom), VIT Chennai."
+      },
+      {
+        number: 2,
+        title: "GitHub checkpoint submissions",
+        platform: "Unstop",
+        details: "Maintain a public GitHub repository and submit its link at scheduled checkpoints. Exact timings and judging criteria will be emailed to shortlisted teams."
+      },
+      {
+        number: 3,
+        title: "Final review and live demonstration",
+        date: "2027-01-09",
+        mandatory: true,
+        mode: "Strictly offline",
+        venue: "Kamaraj Auditorium, VIT Chennai",
+        absencePolicy: "Shortlisted teams absent from the in-person final evaluation are disqualified."
+      }
     ],
+    campusHours: { start: "09:00", end: "16:00", timezone: "Asia/Kolkata", note: "Scheduled on-campus hours; campus overnight stay is prohibited." },
+    venues: {
+      day1: { date: "2027-01-08", name: "AB3 – 201 (Gallery Classroom), VIT Chennai", attendance: "Optional; hybrid build phase" },
+      day2: { date: "2027-01-09", name: "Kamaraj Auditorium, VIT Chennai", attendance: "Mandatory offline finale for shortlisted teams" }
+    },
+    toolsPolicy: {
+      software: "Any software or simulation tools may be used, including SolidWorks, ANSYS, Fusion 360, MATLAB, Python and AI-based engineering tools.",
+      hardware: "Bring your own hardware, components, microcontrollers, fabrication tools and licensed software. Organisers do not provide these."
+    },
+    guidelines: [
+      "No overnight stay on the VIT Chennai campus.",
+      "Participants arrange their own travel and accommodation; organisers do not provide accommodation or meals.",
+      "VIT participants will not be provided On Duty (OD); check attendance and academic schedules before registering."
+    ],
+    prizes: "Prizes and certificates will be announced soon.",
     registrationPlatform: "Unstop",
     registrationUrl: process.env.NEXT_PUBLIC_UNSTOP_URL || "https://unstop.com/hackathons/mechnova-new-year-edition-vellore-institute-of-technology-vit-chennai-1894842"
-  });
+  }, { headers: { "Cache-Control": "public, max-age=300" } });
 }
