@@ -48,7 +48,7 @@ export async function POST(request:NextRequest) {
           to:process.env.CONTACT_TO_EMAIL,
           replyTo:email,
           subject:`MechNova · ${enquiryType} · ${name}`,
-          text:["MECHNOVA 2027 WEBSITE ENQUIRY",`Reference: ${inserted[0].id}`,`Name: ${name}`,`Email: ${email}`,`Organisation: ${organisation||"Not provided"}`,`Phone: ${phone||"Not provided"}`,`Enquiry type: ${enquiryType}`,"","Message:",message].join("\\n")
+          text:["MECHNOVA 2027 WEBSITE ENQUIRY",`Reference: ${inserted[0].id}`,`Name: ${name}`,`Email: ${email}`,`Organisation: ${organisation||"Not provided"}`,`Phone: ${phone||"Not provided"}`,`Enquiry type: ${enquiryType}`,"","Message:",message] .join(String.fromCharCode(10))
         });
         emailNotified=!result.error;
       } catch(error) { console.error("MechNova enquiry notification failed:",error); }
