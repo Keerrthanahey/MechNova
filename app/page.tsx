@@ -80,7 +80,6 @@ export default function Home() {
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [formState, setFormState] = useState({ loading: false, message: "", error: false });
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [selectedTrack, setSelectedTrack] = useState<string | null>(null);
 
   useEffect(() => {
@@ -481,7 +480,7 @@ export default function Home() {
     <section className="mn27-faq mn27-wrap" id="faq">
       <div className="mn27-section-tag"><span>09</span> FREQUENTLY ASKED <i /></div>
       <div className="mn27-heading-row"><div><p className="mn27-overline">GOOD TO KNOW</p><h2>QUESTIONS,<br /><em>ANSWERED.</em></h2></div><p>Details to help you plan your participation at MechNova.</p></div>
-      <div className="mn27-faq-list">{faqs.map(([q, a], i) => <article className={openFaq === i ? "is-open" : ""} key={q}><button onClick={() => setOpenFaq(openFaq === i ? null : i)} aria-expanded={openFaq === i}><span>{String(i + 1).padStart(2, "0")}</span><b>{q}</b><ChevronDown size={17} /></button>{openFaq === i && <p>{a}</p>}</article>)}</div>
+      <div className="mn27-faq-list">{faqs.map(([q, a], i) => <details className="mn27-faq-item" key={q} open={i === 0}><summary><span>{String(i + 1).padStart(2, "0")}</span><b>{q}</b><ChevronDown size={17} aria-hidden="true" /></summary><p>{a}</p></details>)}</div>
     </section>
 
     <section className="mn27-contact" id="contact">
