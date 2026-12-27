@@ -13,7 +13,6 @@ import {
 const MechanicalScene = dynamic(() => import("../components/MechanicalScene"), { ssr: false, loading: () => <div className="mn27-mechanical-loading" aria-label="Loading mechanical assembly" /> });
 const ParticleField = dynamic(() => import("../components/ParticleField"), { ssr: false });
 
-const unstopUrl = process.env.NEXT_PUBLIC_UNSTOP_URL || "https://unstop.com/hackathons/mechnova-new-year-edition-vellore-institute-of-technology-vit-chennai-1894842";
 const asmeUrl = "https://asme-vit-chennai-student-chapter.vercel.app/";
 
 function RegistrationLink({ className, children }: { className: string; children: ReactNode }) {
@@ -298,7 +297,7 @@ export default function Home() {
       <div className="mn27-navactions">
         <a className="mn27-chapter" href={asmeUrl} target="_blank" rel="noreferrer">ASME CHAPTER <ExternalLink size={12} /></a>
         <button className="mn27-theme-toggle" type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>{theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}<span>{theme === "dark" ? "LIGHT" : "DARK"}</span></button>
-        <RegistrationLink className="mn27-register">{unstopUrl ? "REGISTER" : "REGISTRATION SOON"} <ArrowUpRight size={15} /></RegistrationLink>
+        <RegistrationLink className="mn27-register">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink>
       </div>
       <button className="mn27-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
     </header>
@@ -457,8 +456,8 @@ export default function Home() {
 
     <section className="mn27-register-panel" id="registration">
       <div className="mn27-wrap mn27-register-layout">
-        <div><div className="mn27-section-tag"><span>08</span> PARTICIPATION <i /></div><p className="mn27-overline">YOUR IDEA HAS A PLACE HERE</p><h2>READY TO<br /><em>GET TO WORK?</em></h2><p>Bring your curiosity, build a team and take on the challenge with MechNova.</p><RegistrationLink className="mn27-btn mn27-btn-dark">{unstopUrl ? "REGISTER ON UNSTOP" : "REGISTRATION LINK TO BE ANNOUNCED"} <ArrowUpRight size={15} /></RegistrationLink></div>
-        <div className="mn27-register-card"><div className="mn27-register-card-head"><Users /><span>PARTICIPANT INFORMATION</span></div><h3>Make your next idea count.</h3><p>Submit your own participant details here, then complete your own Unstop registration. Shortlisted teams must attend the offline finale at Kamaraj Auditorium on 9 January.</p><div className="mn27-register-state"><i className={unstopUrl ? "is-live" : ""} />{unstopUrl ? "REGISTRATION LINK CONNECTED" : "OFFICIAL LINK TO BE ANNOUNCED"}</div><div className="mn27-register-foot"><Activity size={15} /><span><b>TEAM SIZE</b><small>1–5 MEMBERS · OPEN TO ALL COLLEGES</small></span></div></div>
+        <div><div className="mn27-section-tag"><span>08</span> PARTICIPATION <i /></div><p className="mn27-overline">YOUR IDEA HAS A PLACE HERE</p><h2>READY TO<br /><em>GET TO WORK?</em></h2><p>Bring your curiosity, build a team and take on the challenge with MechNova.</p><RegistrationLink className="mn27-btn mn27-btn-dark">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink></div>
+        <div className="mn27-register-card"><div className="mn27-register-card-head"><Users /><span>PARTICIPANT INFORMATION</span></div><h3>Make your next idea count.</h3><p>Submit your own participant details here, then complete your own Unstop registration. Shortlisted teams must attend the offline finale at Kamaraj Auditorium on 9 January.</p><div className="mn27-register-state"><i className="is-live" />WEBSITE + UNSTOP REGISTRATION REQUIRED</div><div className="mn27-register-foot"><Activity size={15} /><span><b>TEAM SIZE</b><small>1–5 MEMBERS · OPEN TO ALL COLLEGES</small></span></div></div>
       </div>
     </section>
 
