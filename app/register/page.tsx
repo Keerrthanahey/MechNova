@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, CalendarDays, Clock3, MapPin, Users, Wrench, Layers3, ClipboardCheck, Presentation } from "lucide-react";
+import RegistrationForm from "@/components/RegistrationForm";
 
 const registrationUrl = process.env.NEXT_PUBLIC_UNSTOP_URL || "https://unstop.com/hackathons/mechnova-new-year-edition-vellore-institute-of-technology-vit-chennai-1894842";
 const tracks = [
@@ -78,9 +79,10 @@ export default function RegisterPage() {
       </div>
     </section>
 
-    <section className="mn-page-apply" id="apply">
-      <div><p className="mn-page-overline">PARTICIPANT REGISTRATION</p><h2>READY TO<br/><em>TAKE IT ON?</em></h2><p>Use the official MechNova listing for registration and the latest participation instructions.</p></div>
-      <div className="mn-page-apply-card"><span className="mn-page-live-dot"/><b>{registrationUrl ? "OFFICIAL REGISTRATION LINK CONNECTED" : "REGISTRATION LINK TO BE ANNOUNCED"}</b><p>Participant entries are managed through Unstop. This website does not collect duplicate participant registration data.</p>{registrationUrl ? <a className="mn-page-primary" href={registrationUrl} target="_blank" rel="noreferrer">CONTINUE TO UNSTOP <ArrowUpRight size={16}/></a> : <span className="mn-page-primary is-disabled">UNSTOP LINK PENDING</span>}<small>Questions? <Link href="/contact">Contact the organising team</Link>.</small></div>
+    <section className="mn-page-section mn-page-section-alt" id="apply">
+      <div className="mn-page-section-label"><span>05</span> REGISTER ON MECHNOVA + UNSTOP <i/></div>
+      <div className="mn-page-section-heading"><div><p className="mn-page-overline">EVERY PARTICIPANT MUST REGISTER</p><h2>YOUR ENTRY.<br/><em>ON RECORD.</em></h2></div><p>Complete the MechNova participant form below, then finish your official entry on Unstop. Both steps are required.</p></div>
+      <RegistrationForm/>
     </section>
 
     <footer className="mn-page-footer"><Link href="/"><ArrowLeft size={14}/> BACK TO MECHNOVA</Link><span>ASME VIT CHENNAI STUDENT SECTION · 2027</span><Link href="/contact">CONTACT THE TEAM <ArrowUpRight size={14}/></Link></footer>
