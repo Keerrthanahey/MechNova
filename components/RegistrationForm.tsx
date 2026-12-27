@@ -1,9 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { ArrowUpRight, CheckCircle2, ExternalLink, LoaderCircle } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, LoaderCircle } from "lucide-react";
 
-const unstopUrl = "https://unstop.com/hackathons/mechnova-new-year-edition-vellore-institute-of-technology-vit-chennai-1894842";
 const tracks = ["Machine Design & Mechanisms","Thermal & Energy Systems","Sustainable Energy & Materials","Robotics & Automation","Automobile Innovation"];
 
 export default function RegistrationForm() {
@@ -31,7 +30,7 @@ export default function RegistrationForm() {
     <div className="mn-registration-intro">
       <p className="mn-page-overline">01 / MECHNOVA WEBSITE REGISTRATION</p>
       <h3>First, register<br/>your <em>details here.</em></h3>
-      <p>Every participant—including every member of a team—must submit this MechNova website form and complete their own official Unstop registration. Enter the same team name and team size on each team member’s form, and use the same email address on both platforms.</p>
+      <p>Every participant, including every member of a team, must submit their own registration on this website. Use the same team name and team size for all members of your team.</p>
       <ol className="mn-registration-steps">
         <li><b>01</b><span><strong>Submit this form</strong><small>Each participant saves their own details and shared team information in the MechNova registration database.</small></span></li>
         <li><b>02</b><span><strong>Complete Unstop registration</strong><small>Open the official event listing and follow its instructions.</small></span></li>
@@ -43,7 +42,7 @@ export default function RegistrationForm() {
       <div className="mn-contact-form-head"><span>MECHNOVA / PARTICIPANT ENTRY</span><span>2027 EDITION</span></div>
       <div className="mn-registration-form-grid">
         <label>FULL NAME *<input name="fullName" required minLength={2} maxLength={100} autoComplete="name" placeholder="Your full name"/></label>
-        <label>EMAIL ADDRESS *<input name="email" type="email" required maxLength={254} autoComplete="email" placeholder="Use the email for Unstop too"/></label>
+        <label>EMAIL ADDRESS *<input name="email" type="email" required maxLength={254} autoComplete="email" placeholder="Your active email address"/></label>
         <label>PHONE NUMBER *<input name="phone" type="tel" required minLength={8} maxLength={20} autoComplete="tel" placeholder="+91"/></label>
         <label>COLLEGE / INSTITUTION *<input name="college" required minLength={2} maxLength={160} autoComplete="organization" placeholder="College name"/></label>
         <label>YEAR OF STUDY *<select name="yearOfStudy" required defaultValue=""><option value="" disabled>Select year</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>5th Year</option><option>Research Scholar</option><option>Other</option></select></label>
@@ -55,10 +54,10 @@ export default function RegistrationForm() {
         <label className="mn-registration-full">UNSTOP APPLICATION / TEAM ID <small>OPTIONAL IF NOT YET GENERATED</small><input name="unstopId" maxLength={80} placeholder="Enter your Unstop application or team ID"/></label>
       </div>
       <div className="mn-registration-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
-      <label className="mn-registration-consent"><input name="unstopConfirmed" type="checkbox" value="yes" required/><span>I confirm that the information above is accurate and understand that every participant, including me, must submit an individual MechNova website form and complete an individual Unstop registration.</span></label>
+      <label className="mn-registration-consent"><input name="consent" type="checkbox" value="yes" required/><span>I confirm that the information above is accurate and that each participant in my team will complete their own MechNova website registration.</span></label>
       <button className="mn-registration-submit" type="submit" disabled={busy}>{busy?<><LoaderCircle size={16} className="mn-registration-spinner"/> SAVING REGISTRATION…</>:<>SUBMIT WEBSITE REGISTRATION <ArrowUpRight size={16}/></>}</button>
       {error&&<p className="mn-registration-feedback is-error" role="alert">{error}</p>}
-      {saved&&<div className="mn-registration-success" role="status"><CheckCircle2 size={19}/><div><b>Your MechNova registration has been saved.</b><p>Now complete the official Unstop registration. Use the same email address you entered here.</p><a href={unstopUrl} target="_blank" rel="noreferrer">CONTINUE TO UNSTOP <ExternalLink size={14}/></a></div></div>}
+      {saved&&<div className="mn-registration-success" role="status"><CheckCircle2 size={19}/><div><b>Your MechNova registration has been saved.</b><p>Your participant details have been recorded. Please check your registered email for further event instructions.</p></div></div>}
       <p className="mn-registration-privacy">Your details are collected for MechNova registration and event coordination. Each team member must submit this form separately. Do not submit sensitive personal information.</p>
     </form>
   </div>;
