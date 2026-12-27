@@ -3,7 +3,7 @@
 Official event website for **MechNova – The Engineering Hackathon (New Year Edition)**, hosted by the **ASME VIT Chennai Student Section** on 8–9 January 2027 at VIT Chennai.
 
 ## Confirmed event information
-- Format: 24-hour hybrid mechanical, robotics and smart-systems hackathon.
+- Format: 14-hour hybrid mechanical, robotics and smart-systems hackathon, with 9:00 AM–4:00 PM sessions on both days (7 hours per day).
 - Round 0: mandatory online PPT/PDF shortlisting; submission instructions are emailed to website-registered participants.
 - Day 1 (8 Jan): hybrid build phase; remote participation is allowed and optional campus reporting is at AB3 – 201 (Gallery Classroom).
 - Checkpoints: each team maintains a public GitHub repository and submits its link at scheduled checkpoints using instructions emailed to shortlisted teams.
