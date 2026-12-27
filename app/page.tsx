@@ -13,7 +13,7 @@ import {
 const MechanicalScene = dynamic(() => import("../components/MechanicalScene"), { ssr: false, loading: () => <div className="mn27-mechanical-loading" aria-label="Loading mechanical assembly" /> });
 const ParticleField = dynamic(() => import("../components/ParticleField"), { ssr: false });
 
-const unstopUrl = process.env.NEXT_PUBLIC_UNSTOP_URL || "";
+const unstopUrl = process.env.NEXT_PUBLIC_UNSTOP_URL || "https://unstop.com/hackathons/mechnova-new-year-edition-vellore-institute-of-technology-vit-chennai-1894842";
 const asmeUrl = "https://asme-vit-chennai-student-chapter.vercel.app/";
 
 function RegistrationLink({ className, children }: { className: string; children: ReactNode }) {
