@@ -3,7 +3,14 @@
 Official event website for **MechNova – The Engineering Hackathon (New Year Edition)**, hosted by the **ASME VIT Chennai Student Section** on 8–9 January 2027 at VIT Chennai.
 
 ## Confirmed event information
-- Schedule: 9:00 AM–4:00 PM on both days; no overnight stay.
+- Format: 24-hour hybrid mechanical, robotics and smart-systems hackathon.
+- Round 0: mandatory online PPT/PDF shortlisting through Unstop; only shortlisted teams advance.
+- Day 1 (8 Jan): hybrid build phase; remote participation is allowed and optional campus reporting is at AB3 – 201 (Gallery Classroom).
+- Checkpoints: each team maintains a public GitHub repository and submits its link through Unstop at scheduled checkpoints; details are emailed to shortlisted teams.
+- Day 2 (9 Jan): mandatory strictly offline final review and live demo at Kamaraj Auditorium; absence means disqualification.
+- Campus hours: 9:00 AM–4:00 PM; no overnight campus stay. Participants arrange their own travel and accommodation; meals are not provided.
+- VIT students are not provided OD; check attendance and academic schedules.
+- Registration fee: ₹0; open to undergraduate and postgraduate students from all colleges; team size 1–5.
 - 8 January: AB3 classrooms 201, 301 and 401.
 - 9 January: Kamaraj Auditorium.
 - Team size: 1–5 members.
@@ -18,7 +25,7 @@ Official event website for **MechNova – The Engineering Hackathon (New Year Ed
 - Unstop for official event-platform registration
 
 ## Participant registration
-The `/register` page collects participant details on the MechNova website. Team leads can add team details and member names. Each participant must also complete the official Unstop registration, using the same email on both platforms.
+The `/register` page collects each participant’s own details. Every participant, including every team member, must submit an individual MechNova website form and complete an individual official Unstop registration, using the same email on both platforms.
 
 Official listing: https://unstop.com/hackathons/mechnova-new-year-edition-vellore-institute-of-technology-vit-chennai-1894842
 
