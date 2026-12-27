@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, Mail, MapPin, Phone, Users } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CalendarDays, MapPin, Phone, Users } from "lucide-react";
 import ContactForm from "./ContactForm";
 
 export const metadata = {
@@ -17,7 +17,7 @@ export default function ContactPage() {
     <div className="mn-page-ticker">MECHNOVA 2027 <span>·</span> CONTACT THE TEAM <span>·</span> PARTNERSHIPS <span>·</span> PARTICIPANT SUPPORT</div>
     <header className="mn-page-nav">
       <Link href="/" className="mn-page-brand"><img src="/mechnova-logo.svg" alt="MechNova — ASME VIT Chennai"/></Link>
-      <nav><Link href="/">HOME</Link><Link href="/register">PARTICIPANTS</Link><a href="#coordinators">COORDINATORS</a><a href="#enquiry">ENQUIRY FORM</a></nav>
+      <nav><Link href="/">HOME</Link><Link href="/register">PARTICIPANTS</Link><Link href="/register#format">EVENT FORMAT</Link><a href="#coordinators">COORDINATORS</a><a href="#enquiry">ENQUIRY FORM</a></nav>
       <Link className="mn-page-nav-cta" href="/register">REGISTER <ArrowUpRight size={15}/></Link>
     </header>
     <section className="mn-page-hero mn-contact-hero">
@@ -26,7 +26,7 @@ export default function ContactPage() {
       <h1>LET’S MAKE<br/><em>SOMETHING</em><br/>HAPPEN.</h1>
       <p className="mn-page-lead">Questions about individual registration, Round 0 PPT shortlisting, GitHub checkpoints or the mandatory offline finale? Interested in supporting the event? Reach the MechNova organising team.</p>
       <div className="mn-page-actions"><a className="mn-page-primary" href="#enquiry">SEND AN ENQUIRY <ArrowUpRight size={16}/></a><Link className="mn-page-secondary" href="/register">PARTICIPANT INFORMATION <ArrowUpRight size={15}/></Link></div>
-      <div className="mn-page-hero-meta"><span><Users/> ASME VIT CHENNAI</span><span><MapPin/> VIT CHENNAI</span></div>
+      <div className="mn-page-hero-meta"><span><CalendarDays/> 08—09 JAN 2027</span><span><Users/> ASME VIT CHENNAI</span><span><MapPin/> VIT CHENNAI</span></div>
       <div className="mn-page-hero-mark">MN<span>/</span>27</div>
     </section>
 
