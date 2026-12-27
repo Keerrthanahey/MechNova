@@ -6,8 +6,8 @@ export const dynamic = "force-dynamic";
 
 const unstopUrl = "https://unstop.com/hackathons/mechnova-new-year-edition-vellore-institute-of-technology-vit-chennai-1894842";
 const tracks = new Set(["Machine Design & Mechanisms","Thermal & Energy Systems","Sustainable Energy & Materials","Robotics & Automation","Automobile Innovation"]);
-const clean = (v:unknown,max:number) => typeof v==="string" ? v.replace(/[\\u0000-\\u001F\\u007F]/g," ").trim().slice(0,max) : "";
-const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+const clean = (v:unknown,max:number) => typeof v==="string" ? v.split("").filter(ch=>{const n=ch.charCodeAt(0);return n>=32&&n!==127;}).join("").trim().slice(0,max) : "";
+const validEmail = (email:string) => email.indexOf("@")>0 && email.lastIndexOf(".")>email.indexOf("@")+1 && email.indexOf(" ")===-1;
 
 export async function POST(request:NextRequest) {
   try {
@@ -27,7 +27,7 @@ export async function POST(request:NextRequest) {
     const teamMembers=clean(body.teamMembers,1200);
     const unstopId=clean(body.unstopId,80);
     const unstopConfirmed=body.unstopConfirmed===true || body.unstopConfirmed==="yes";
-    if(fullName.length<2 || !emailPattern.test(email) || phone.length<8 || college.length<2 || !yearOfStudy || !["Individual","Team Lead","Team Member"].includes(participationType) || !Number.isInteger(teamSize) || teamSize<1 || teamSize>5 || !tracks.has(track) || !unstopConfirmed) {
+    if(fullName.length<2 || !validEmail(email) || phone.length<8 || college.length<2 || !yearOfStudy || !["Individual","Team Lead","Team Member"].includes(participationType) || !Number.isInteger(teamSize) || teamSize<1 || teamSize>5 || !tracks.has(track) || !unstopConfirmed) {
       return NextResponse.json({error:"Please complete all required fields, choose a valid track and confirm the Unstop registration requirement."},{status:400});
     }
     if(participationType==="Individual" && teamSize!==1) return NextResponse.json({error:"Individual registrations must have a team size of one."},{status:400});
