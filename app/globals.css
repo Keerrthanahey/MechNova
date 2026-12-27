@@ -2050,3 +2050,48 @@ body{background:var(--mn-bg);color:var(--mn-ink)}
 .mn-event-prizes p{margin:0;color:var(--mp-muted);font-size:11px;line-height:1.7}
 @media(max-width:900px){.mn-event-tool-grid{grid-template-columns:1fr 1fr}.mn-event-rounds>article{min-height:290px}}
 @media(max-width:620px){.mn-event-rounds,.mn-event-tool-grid{grid-template-columns:1fr}.mn-event-rounds>article{min-height:0;padding:20px}.mn-event-round-top{margin-bottom:18px}.mn-event-tool-grid article{min-height:0;padding:20px}.mn-event-tool-grid h3{margin-top:16px}.mn-event-guidelines article{grid-template-columns:35px 1fr;gap:12px;padding:19px 0}.mn-event-prizes{align-items:flex-start;padding:18px}.mn-event-venues{margin-top:28px}}
+
+
+/* Shared typography and component language across homepage, registration and contact */
+.mn27,
+.mn-page{
+  font-family:'DM Sans',Arial,sans-serif!important;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+.mn27 :is(h1,h2,h3,h4,.mn27-brand-mark,.mn27-stat-value),
+.mn-page :is(h1,h2,h3,h4,.mn-page-hero-mark,.mn-page-stats strong,.mn-event-guidelines article>span){
+  font-family:'Space Grotesk',Arial,sans-serif!important;
+  font-style:normal;
+  letter-spacing:-.035em;
+}
+.mn27 :is(button,input,select,textarea,a),
+.mn-page :is(button,input,select,textarea,a){
+  font-family:'DM Sans',Arial,sans-serif;
+}
+.mn27 :is(.mn27-btn,.mn27-navlinks a,.mn27-chapter,.mn27-navactions a),
+.mn-page :is(.mn-page-primary,.mn-page-secondary,.mn-page-nav nav a,.mn-page-nav-cta,.mn-registration-submit,.mn-contact-submit button){
+  font-family:'DM Sans',Arial,sans-serif!important;
+  font-weight:800;
+  letter-spacing:.08em;
+}
+.mn27 :is(p,li),
+.mn-page :is(p,li){
+  font-family:'DM Sans',Arial,sans-serif;
+}
+.mn-page :is(.mn-page-lead,.mn-page-section-heading>p,.mn-page-split>div>p:not(.mn-page-overline),.mn-event-rounds p,.mn-event-tool-grid p,.mn-event-guidelines p,.mn-contact-enquiry-layout>div>p:not(.mn-page-overline),.mn-registration-intro>p:not(.mn-page-overline)){
+  font-size:13px;
+  line-height:1.8;
+}
+.mn-page :is(.mn-registration-form label,.mn-contact-form label){
+  font-family:'DM Sans',Arial,sans-serif;
+}
+.mn-page :is(.mn-page-primary,.mn-page-secondary,.mn-registration-submit,.mn-contact-submit button){
+  min-height:46px;
+  border-radius:2px;
+}
+@media(max-width:620px){
+  .mn-page :is(.mn-page-lead,.mn-page-section-heading>p,.mn-page-split>div>p:not(.mn-page-overline),.mn-event-rounds p,.mn-event-tool-grid p,.mn-event-guidelines p,.mn-contact-enquiry-layout>div>p:not(.mn-page-overline),.mn-registration-intro>p:not(.mn-page-overline)){
+    font-size:12px;
+  }
+}
