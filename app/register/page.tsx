@@ -12,7 +12,7 @@ const tracks = [
 
 export const metadata = {
   title: "Participant Registration | MechNova 2027",
-  description: "Official participant registration, 24-hour hybrid hackathon format, rounds, tracks and guidelines for MechNova 2027 at VIT Chennai."
+  description: "Official participant registration, 14-hour hybrid hackathon format, rounds, tracks and guidelines for MechNova 2027 at VIT Chennai."
 };
 
 const rounds = [
@@ -35,7 +35,7 @@ export default function RegisterPage() {
       <div className="mn-page-eyebrow"><i/> PARTICIPANT DESK / 2027</div>
       <p className="mn-page-index">ASME VIT CHENNAI STUDENT SECTION PRESENTS · NEW YEAR EDITION</p>
       <h1>24 HOURS.<br/><em>ENGINEER</em><br/>WHAT’S NEXT.</h1>
-      <p className="mn-page-lead">A 24-hour hybrid mechanical, robotics and smart-systems hackathon. Define a real-world problem, develop your own engineering solution and present it to the jury.</p>
+      <p className="mn-page-lead">A 14-hour hybrid mechanical, robotics and smart-systems hackathon, with sessions from 9:00 AM to 4:00 PM on both days. Define a real-world problem, develop your own engineering solution and present it to the jury.</p>
       <div className="mn-page-actions">
         <a className="mn-page-primary" href="#apply">REGISTER ON MECHNOVA <ArrowUpRight size={16}/></a>
         
@@ -67,14 +67,14 @@ export default function RegisterPage() {
 
     <section className="mn-page-section" id="format">
       <div className="mn-page-section-label"><span>03</span> EVENT FORMAT & ROUNDS <i/></div>
-      <div className="mn-page-section-heading"><div><p className="mn-page-overline">FROM SHORTLISTING TO LIVE DEMO</p><h2>FOUR STEPS.<br/><em>ONE BUILD.</em></h2></div><p>The 24-hour challenge combines an online shortlisting round, a hybrid build phase, online progress checkpoints and a mandatory in-person finale.</p></div>
+      <div className="mn-page-section-heading"><div><p className="mn-page-overline">FROM SHORTLISTING TO LIVE DEMO</p><h2>FOUR STEPS.<br/><em>ONE BUILD.</em></h2></div><p>The 14-hour hackathon combines an online shortlisting round, a hybrid build phase, online progress checkpoints and a mandatory in-person finale.</p></div>
       <div className="mn-event-rounds">{rounds.map(round=><article key={round.number}><div className="mn-event-round-top"><span>{round.number === "00" ? "ROUND 0" : round.number === "01" ? "DAY 1" : round.number === "02" ? "CHECKPOINTS" : "DAY 2"}</span><small>{round.mode}</small></div><round.icon size={24}/><h3>{round.title}</h3><p>{round.description}</p></article>)}</div>
       <div className="mn-page-event-grid mn-event-venues">
         <article><small>DAY 01 · 08 JANUARY 2027</small><h3>AB3 – 201</h3><p>Gallery Classroom, VIT Chennai</p><span>Optional physical reporting · Hybrid build phase</span></article>
         <article><small>DAY 02 · 09 JANUARY 2027</small><h3>KAMARAJ</h3><p>Kamaraj Auditorium, VIT Chennai</p><span>Mandatory offline final review and live demonstration</span></article>
         <div className="mn-page-event-facts"><p><Clock3/> <b>9:00 AM–4:00 PM</b> scheduled campus hours on both days</p><p><MapPin/> <b>VIT Chennai</b> · Chennai, Tamil Nadu</p><p><ClipboardCheck/> Day 1 campus reporting is optional; Day 2 finale attendance is compulsory for shortlisted teams.</p></div>
       </div>
-      <p className="mn-event-important"><ShieldAlert size={17}/> The 24-hour challenge does not permit overnight campus stay. On-campus sessions conclude by evening; participants must arrange any off-campus work and accommodation independently.</p>
+      <p className="mn-event-important"><ShieldAlert size={17}/> The 14-hour hackathon runs from 9:00 AM to 4:00 PM on both days. Overnight campus stay is not permitted. On-campus sessions conclude by evening; participants must arrange any off-campus work and accommodation independently.</p>
     </section>
 
     <section className="mn-page-section mn-page-section-alt">
