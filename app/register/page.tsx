@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight, CalendarDays, Clock3, MapPin, Users, Wrench, Layers3, ClipboardCheck, Presentation, Github, Laptop, ShieldAlert, Trophy, FileText, Monitor, Code2, ExternalLink } from "lucide-react";
+import { ArrowLeft, ArrowUpRight, CalendarDays, Clock3, MapPin, Users, Wrench, Layers3, ClipboardCheck, Presentation, Github, Laptop, ShieldAlert, Trophy, FileText, Monitor, Code2 } from "lucide-react";
 import RegistrationForm from "@/components/RegistrationForm";
 
 const registrationUrl = process.env.NEXT_PUBLIC_UNSTOP_URL || "https://unstop.com/hackathons/mechnova-new-year-edition-vellore-institute-of-technology-vit-chennai-1894842";
@@ -17,9 +17,9 @@ export const metadata = {
 };
 
 const rounds = [
-  { number: "00", title: "Online PPT shortlisting", mode: "ONLINE · MANDATORY", icon: FileText, description: "Every team must submit an initial PPT or PDF through Unstop. Outline your chosen track, the problem you have identified, your concept and proposed methodology. Only shortlisted teams advance to the hackathon." },
+  { number: "00", title: "Online PPT shortlisting", mode: "ONLINE · MANDATORY", icon: FileText, description: "Every team must submit an initial PPT or PDF outlining its chosen track, identified problem, concept and proposed methodology. Submission instructions will be sent to participants through their registered email. Only shortlisted teams advance to the hackathon." },
   { number: "01", title: "Hybrid build phase", mode: "DAY 1 · 08 JANUARY 2027", icon: Laptop, description: "Work remotely from anywhere or optionally report to AB3 – 201 (Gallery Classroom), VIT Chennai. Build and document your solution. Maintain a public GitHub repository containing relevant project files, CAD models, simulations, code and progress." },
-  { number: "02", title: "Checkpoint submissions", mode: "ONLINE · VIA UNSTOP", icon: Github, description: "Submit your public GitHub repository link on Unstop at the scheduled evaluation checkpoints. Exact checkpoint timings and judging criteria will be emailed to shortlisted teams." },
+  { number: "02", title: "Checkpoint submissions", mode: "ONLINE · SUBMISSION DETAILS BY EMAIL", icon: Github, description: "Maintain a public GitHub repository and submit its link at scheduled evaluation checkpoints. The submission method, checkpoint timings and judging criteria will be emailed to shortlisted teams." },
   { number: "03", title: "Final review & live demo", mode: "DAY 2 · 09 JANUARY 2027 · OFFLINE", icon: Presentation, description: "All shortlisted teams must report in person to Kamaraj Auditorium, VIT Chennai, for the final review and live demonstration. Missing the in-person finale results in disqualification." }
 ];
 
@@ -39,7 +39,7 @@ export default function RegisterPage() {
       <p className="mn-page-lead">A 24-hour hybrid mechanical, robotics and smart-systems hackathon. Define a real-world problem, develop your own engineering solution and present it to the jury.</p>
       <div className="mn-page-actions">
         <a className="mn-page-primary" href="#apply">REGISTER ON MECHNOVA <ArrowUpRight size={16}/></a>
-        <a className="mn-page-secondary" href={registrationUrl} target="_blank" rel="noreferrer">OFFICIAL UNSTOP PAGE <ExternalLink size={15}/></a>
+        
       </div>
       <div className="mn-page-hero-meta"><span><CalendarDays/> 08—09 JAN 2027</span><span><MapPin/> VIT CHENNAI</span><span><Clock3/> HYBRID + OFFLINE FINALE</span></div>
       <div className="mn-page-hero-mark">MN<span>/</span>27</div>
@@ -83,7 +83,7 @@ export default function RegisterPage() {
       <div className="mn-page-section-heading"><div><p className="mn-page-overline">YOUR WORKFLOW. YOUR TOOLKIT.</p><h2>BUILD WITH<br/><em>YOUR STACK.</em></h2></div><p>Use the engineering tools and software that best support your proposed solution. There is no prescribed software stack.</p></div>
       <div className="mn-event-tool-grid">
         <article><Monitor/><h3>Any software</h3><p>SolidWorks, ANSYS, Fusion 360, MATLAB, Python, AI-based design and simulation tools, or any other engineering software of your choice.</p></article>
-        <article><Code2/><h3>Public GitHub repository</h3><p>Maintain a public repository for project files, CAD models, simulation results, code and build progress. Submit its link at the scheduled Unstop checkpoints.</p></article>
+        <article><Code2/><h3>Public GitHub repository</h3><p>Maintain a public repository for project files, CAD models, simulation results, code and build progress. Submit its link at the scheduled evaluation checkpoints.</p></article>
         <article><Wrench/><h3>Bring your own hardware</h3><p>If you choose to build a physical prototype, bring every required component, microcontroller, fabrication tool and other equipment yourself.</p></article>
       </div>
       <p className="mn-event-important"><ShieldAlert size={17}/> VIT Chennai and ASME VITC will not provide hardware components, microcontrollers, fabrication tools or licensed software.</p>
@@ -97,14 +97,14 @@ export default function RegisterPage() {
         <article><span>02</span><div><h3>Travel and accommodation</h3><p>Outstation participants must arrange their own travel and accommodation. Organisers will not provide accommodation or meals.</p></div></article>
         <article><span>03</span><div><h3>VIT student attendance / OD</h3><p>VIT participants will not be provided On Duty (OD). Please check your attendance requirements and academic schedule before registering.</p></div></article>
         <article><span>04</span><div><h3>Mandatory offline finale</h3><p>All shortlisted teams must attend the final evaluation and live demonstration at Kamaraj Auditorium on 9 January. Absence results in immediate disqualification.</p></div></article>
-        <article><span>05</span><div><h3>Follow official instructions</h3><p>Round timings, checkpoint deadlines and judging criteria will be communicated to shortlisted teams by email. Monitor your Unstop application and registered email.</p></div></article>
+        <article><span>05</span><div><h3>Follow official instructions</h3><p>Round timings, checkpoint deadlines and judging criteria will be communicated to shortlisted teams by email. Monitor the email address used for your website registration.</p></div></article>
       </div>
       <div className="mn-event-prizes"><Trophy size={27}/><div><small>RECOGNITION</small><h3>Prizes & certificates</h3><p>Exciting prizes and certificates will be announced soon. Stay tuned to the official event updates.</p></div></div>
     </section>
 
     <section className="mn-page-section mn-page-section-alt" id="apply">
       <div className="mn-page-section-label"><span>06</span> PARTICIPANT REGISTRATION <i/></div>
-      <div className="mn-page-section-heading"><div><p className="mn-page-overline">FREE ENTRY · TWO REGISTRATIONS REQUIRED</p><h2>YOUR ENTRY.<br/><em>ON RECORD.</em></h2></div><p>Every participant must complete the MechNova website form and the official Unstop registration. Use the same email address on both platforms.</p></div>
+      <div className="mn-page-section-heading"><div><p className="mn-page-overline">FREE ENTRY · WEBSITE REGISTRATION</p><h2>YOUR ENTRY.<br/><em>ON RECORD.</em></h2></div><p>Every participant must complete their own registration on this website. Team members should use the same team name and team size in their individual entries.</p></div>
       <RegistrationForm/>
     </section>
 
