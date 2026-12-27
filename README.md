@@ -27,7 +27,7 @@ npm run dev
 ## Participant registration
 The dedicated `/register` page explains eligibility, team size, tracks, schedule, venues and the event process. Participant entries are handled by the official Unstop listing; this website deliberately does not collect duplicate participant data.
 
-Set `NEXT_PUBLIC_UNSTOP_URL` to the published public MechNova Unstop URL in Vercel Project Settings → Environment Variables. Until it is configured, the page clearly displays that the link is pending. Do not use the generic VIT EventHub QR code as a substitute for the MechNova registration URL.
+The official Mechnova New Year Edition listing is connected directly: https://unstop.com/hackathons/mechnova-new-year-edition-vellore-institute-of-technology-vit-chennai-1894842. The site uses this URL by default; set `NEXT_PUBLIC_UNSTOP_URL` in Vercel only if the listing URL changes.
 
 ## Contact and backend
 - `/contact` – coordinator details and enquiry form for participant support, sponsorship, industry partnerships, mentoring, judging and in-kind support.
