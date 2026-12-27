@@ -135,7 +135,6 @@ export default function Home() {
     };
     const onScroll = () => updateAngle();
     const onPointerDown = (event: PointerEvent) => {
-      if (event.pointerType === "touch") return;
       dragging = true;
       dragStartX = event.clientX;
       dragStartAngle = readBase();
@@ -152,25 +151,10 @@ export default function Home() {
       dragging = false;
       wheel.classList.remove("is-dragging");
     };
-    const onTouchStart = (event: PointerEvent) => {
-      if (event.pointerType !== "touch") return;
-      dragging = true;
-      dragStartX = event.clientX;
-      dragStartAngle = readBase();
-      wheel.classList.add("is-dragging");
-    };
-    const onTouchMove = (event: PointerEvent) => {
-      if (event.pointerType !== "touch" || !dragging) return;
-      dragAngle = dragStartAngle + (event.clientX - dragStartX) * 0.8;
-      wheel.dataset.dragAngle = String(dragAngle);
-      updateAngle();
-    };
     wheel.addEventListener("pointerdown", onPointerDown);
     wheel.addEventListener("pointermove", onPointerMove);
     wheel.addEventListener("pointerup", onPointerUp);
     wheel.addEventListener("pointercancel", onPointerUp);
-    wheel.addEventListener("pointerdown", onTouchStart);
-    wheel.addEventListener("pointermove", onTouchMove);
     window.addEventListener("scroll", onScroll, { passive: true });
     updateAngle();
     return () => {
@@ -178,8 +162,6 @@ export default function Home() {
       wheel.removeEventListener("pointermove", onPointerMove);
       wheel.removeEventListener("pointerup", onPointerUp);
       wheel.removeEventListener("pointercancel", onPointerUp);
-      wheel.removeEventListener("pointerdown", onTouchStart);
-      wheel.removeEventListener("pointermove", onTouchMove);
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
