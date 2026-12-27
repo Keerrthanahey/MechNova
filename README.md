@@ -28,7 +28,8 @@ Official listing: https://unstop.com/hackathons/mechnova-new-year-edition-vellor
 
 ## Contact and backend
 - `/contact` – coordinator details and enquiry form for participant support, sponsorship, industry partnerships, mentoring, judging and in-kind support.
-- `POST /api/contact` – server-side validation, honeypot spam check and enquiry delivery through Resend.
+- `POST /api/contact` – server-side validation, honeypot spam check and persistent enquiry storage; Resend email notification is optional.
+- `GET /api/enquiries` – protected enquiry records endpoint using the same admin bearer token.
 - `GET /api/health` – non-secret integration readiness flags.
 - `GET /api/event` – public event details and official registration URL.
 
@@ -39,7 +40,7 @@ Set these in Vercel:
 - `NEXT_PUBLIC_UNSTOP_URL` – official Unstop listing URL.
 - `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` – optional contact email delivery.
 
-Apply `db/migrations/001_mechnova_registrations.sql` to Neon before opening registration. The API also creates the table defensively on first submission.
+Apply `db/migrations/001_mechnova_registrations.sql` to Neon before opening registration. The APIs also create their tables defensively on first submission.
 
 ## Run locally
 ```bash
