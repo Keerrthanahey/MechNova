@@ -29,6 +29,6 @@ export function GET() {
       "Final presentation and jury review"
     ],
     registrationPlatform: "Unstop",
-    registrationUrl: process.env.NEXT_PUBLIC_UNSTOP_URL || null
+    registrationUrl: process.env.NEXT_PUBLIC_UNSTOP_URL || "https://unstop.com/hackathons/mechnova-new-year-edition-vellore-institute-of-technology-vit-chennai-1894842"
   });
 }
