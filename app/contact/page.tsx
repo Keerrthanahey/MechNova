@@ -32,7 +32,7 @@ export default function ContactPage() {
 
     <section className="mn-page-section" id="coordinators">
       <div className="mn-page-section-label"><span>01</span> THE ORGANISING TEAM <i/></div>
-      <div className="mn-page-section-heading"><div><p className="mn-page-overline">GET IN TOUCH</p><h2>PEOPLE<br/><em>BEHIND IT.</em></h2></div><p>For participant support, event coordination or collaboration, contact the student coordinators or send the form below. MechNova is a 24-hour hybrid hackathon on 8–9 January 2027, with a mandatory offline finale at Kamaraj Auditorium on Day 2.</p></div>
+      <div className="mn-page-section-heading"><div><p className="mn-page-overline">GET IN TOUCH</p><h2>PEOPLE<br/><em>BEHIND IT.</em></h2></div><p>For participant support, event coordination or collaboration, contact the student coordinators or send the form below. MechNova is a 14-hour hybrid hackathon, with sessions from 9:00 AM to 4:00 PM on both days on 8–9 January 2027, with a mandatory offline finale at Kamaraj Auditorium on Day 2.</p></div>
       <div className="mn-contact-coordinator-grid">
         {coordinators.map(person=><article key={person.name}><span>{person.role}</span><h3>{person.name}</h3><a href={"tel:"+person.tel}><Phone size={15}/>{person.phone}<ArrowUpRight size={13}/></a></article>)}
       </div>
