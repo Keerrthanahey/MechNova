@@ -335,19 +335,9 @@ export default function Home() {
         </div>
       </div>
       <div className="mn27-hero-model mn27-hero-editorial">
-        <div className="mn27-model-head"><span>MECHNOVA / ENGINEERING FIELDS</span><span>01 — 05</span></div>
-        <div className="mn27-hero-visual">
-          <span className="mn27-hero-visual-index">FIG. 001 / ENGINEERING, APPLIED</span>
+        <div className="mn27-hero-visual mn27-hero-animation-only">
           <MechanicalScene />
-          <div className="mn27-hero-visual-copy">
-            <span>IDEA → DESIGN → SOLUTION</span>
-            <strong>BUILT ON<br /><em>ENGINEERING.</em></strong>
-            <small>MECHANICAL SYSTEMS · ENERGY · MATERIALS · AUTOMATION · MOBILITY</small>
-          </div>
-          <div className="mn27-hero-visual-rule" />
-          <div className="mn27-hero-track-index"><span>01</span><span>02</span><span>03</span><span>04</span><span>05</span></div>
         </div>
-        <div className="mn27-model-foot"><span>FIVE DOMAINS. ONE ENGINEERING MINDSET.</span><span>MN / 2027</span></div>
       </div>
       <div className="mn27-hero-bottom"><span>VIT CHENNAI · TAMIL NADU</span><a href="#about">SCROLL TO EXPLORE <ArrowDown size={14} /></a><span>MN / 2027</span></div>
     </section>
