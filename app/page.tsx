@@ -36,13 +36,16 @@ const reasons = [
 ];
 
 const faqs = [
-  ["When is MechNova?", "MechNova takes place on 8 and 9 January 2027."],
-  ["Where will the event be held?", "MechNova is hosted at VIT Chennai. Day 1 is at the AB3 Gallery Classrooms and Day 2 is at Kamaraj Auditorium."],
-  ["Who can participate?", "Students from all colleges can participate. Teams may have 1–5 members."],
-  ["What are the event timings?", "The event runs from 9:00 AM to 4:00 PM on both days. There is no overnight stay."],
-  ["What are the five tracks?", "Machine Design & Mechanisms; Thermal & Energy Systems; Sustainable Energy & Materials; Robotics & Automation; and Automobile Innovation."],
-  ["How do I register?", "Registration and official submission instructions will be shared through the MechNova Unstop event page. Use the registration link on this page when it is available."],
-  ["Can an organisation partner with MechNova?", "Yes. We welcome support through sponsorship, technical resources, goodies, vouchers, mentoring, judging and other collaborations. Send us an enquiry below."]
+  ["When is MechNova?", "MechNova takes place on 8–9 January 2027 at VIT Chennai."],
+  ["Where are the venues?", "Day 1 will be held in the AB3 classrooms. Day 2 will be held at Kamaraj Auditorium, VIT Chennai."],
+  ["Who is eligible to participate?", "Students from all colleges and academic disciplines are welcome. You do not need to be a mechanical engineering student to take part."],
+  ["Can I participate individually?", "Yes. You can participate individually or as a team of up to 5 members."],
+  ["What are the event timings?", "The scheduled event hours are 9:00 AM–4:00 PM on both days."],
+  ["Is MechNova an overnight hackathon?", "No. The event runs during the day on 8 and 9 January. There is no overnight stay at the venue."],
+  ["What are the five problem tracks?", "Machine Design & Mechanisms; Thermal & Energy Systems; Sustainable Energy & Materials; Robotics & Automation; and Automobile Innovation."],
+  ["How do I register?", "Registration and official participation instructions will be published on the MechNova Unstop event page. Follow the REGISTER link on this website when the listing is live."],
+  ["Where will updates and submission instructions be shared?", "The Unstop event page will be the official source for registration updates, eligibility details and submission instructions."],
+  ["Can an organisation collaborate with MechNova?", "Yes. We welcome sponsorship, technical resources, goodies, vouchers, mentoring, judging and other forms of support. Please use the contact form below to reach the organising team."]
 ];
 
 function Countdown() {
