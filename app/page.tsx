@@ -45,15 +45,15 @@ const faqs = [
   ["Who can participate and what is the fee?", "Undergraduate and postgraduate students from all colleges and universities may participate. Teams can have 1–5 members, and registration is free (₹0). Individual participation is also allowed."],
   ["Are fixed problem statements provided?", "No. This is open innovation within your chosen track. Select one of the five tracks, identify a real-world problem and define your own solution."],
   ["What are the five tracks?", "Machine Design & Mechanism; Thermal & Energy Systems; Sustainable Energy and Materials; Robotics & Automation; and Automobile Innovation."],
-  ["What is Round 0?", "Round 0 is mandatory online PPT/PDF shortlisting through Unstop. Every team must describe its chosen track, identified problem, concept and proposed methodology. Only shortlisted teams advance."],
+  ["What is Round 0?", "Round 0 is mandatory online PPT/PDF shortlisting. Every team must describe its chosen track, identified problem, concept and proposed methodology. Submission instructions will be sent to registered participants by email. Only shortlisted teams advance."],
   ["Is Day 1 attendance on campus compulsory?", "No. The 8 January build phase is hybrid. Teams may work remotely from anywhere or optionally report to AB3 – 201 (Gallery Classroom), VIT Chennai."],
-  ["What must teams submit during the build phase?", "Every team must maintain a public GitHub repository for project files, CAD models, simulations, code and progress, then submit the repository link on Unstop at scheduled checkpoints. Exact timings and judging criteria will be emailed to shortlisted teams."],
+  ["What must teams submit during the build phase?", "Every team must maintain a public GitHub repository for project files, CAD models, simulations, code and progress, then submit the repository link at scheduled checkpoints using the instructions emailed to shortlisted teams. Exact timings and judging criteria will be emailed to shortlisted teams."],
   ["Is the Day 2 finale compulsory?", "Yes. The 9 January final review and live demonstration at Kamaraj Auditorium, VIT Chennai is strictly offline. Every shortlisted team must attend in person; absence results in disqualification."],
   ["What software and hardware can we use?", "Use any software or simulation tools you choose, including SolidWorks, ANSYS, Fusion 360, MATLAB, Python or AI-based tools. Bring your own hardware, microcontrollers, fabrication tools and licensed software. Organisers do not provide these."],
   ["Is overnight stay or accommodation provided?", "No. Overnight stay on the VIT Chennai campus is strictly prohibited. On-campus sessions conclude by evening. Participants arrange their own travel and accommodation; organisers do not provide accommodation or meals."],
   ["Will VIT students receive OD?", "No. VIT participants will not be provided On Duty (OD). Please check your attendance and academic schedule before registering."],
   ["Are prizes announced?", "Exciting prizes and certificates will be announced soon. Follow official updates for details."],
-  ["How do I register?", "Every participant must submit an individual registration on this website and complete their own official Unstop registration. Use the same email address on both platforms."],
+  ["How do I register?", "Every participant must submit an individual registration on this website. Team members should use the same team name and team size in their individual entries."],
   ["How can an organisation support MechNova?", "We welcome sponsorship, industry partnerships, technical resources, mentoring, judging and other support. Use the Contact page to reach the organising team."]
 ];
 
@@ -434,7 +434,7 @@ export default function Home() {
       <div className="mn27-next-grid"><div><p className="mn27-overline">MECHNOVA / NEW YEAR EDITION</p><h2>YOUR NEXT<br />BUILD STARTS<br /><em>RIGHT HERE.</em></h2><p>Open to undergraduate and postgraduate students from all colleges. Teams of 1–5. Registration fee: ₹0. Every participant registers individually on this website and on Unstop.</p><RegistrationLink className="mn27-btn mn27-btn-lime">REGISTER AS A PARTICIPANT <ArrowUpRight size={15} /></RegistrationLink></div>
         <div className="mn27-status-board"><div className="mn27-board-head"><span>EVENT STATUS</span><span>MN / 2027</span></div>
           {[["EDITION","NEW YEAR 2027"],["ORGANISER","ASME VIT CHENNAI"],["VENUE","VIT CHENNAI"],["TRACKS","05 TECHNICAL DOMAINS"],["TEAM SIZE","01—05 MEMBERS"],["PARTNER ENQUIRIES","OPEN"]].map(([k,v])=><div className="mn27-status-row" key={k}><span>{k}</span><b>{v}</b><i /></div>)}
-          <div className="mn27-status-note"><span>PARTICIPANT INFORMATION</span><p>Every participant must register on this website and Unstop. Round 0 PPT/PDF shortlisting and checkpoint submissions are managed through Unstop.</p></div>
+          <div className="mn27-status-note"><span>PARTICIPANT INFORMATION</span><p>Every participant must register on this website and Unstop. Round 0 PPT/PDF shortlisting and checkpoint instructions will be sent to registered participants by email.</p></div>
         </div>
       </div>
     </section>
