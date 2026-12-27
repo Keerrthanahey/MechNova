@@ -318,7 +318,7 @@ export default function Home() {
         <div className="mn27-hero-data">
           <div><CalendarDays /><span><b>08—09 JAN 2027</b><small>DATES</small></span></div>
           <div><MapPin /><span><b>VIT CHENNAI</b><small>VENUE</small></span></div>
-          <div><Clock3 /><span><b>9 AM—4 PM</b><small>BOTH DAYS</small></span></div>
+          <div><Clock3 /><span><b>9 AM—4 PM</b><small>ON-CAMPUS HOURS</small></span></div>
         </div>
       </div>
       <div className="mn27-hero-model mn27-hero-editorial">
