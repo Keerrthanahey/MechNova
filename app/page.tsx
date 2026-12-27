@@ -271,11 +271,9 @@ export default function Home() {
   const nav = <>
     <a href="#about" onClick={() => setMenuOpen(false)}>ABOUT</a>
     <a href="#build" onClick={() => setMenuOpen(false)}>THE BUILD</a>
-    <a href="#archive" onClick={() => setMenuOpen(false)}>ARCHIVE</a>
     <a href="#tracks" onClick={() => setMenuOpen(false)}>PROBLEMS</a>
     
     <a href="#event" onClick={() => setMenuOpen(false)}>EVENT</a>
-    <a href="#why" onClick={() => setMenuOpen(false)}>WHY MECHNOVA</a>
     <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
     <a href="/register" onClick={() => setMenuOpen(false)}>PARTICIPANTS</a>
     <a href="/contact" onClick={() => setMenuOpen(false)}>CONTACT</a>
@@ -469,7 +467,7 @@ export default function Home() {
 
     <section className="mn27-contact" id="contact">
       <div className="mn27-wrap mn27-contact-layout">
-        <div className="mn27-contact-copy"><div className="mn27-section-tag"><span>10</span> GET IN TOUCH <i /></div><p className="mn27-overline">PARTNER · MENTOR · JUDGE</p><h2>BUILD THE<br /><em>NEXT THING.</em></h2><p>Interested in supporting MechNova through sponsorship, mentoring, judging or technical collaboration? We would like to hear from you.</p><a className="mn27-textlink" href="mailto:asme.vitc@gmail.com">CONTACT THE ORGANISING TEAM <ArrowUpRight size={14} /></a><div className="mn27-host-lockup"><span>A</span><b>ASME VIT CHENNAI<small>STUDENT SECTION</small></b></div></div>
+        <div className="mn27-contact-copy"><div className="mn27-section-tag"><span>10</span> GET IN TOUCH <i /></div><p className="mn27-overline">PARTNER · MENTOR · JUDGE</p><h2>BUILD THE<br /><em>NEXT THING.</em></h2><p>Interested in supporting MechNova through sponsorship, mentoring, judging or technical collaboration? We would like to hear from you.</p><a className="mn27-textlink" href="/contact">CONTACT THE ORGANISING TEAM <ArrowUpRight size={14} /></a><div className="mn27-host-lockup"><span>A</span><b>ASME VIT CHENNAI<small>STUDENT SECTION</small></b></div></div>
         <form className="mn27-contact-form" onSubmit={submitEnquiry}>
           <div className="mn27-form-head"><span>PARTNER ENQUIRY</span><span>MN / CONTACT</span></div>
           <label>Your name<input required maxLength={100} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="Name" /></label>
