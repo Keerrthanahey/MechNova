@@ -6,7 +6,8 @@ export const dynamic = "force-dynamic";
 
 export async function GET(request:NextRequest) {
   const token=process.env.MECHNOVA_ADMIN_TOKEN;
-  const supplied=request.headers.get("authorization")?.replace(/^Bearer\\s+/i,"");
+  const authorization=request.headers.get("authorization") || "";
+  const supplied=authorization.toLowerCase().startsWith("bearer ") ? authorization.slice(7).trim() : "";
   if(!token || !supplied || supplied!==token) return NextResponse.json({error:"Unauthorised"},{status:401});
   if(!process.env.DATABASE_URL) return NextResponse.json({error:"Database is not configured"},{status:503});
   try {
