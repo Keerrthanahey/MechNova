@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { animate, useInView, useReducedMotion } from "framer-motion";
 import dynamic from "next/dynamic";
 import {
   ArrowDown, ArrowDownRight, ArrowUpRight, Activity, CalendarDays,
@@ -10,6 +11,7 @@ import {
 } from "lucide-react";
 
 const MechanicalScene = dynamic(() => import("../components/MechanicalScene"), { ssr: false, loading: () => <div className="mn27-mechanical-loading" aria-label="Loading mechanical assembly" /> });
+const ParticleField = dynamic(() => import("../components/ParticleField"), { ssr: false });
 
 const unstopUrl = process.env.NEXT_PUBLIC_UNSTOP_URL || "";
 const asmeUrl = "https://asme-vit-chennai-student-chapter.vercel.app/";
@@ -75,6 +77,29 @@ function Countdown() {
   </div>;
 }
 
+function AnimatedStat({ value, pad = 2 }: { value: number; pad?: number }) {
+  const ref = useRef<HTMLElement>(null);
+  const inView = useInView(ref, { once: true, amount: 0.7 });
+  const reduceMotion = useReducedMotion();
+  const [count, setCount] = useState(reduceMotion ? value : 0);
+
+  useEffect(() => {
+    if (!inView) return;
+    if (reduceMotion) {
+      setCount(value);
+      return;
+    }
+    const controls = animate(0, value, {
+      duration: 0.95,
+      ease: [0.22, 1, 0.36, 1],
+      onUpdate: latest => setCount(Math.round(latest))
+    });
+    return () => controls.stop();
+  }, [inView, reduceMotion, value]);
+
+  return <strong ref={ref}>{String(count).padStart(pad, "0")}</strong>;
+}
+
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -109,37 +134,7 @@ export default function Home() {
     const onScroll = () => nav?.classList.toggle("is-scrolled", window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-
-    const stats = document.querySelector(".mn27-stats");
-    const values = stats ? Array.from(stats.querySelectorAll<HTMLElement>(":scope > div:not(.mn27-count-cell) strong")) : [];
-    const originals = values.map((el) => el.textContent || "");
-    let observer: IntersectionObserver | undefined;
-    if (stats && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      observer = new IntersectionObserver((entries) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        values.forEach((el, index) => {
-          const raw = originals[index];
-          if (!/^\\d+$/.test(raw)) return;
-          const target = Number(raw);
-          const start = performance.now();
-          const duration = 900;
-          const frame = (now: number) => {
-            const progress = Math.min(1, (now - start) / duration);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            el.textContent = String(Math.round(target * eased)).padStart(raw.length, "0");
-            if (progress < 1) requestAnimationFrame(frame);
-          };
-          requestAnimationFrame(frame);
-        });
-        observer?.disconnect();
-      }, { threshold: 0.35 });
-      observer.observe(stats);
-    }
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      observer?.disconnect();
-      values.forEach((el, index) => { el.textContent = originals[index]; });
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   useEffect(() => {
@@ -322,6 +317,7 @@ export default function Home() {
 
     <section className="mn27-hero">
       <div className="mn27-hero-grid" />
+      <ParticleField />
       <div className="mn27-hero-copy">
         <div className="mn27-kicker"><i /> ASME VIT CHENNAI PRESENTS <span>· NEW YEAR EDITION / 2027</span></div>
         <p className="mn27-hero-label">THE ENGINEERING HACKATHON</p>
@@ -346,9 +342,9 @@ export default function Home() {
     </section>
 
     <section className="mn27-stats" aria-label="Event facts">
-      <div><strong>05</strong><span>ENGINEERING TRACKS</span></div>
+      <div><AnimatedStat value={5} /><span>ENGINEERING TRACKS</span></div>
       <div><strong>01—05</strong><span>MEMBERS PER TEAM</span></div>
-      <div><strong>02</strong><span>EVENT DAYS</span></div>
+      <div><AnimatedStat value={2} /><span>EVENT DAYS</span></div>
       <div><strong>ALL</strong><span>COLLEGES WELCOME</span></div>
       <div className="mn27-count-cell"><Countdown /></div>
     </section>
