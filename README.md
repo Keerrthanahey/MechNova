@@ -28,7 +28,8 @@ Until the actual event URL is available, the site displays a registration placeh
 
 ## Backend endpoints
 - `GET /api/health` – service health check.
-- `GET /api/event` – public event details and configured registration URL.\n- `POST /api/contact` – validates and emails website enquiries through Resend (requires the three Resend/contact environment variables).
+- `GET /api/event` – public event details and configured registration URL.
+- `POST /api/contact` – validates and emails website enquiries through Resend (requires the three Resend/contact environment variables).
 - `GET /register` – redirects to the configured Unstop event page; returns 503 if it has not been configured.
 
 ## Deploy to Vercel
