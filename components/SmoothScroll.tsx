@@ -1,11 +1,14 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 export default function SmoothScroll() {
+  const pathname = usePathname();
+
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduced) return;
@@ -21,12 +24,13 @@ export default function SmoothScroll() {
     };
     frame = requestAnimationFrame(raf);
 
+    let removeNavScroll = () => {};
     const context = gsap.context(() => {
       const page = document.querySelector<HTMLElement>(".mn-page");
       if (!page) return;
 
       const reveal = [
-        ".mn-page-hero > *",
+        ".mn-page-hero > *:not(.mn-page-visual-layer)",
         ".mn-page-section-label",
         ".mn-page-section-heading",
         ".mn-page-split",
@@ -67,22 +71,12 @@ export default function SmoothScroll() {
         }
       );
 
-      gsap.utils.toArray<HTMLElement>(".mn-page-track-grid article,.mn-event-rounds article,.mn-event-tool-grid article,.mn-contact-coordinator-grid article,.mn-contact-route-grid article").forEach(card => {
-        const enter = () => gsap.to(card, { y: -5, duration: 0.22, ease: "power2.out" });
-        const leave = () => gsap.to(card, { y: 0, duration: 0.3, ease: "power2.out" });
-        card.addEventListener("pointerenter", enter);
-        card.addEventListener("pointerleave", leave);
-        card.addEventListener("focusin", enter);
-        card.addEventListener("focusout", leave);
-        ScrollTrigger.addEventListener("refresh", () => {});
-      });
-
       const nav = page.querySelector<HTMLElement>(".mn-page-nav");
       if (nav) {
         const updateNav = () => nav.classList.toggle("is-scrolled", window.scrollY > 24);
         updateNav();
         window.addEventListener("scroll", updateNav, { passive: true });
-        ScrollTrigger.addEventListener("refresh", updateNav);
+        removeNavScroll = () => window.removeEventListener("scroll", updateNav);
       }
 
       gsap.fromTo(".mn-page-hero h1",
@@ -92,12 +86,13 @@ export default function SmoothScroll() {
     }, document.body);
 
     return () => {
+      removeNavScroll();
       cancelAnimationFrame(frame);
       context.revert();
       lenis.destroy();
       ScrollTrigger.getAll().forEach(trigger => trigger.kill());
     };
-  }, []);
+  }, [pathname]);
 
   return null;
 }
