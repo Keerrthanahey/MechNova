@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, CalendarDays, Clock3, MapPin, Users, Wrench, Layers3, ClipboardCheck, Presentation } from "lucide-react";
 
-const registrationUrl = process.env.NEXT_PUBLIC_UNSTOP_URL || "";
+const registrationUrl = process.env.NEXT_PUBLIC_UNSTOP_URL || "https://unstop.com/hackathons/mechnova-new-year-edition-vellore-institute-of-technology-vit-chennai-1894842";
 const tracks = [
   "Machine Design & Mechanisms",
   "Thermal & Energy Systems",
