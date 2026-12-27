@@ -16,8 +16,8 @@ function EngineAssembly() {
   const bladeCount = 12;
 
   const bladeMaterials = useMemo(() => ({
-    dark: new THREE.MeshStandardMaterial({ color: "#4da3ff", metalness: 0.78, roughness: 0.24 }),
-    light: new THREE.MeshStandardMaterial({ color: "#1c5f91", metalness: 0.68, roughness: 0.3 }),
+    dark: new THREE.MeshStandardMaterial({ color: "#d5a62f", metalness: 0.78, roughness: 0.24 }),
+    light: new THREE.MeshStandardMaterial({ color: "#8a6826", metalness: 0.68, roughness: 0.3 }),
   }), []);
 
   useEffect(() => {
@@ -67,12 +67,12 @@ function EngineAssembly() {
       blade.position.set(Math.cos(angle) * distance, Math.sin(angle) * distance, explode * (i % 2 ? 0.62 : -0.62));
       blade.rotation.z = angle;
       const material = (blade.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial;
-      material.color.lerpColors(new THREE.Color("#4da3ff"), new THREE.Color("#c47a4a"), finish);
+      material.color.lerpColors(new THREE.Color("#d5a62f"), new THREE.Color("#e7c46b"), finish);
     });
 
     if (ring.current) {
       const material = ring.current.material as THREE.MeshStandardMaterial;
-      material.color.lerpColors(new THREE.Color("#367eb5"), new THREE.Color("#a7d4ff"), finish);
+      material.color.lerpColors(new THREE.Color("#d5a62f"), new THREE.Color("#f4d98a"), finish);
       ring.current.rotation.z = -p * 0.8;
     }
   });
@@ -81,7 +81,7 @@ function EngineAssembly() {
     <group ref={root}>
       <mesh ref={ring}>
         <torusGeometry args={[2.05, 0.12, 20, 120]} />
-        <meshStandardMaterial color="#367eb5" metalness={0.86} roughness={0.2} emissive="#102c42" emissiveIntensity={0.3} />
+        <meshStandardMaterial color="#d5a62f" metalness={0.86} roughness={0.2} emissive="#473713" emissiveIntensity={0.3} />
       </mesh>
       <mesh>
         <torusGeometry args={[1.55, 0.045, 12, 100]} />
@@ -92,18 +92,18 @@ function EngineAssembly() {
           <group key={i} ref={(node) => { if (node) blades.current[i] = node; }}>
             <mesh position={[0.55, 0, 0]}>
               <boxGeometry args={[1.18, 0.12, 0.18]} />
-              <meshStandardMaterial color="#4da3ff" metalness={0.78} roughness={0.24} />
+              <meshStandardMaterial color="#d5a62f" metalness={0.78} roughness={0.24} />
             </mesh>
             <mesh position={[1.05, 0, 0]}>
               <boxGeometry args={[0.2, 0.22, 0.24]} />
-              <meshStandardMaterial color="#c47a4a" metalness={0.62} roughness={0.28} />
+              <meshStandardMaterial color="#d5a62f" metalness={0.62} roughness={0.28} />
             </mesh>
           </group>
         ))}
       </group>
       <mesh>
         <cylinderGeometry args={[0.48, 0.58, 0.42, 48]} />
-        <meshStandardMaterial color="#1c5f91" metalness={0.9} roughness={0.2} />
+        <meshStandardMaterial color="#8a6826" metalness={0.9} roughness={0.2} />
       </mesh>
       <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.26]}>
         <torusGeometry args={[0.34, 0.07, 12, 48]} />
@@ -112,7 +112,7 @@ function EngineAssembly() {
       {Array.from({ length: 8 }).map((_, i) => (
         <mesh key={i} position={[Math.cos(i * Math.PI / 4) * 0.4, Math.sin(i * Math.PI / 4) * 0.4, 0.24]}>
           <sphereGeometry args={[0.052, 16, 16]} />
-          <meshStandardMaterial color="#c47a4a" metalness={0.6} roughness={0.25} />
+          <meshStandardMaterial color="#d5a62f" metalness={0.6} roughness={0.25} />
         </mesh>
       ))}
     </group>
@@ -125,10 +125,10 @@ export default function MechanicalScene() {
       <Canvas camera={{ position: [0, 0, 7.2], fov: 38 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}>
         <ambientLight intensity={1.45} />
         <directionalLight position={[4, 5, 6]} intensity={2.4} color="#eaf3fa" />
-        <pointLight position={[-4, -2, 2]} intensity={2.2} color="#c47a4a" />
-        <pointLight position={[3, 1, -3]} intensity={1.2} color="#4da3ff" />
+        <pointLight position={[-4, -2, 2]} intensity={2.2} color="#d5a62f" />
+        <pointLight position={[3, 1, -3]} intensity={1.2} color="#d5a62f" />
         <Float speed={0.8} rotationIntensity={0.05} floatIntensity={0.1}><EngineAssembly /></Float>
-        <Sparkles count={52} scale={6.2} size={1.5} speed={0.16} color="#a7d4ff" />
+        <Sparkles count={52} scale={6.2} size={1.5} speed={0.16} color="#f4d98a" />
         <OrbitControls enablePan={false} enableZoom={false} enableRotate rotateSpeed={0.45} minPolarAngle={Math.PI / 3} maxPolarAngle={Math.PI / 1.7} />
       </Canvas>
       <span className="scene-label">MECHANISM / SCROLL TO DISASSEMBLE</span>
