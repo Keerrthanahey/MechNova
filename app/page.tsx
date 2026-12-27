@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
+import dynamic from "next/dynamic";
 import {
   ArrowDown, ArrowDownRight, ArrowUpRight, Activity, CalendarDays,
   CheckCircle2, Clock3, Cog, ExternalLink, MapPin, Menu, Send,
   Users, Waves, Bot, CarFront, CircleDot, X, Zap, Cpu, Layers3,
-  Gauge, ChevronDown, CircuitBoard, Radio, Cable, Lightbulb
+  Gauge, ChevronDown, CircuitBoard, Radio, Cable, Lightbulb, Sun, Moon
 } from "lucide-react";
+
+const MechanicalScene = dynamic(() => import("../components/MechanicalScene"), { ssr: false, loading: () => <div className="mn27-mechanical-loading" aria-label="Loading mechanical assembly" /> });
 
 const unstopUrl = process.env.NEXT_PUBLIC_UNSTOP_URL || "";
 const asmeUrl = "https://asme-vit-chennai-student-chapter.vercel.app/";
@@ -66,10 +69,21 @@ function Countdown() {
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [formState, setFormState] = useState({ loading: false, message: "", error: false });
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [selectedTrack, setSelectedTrack] = useState<string | null>(null);
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("mechnova-theme");
+    const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    setTheme(saved === "light" || saved === "dark" ? saved : preferred);
+  }, []);
+
+  useEffect(() => {
+    window.localStorage.setItem("mechnova-theme", theme);
+  }, [theme]);
 
   useEffect(() => {
     const root = document.querySelector(".mn27");
@@ -278,7 +292,7 @@ export default function Home() {
   </>;
   const registerHref = unstopUrl || "#registration";
 
-  return <main className="mn27" id="top">
+  return <main className="mn27" id="top" data-theme={theme}>
     <span className="mn27-cursor-dot" aria-hidden="true" /><span className="mn27-cursor-ring" aria-hidden="true" />
     <span className="mn27-cursor-hint" aria-hidden="true">MOVE TO EXPLORE</span>
     <a className="mn27-skip" href="#registration">SKIP TO REGISTRATION <ArrowUpRight size={13} /></a>
@@ -293,11 +307,12 @@ export default function Home() {
       <nav className="mn27-navlinks">{nav}</nav>
       <div className="mn27-navactions">
         <a className="mn27-chapter" href={asmeUrl} target="_blank" rel="noreferrer">ASME CHAPTER <ExternalLink size={12} /></a>
+        <button className="mn27-theme-toggle" type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>{theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}<span>{theme === "dark" ? "LIGHT" : "DARK"}</span></button>
         <a className="mn27-register" href={registerHref}>REGISTER <ArrowUpRight size={15} /></a>
       </div>
       <button className="mn27-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
     </header>
-    {menuOpen && <nav className="mn27-mobile">{nav}<a href={registerHref}>REGISTER NOW <ArrowUpRight size={14} /></a><a href={asmeUrl} target="_blank" rel="noreferrer">ASME CHAPTER <ExternalLink size={12} /></a></nav>}
+    {menuOpen && <nav className="mn27-mobile">{nav}<button className="mn27-theme-toggle" type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")}>{theme === "dark" ? <Sun size={16} /> : <Moon size={16} />} {theme === "dark" ? "LIGHT MODE" : "DARK MODE"}</button><a href={registerHref}>REGISTER NOW <ArrowUpRight size={14} /></a><a href={asmeUrl} target="_blank" rel="noreferrer">ASME CHAPTER <ExternalLink size={12} /></a></nav>}
 
     <section className="mn27-hero">
       <div className="mn27-hero-grid" />
@@ -320,12 +335,7 @@ export default function Home() {
         <div className="mn27-model-head"><span>MECHNOVA / ENGINEERING FIELDS</span><span>01 — 05</span></div>
         <div className="mn27-hero-visual">
           <span className="mn27-hero-visual-index">FIG. 001 / ENGINEERING, APPLIED</span>
-          <div className="mn27-wheel-scene" aria-label="Interactive three-dimensional engineering wheel">
-            <div className="mn27-wheel" data-mechnova-wheel role="img" aria-label="Drag horizontally to rotate the 3D engineering wheel. Scroll the page to rotate it.">
-              <div className="mn27-wheel-face"><span className="mn27-wheel-spoke spoke-1" /><span className="mn27-wheel-spoke spoke-2" /><span className="mn27-wheel-spoke spoke-3" /><span className="mn27-wheel-spoke spoke-4" /><span className="mn27-wheel-spoke spoke-5" /><span className="mn27-wheel-spoke spoke-6" /><span className="mn27-wheel-spoke spoke-7" /><span className="mn27-wheel-spoke spoke-8" /><div className="mn27-wheel-hub"><b>MN</b><small>2027</small></div></div>
-            </div>
-            <span className="mn27-wheel-caption">DRAG TO ROTATE · SCROLL TO TURN</span>
-          </div>
+          <MechanicalScene />
           <div className="mn27-hero-visual-copy">
             <span>IDEA → DESIGN → SOLUTION</span>
             <strong>BUILT ON<br /><em>ENGINEERING.</em></strong>
