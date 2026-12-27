@@ -1,39 +1,55 @@
 # MechNova 2027 Website
 
-Official event website for **MechNova – The Engineering Hackathon (New Year Edition)**, hosted by the ASME VIT Chennai Student Section on 8–9 January 2027 at VIT Chennai. The published schedule is 9:00 AM–4:00 PM on both days; the event does not include an overnight stay.
+Official event website for **MechNova – The Engineering Hackathon (New Year Edition)**, hosted by the **ASME VIT Chennai Student Section** on 8–9 January 2027 at VIT Chennai.
+
+## Confirmed event information
+- Schedule: 9:00 AM–4:00 PM on both days; no overnight stay.
+- 8 January: AB3 classrooms 201, 301 and 401.
+- 9 January: Kamaraj Auditorium.
+- Team size: 1–5 members.
+- Eligibility: students from all colleges.
+- Tracks: Machine Design & Mechanisms; Thermal & Energy Systems; Sustainable Energy & Materials; Robotics & Automation; Automobile Innovation.
 
 ## Stack
-- Next.js App Router + React + TypeScript
+- Next.js App Router, React and TypeScript
 - Tailwind CSS and responsive custom CSS
 - Next.js Route Handlers for backend APIs
-- Unstop as the participant registration platform
+- Resend for enquiry email delivery
+- Unstop as the participant registration system of record
 
 ## Run locally
-
 ```bash
 npm install
 cp .env.example .env.local
 npm run dev
 ```
 
-Open http://localhost:3000.
+## Participant registration
+The dedicated `/register` page explains eligibility, team size, tracks, schedule, venues and the event process. Participant entries are handled by the official Unstop listing; this website deliberately does not collect duplicate participant data.
 
-## Configure Unstop registration
-1. Publish the MechNova event on Unstop.
-2. Copy the public event URL.
-3. Set `NEXT_PUBLIC_UNSTOP_URL=https://unstop.com/...` in Vercel Project Settings → Environment Variables (and in `.env.local` for local testing).
-4. Redeploy. The registration CTAs will point to the Unstop page and `/register` will redirect there.
+Set `NEXT_PUBLIC_UNSTOP_URL` to the published public MechNova Unstop URL in Vercel Project Settings → Environment Variables. Until it is configured, the page clearly displays that the link is pending. Do not use the generic VIT EventHub QR code as a substitute for the MechNova registration URL.
 
-Until the actual event URL is available, the site displays a registration placeholder. Do not publish a guessed Unstop URL.
-
-## Backend endpoints
-- `GET /api/health` – service health check.
+## Contact and backend
+- `/contact` – coordinator details and enquiry form for participant support, sponsorship, industry partnerships, mentoring, judging and in-kind support.
+- `POST /api/contact` – server-side validation, honeypot spam check and enquiry delivery through Resend.
+- `GET /api/health` – service health and non-secret integration readiness flags.
 - `GET /api/event` – public event details and configured registration URL.
-- `POST /api/contact` – validates and emails website enquiries through Resend (requires the three Resend/contact environment variables).
-- `GET /register` – redirects to the configured Unstop event page; returns 503 if it has not been configured.
+- `/register` – participant information page; links to Unstop when configured.
 
-## Deploy to Vercel
-Import this GitHub repository into Vercel, use the default Next.js settings, add `NEXT_PUBLIC_UNSTOP_URL`, then deploy. No database is required because Unstop manages participant registration and submissions.
+Configure the following environment variables in Vercel:
+- `RESEND_API_KEY`
+- `CONTACT_TO_EMAIL`
+- `CONTACT_FROM_EMAIL` (a sender verified with Resend)
+- `NEXT_PUBLIC_UNSTOP_URL` (when the official event listing is published)
 
-## Before launch
-Confirm the Unstop URL, team-size rules, eligibility, registration deadline, contact email/phone, prize details, exact venue instructions and sponsor acknowledgements with the organising team before publishing those details.
+The contact API does not claim successful delivery when Resend is missing or rejects a message. Enquiries are emailed to the configured organising-team inbox; participant registration records remain on Unstop.
+
+## Deploy
+Connect this repository to Vercel using the default Next.js build settings. Every commit to `main` will trigger the configured deployment.
+
+## Launch checklist
+- Add the official Unstop event URL.
+- Verify the Resend sender domain and recipient inbox.
+- Test one contact enquiry end-to-end.
+- Confirm public coordinator phone details before launch.
+- Confirm any fees, prizes, deadlines or additional eligibility rules before publishing them; they are intentionally not invented here.
