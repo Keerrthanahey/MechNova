@@ -21,7 +21,8 @@ export default function ContactPage() {
       <nav><Link href="/">HOME</Link><Link href="/register">PARTICIPANTS</Link><Link href="/register#format">EVENT FORMAT</Link><a href="#coordinators">COORDINATORS</a><a href="#enquiry">ENQUIRY FORM</a></nav>
       <Link className="mn-page-nav-cta" href="/register">REGISTER <ArrowUpRight size={15}/></Link>
     </header>
-    <section className="mn-page-hero mn-contact-hero">\n      <PageExperience/>
+    <section className="mn-page-hero mn-contact-hero">
+      <PageExperience/>
       <div className="mn-page-eyebrow"><i/> CONTACT / COLLABORATE / CONNECT</div>
       <p className="mn-page-index">ASME VIT CHENNAI STUDENT SECTION</p>
       <h1>LET’S MAKE<br/><em>SOMETHING</em><br/>HAPPEN.</h1>
