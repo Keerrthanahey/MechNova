@@ -4,7 +4,6 @@ import { neon } from "@neondatabase/serverless";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const unstopUrl = "https://unstop.com/hackathons/mechnova-new-year-edition-vellore-institute-of-technology-vit-chennai-1894842";
 const tracks = new Set(["Machine Design & Mechanisms","Thermal & Energy Systems","Sustainable Energy & Materials","Robotics & Automation","Automobile Innovation"]);
 const clean = (v:unknown,max:number) => typeof v==="string" ? v.split("").filter(ch=>{const n=ch.charCodeAt(0);return n>=32&&n!==127;}).join("").trim().slice(0,max) : "";
 const validEmail = (email:string) => email.indexOf("@")>0 && email.lastIndexOf(".")>email.indexOf("@")+1 && email.indexOf(" ")===-1;
@@ -27,8 +26,8 @@ export async function POST(request:NextRequest) {
     const teamMembers=clean(body.teamMembers,1200);
     const unstopId=clean(body.unstopId,80);
     const unstopConfirmed=body.unstopConfirmed===true || body.unstopConfirmed==="yes";
-    if(fullName.length<2 || !validEmail(email) || phone.length<8 || college.length<2 || !yearOfStudy || !["Individual","Team Lead","Team Member"].includes(participationType) || !Number.isInteger(teamSize) || teamSize<1 || teamSize>5 || !tracks.has(track) || !unstopConfirmed) {
-      return NextResponse.json({error:"Please complete all required fields, choose a valid track and confirm the Unstop registration requirement."},{status:400});
+    if(fullName.length<2 || !validEmail(email) || phone.length<8 || college.length<2 || !yearOfStudy || !["Individual","Team Lead","Team Member"].includes(participationType) || !Number.isInteger(teamSize) || teamSize<1 || teamSize>5 || !tracks.has(track)) {
+      return NextResponse.json({error:"Please complete all required fields, choose a valid track and complete the required fields."},{status:400});
     }
     if(participationType==="Individual" && teamSize!==1) return NextResponse.json({error:"Individual registrations must have a team size of one."},{status:400});
     if(participationType!=="Individual" && !teamName) return NextResponse.json({error:"Please enter your team name."},{status:400});
@@ -55,9 +54,9 @@ export async function POST(request:NextRequest) {
     const rows=await sql`INSERT INTO mechnova_registrations
       (full_name,email,phone,college,year_of_study,participation_type,team_name,team_size,track,team_members,unstop_id,unstop_confirmed)
       VALUES (${fullName},${email},${phone},${college},${yearOfStudy},${participationType},${teamName||null},${teamSize},${track},${teamMembers||null},${unstopId||null},TRUE)
-      ON CONFLICT (email) DO UPDATE SET full_name=EXCLUDED.full_name,phone=EXCLUDED.phone,college=EXCLUDED.college,year_of_study=EXCLUDED.year_of_study,participation_type=EXCLUDED.participation_type,team_name=EXCLUDED.team_name,team_size=EXCLUDED.team_size,track=EXCLUDED.track,team_members=EXCLUDED.team_members,unstop_id=EXCLUDED.unstop_id,unstop_confirmed=TRUE,updated_at=NOW()
+      ON CONFLICT (email) DO UPDATE SET full_name=EXCLUDED.full_name,phone=EXCLUDED.phone,college=EXCLUDED.college,year_of_study=EXCLUDED.year_of_study,participation_type=EXCLUDED.participation_type,team_name=EXCLUDED.team_name,team_size=EXCLUDED.team_size,track=EXCLUDED.track,team_members=EXCLUDED.team_members,updated_at=NOW()
       RETURNING id`;
-    return NextResponse.json({ok:true,registrationId:rows[0].id,message:"Your MechNova website registration has been saved. Continue to Unstop to complete the official registration.",unstopUrl},{headers:{"Cache-Control":"no-store"}});
+    return NextResponse.json({ok:true,registrationId:rows[0].id,message:"Your MechNova website registration has been saved. Check your registered email for further instructions."},{headers:{"Cache-Control":"no-store"}});
   } catch(error) {
     console.error("MechNova registration error:",error);
     return NextResponse.json({error:"We could not save your registration. Please try again or contact the organising team."},{status:500});
