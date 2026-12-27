@@ -457,7 +457,7 @@ export default function Home() {
     <section className="mn27-register-panel" id="registration">
       <div className="mn27-wrap mn27-register-layout">
         <div><div className="mn27-section-tag"><span>08</span> PARTICIPATION <i /></div><p className="mn27-overline">YOUR IDEA HAS A PLACE HERE</p><h2>READY TO<br /><em>GET TO WORK?</em></h2><p>Register individually on this website . Teams of 1–5 are welcome; registration is free.</p><RegistrationLink className="mn27-btn mn27-btn-dark">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink></div>
-        <div className="mn27-register-card"><div className="mn27-register-card-head"><Users /><span>PARTICIPANT INFORMATION</span></div><h3>Make your next idea count.</h3><p>Submit your own participant details here,  Shortlisted teams must attend the offline finale at Kamaraj Auditorium on 9 January.</p><div className="mn27-register-state"><i className="is-live" />WEBSITE + UNSTOP REGISTRATION REQUIRED</div><div className="mn27-register-foot"><Activity size={15} /><span><b>TEAM SIZE</b><small>1–5 MEMBERS · OPEN TO ALL COLLEGES</small></span></div></div>
+        <div className="mn27-register-card"><div className="mn27-register-card-head"><Users /><span>PARTICIPANT INFORMATION</span></div><h3>Make your next idea count.</h3><p>Submit your own participant details here. Shortlisted teams must attend the offline finale at Kamaraj Auditorium on 9 January.</p><div className="mn27-register-state"><i className="is-live" />WEBSITE REGISTRATION REQUIRED</div><div className="mn27-register-foot"><Activity size={15} /><span><b>TEAM SIZE</b><small>1–5 MEMBERS · OPEN TO ALL COLLEGES</small></span></div></div>
       </div>
     </section>
 
