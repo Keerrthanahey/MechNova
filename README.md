@@ -12,10 +12,34 @@ Official event website for **MechNova – The Engineering Hackathon (New Year Ed
 
 ## Stack
 - Next.js App Router, React and TypeScript
-- Tailwind CSS and responsive custom CSS
-- Next.js Route Handlers for backend APIs
-- Resend for enquiry email delivery
-- Unstop as the participant registration system of record
+- Responsive custom CSS
+- Neon PostgreSQL for participant registration
+- Resend for contact enquiry email delivery
+- Unstop for official event-platform registration
+
+## Participant registration
+The `/register` page collects participant details on the MechNova website. Team leads can add team details and member names. Each participant must also complete the official Unstop registration, using the same email on both platforms.
+
+Official listing: https://unstop.com/hackathons/mechnova-new-year-edition-vellore-institute-of-technology-vit-chennai-1894842
+
+- `POST /api/register` validates and stores registrations in Neon PostgreSQL.
+- `GET /api/registrations` returns the latest 500 entries only with `Authorization: Bearer <MECHNOVA_ADMIN_TOKEN>`.
+- A repeat submission from the same email updates that participant's record instead of creating duplicates.
+
+## Contact and backend
+- `/contact` – coordinator details and enquiry form for participant support, sponsorship, industry partnerships, mentoring, judging and in-kind support.
+- `POST /api/contact` – server-side validation, honeypot spam check and enquiry delivery through Resend.
+- `GET /api/health` – non-secret integration readiness flags.
+- `GET /api/event` – public event details and official registration URL.
+
+## Environment variables
+Set these in Vercel:
+- `DATABASE_URL` – Neon PostgreSQL connection string (required for participant registration).
+- `MECHNOVA_ADMIN_TOKEN` – long random secret for private registration records endpoint.
+- `NEXT_PUBLIC_UNSTOP_URL` – official Unstop listing URL.
+- `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` – optional contact email delivery.
+
+Apply `db/migrations/001_mechnova_registrations.sql` to Neon before opening registration. The API also creates the table defensively on first submission.
 
 ## Run locally
 ```bash
@@ -24,32 +48,5 @@ cp .env.example .env.local
 npm run dev
 ```
 
-## Participant registration
-The dedicated `/register` page explains eligibility, team size, tracks, schedule, venues and the event process. Participant entries are handled by the official Unstop listing; this website deliberately does not collect duplicate participant data.
-
-The official Mechnova New Year Edition listing is connected directly: https://unstop.com/hackathons/mechnova-new-year-edition-vellore-institute-of-technology-vit-chennai-1894842. The site uses this URL by default; set `NEXT_PUBLIC_UNSTOP_URL` in Vercel only if the listing URL changes.
-
-## Contact and backend
-- `/contact` – coordinator details and enquiry form for participant support, sponsorship, industry partnerships, mentoring, judging and in-kind support.
-- `POST /api/contact` – server-side validation, honeypot spam check and enquiry delivery through Resend.
-- `GET /api/health` – service health and non-secret integration readiness flags.
-- `GET /api/event` – public event details and configured registration URL.
-- `/register` – participant information page; links to Unstop when configured.
-
-Configure the following environment variables in Vercel:
-- `RESEND_API_KEY`
-- `CONTACT_TO_EMAIL`
-- `CONTACT_FROM_EMAIL` (a sender verified with Resend)
-- `NEXT_PUBLIC_UNSTOP_URL` (when the official event listing is published)
-
-The contact API does not claim successful delivery when Resend is missing or rejects a message. Enquiries are emailed to the configured organising-team inbox; participant registration records remain on Unstop.
-
 ## Deploy
-Connect this repository to Vercel using the default Next.js build settings. Every commit to `main` will trigger the configured deployment.
-
-## Launch checklist
-- Add the official Unstop event URL.
-- Verify the Resend sender domain and recipient inbox.
-- Test one contact enquiry end-to-end.
-- Confirm public coordinator phone details before launch.
-- Confirm any fees, prizes, deadlines or additional eligibility rules before publishing them; they are intentionally not invented here.
+Connect this repository to Vercel using the default Next.js build settings. Every commit to `main` triggers deployment.
