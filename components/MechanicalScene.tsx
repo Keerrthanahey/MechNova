@@ -16,8 +16,8 @@ function EngineAssembly() {
   const bladeCount = 12;
 
   const bladeMaterials = useMemo(() => ({
-    dark: new THREE.MeshStandardMaterial({ color: "#d5a62f", metalness: 0.78, roughness: 0.24 }),
-    light: new THREE.MeshStandardMaterial({ color: "#8a6826", metalness: 0.68, roughness: 0.3 }),
+    dark: new THREE.MeshStandardMaterial({ color: "#8b6a24", metalness: 0.78, roughness: 0.24 }),
+    light: new THREE.MeshStandardMaterial({ color: "#d9b45b", metalness: 0.68, roughness: 0.3 }),
   }), []);
 
   useEffect(() => {
