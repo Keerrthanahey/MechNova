@@ -121,7 +121,7 @@ export default function Home() {
     const root = document.querySelector(".mn27");
     if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     root.classList.add("motion-ready");
-    const targets = root.querySelectorAll(".mn27-section-tag,.mn27-heading-row,.mn27-stage,.mn27-track,.mn27-event-board,.mn27-console,.mn27-reasons article,.mn27-faq-list article,.mn27-register-card");
+    const targets = root.querySelectorAll(".mn27-section-tag,.mn27-heading-row,.mn27-stage,.mn27-track,.mn27-event-board,.mn27-console,.mn27-reasons article,.mn27-faq-item,.mn27-register-card,.mn27-archive-grid .archive-card,.mn27-archive-note,.mn27-status-row,.mn27-build-caption,.mn27-contact-form");
     const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (entry.isIntersecting) { entry.target.classList.add("mn27-revealed"); observer.unobserve(entry.target); }
     }), { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
@@ -135,51 +135,6 @@ export default function Home() {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const wheel = document.querySelector<HTMLElement>("[data-mechnova-wheel]");
-    if (!wheel) return;
-    let dragStartX = 0;
-    let dragStartAngle = 0;
-    let dragAngle = 0;
-    let dragging = false;
-    const readBase = () => Number.parseFloat(wheel.dataset.dragAngle || "0") || 0;
-    const updateAngle = () => {
-      const scrollAngle = window.scrollY * 0.12;
-      wheel.style.setProperty("--wheel-angle", `${scrollAngle + dragAngle}deg`);
-    };
-    const onScroll = () => updateAngle();
-    const onPointerDown = (event: PointerEvent) => {
-      dragging = true;
-      dragStartX = event.clientX;
-      dragStartAngle = readBase();
-      wheel.setPointerCapture(event.pointerId);
-      wheel.classList.add("is-dragging");
-    };
-    const onPointerMove = (event: PointerEvent) => {
-      if (!dragging) return;
-      dragAngle = dragStartAngle + (event.clientX - dragStartX) * 0.8;
-      wheel.dataset.dragAngle = String(dragAngle);
-      updateAngle();
-    };
-    const onPointerUp = () => {
-      dragging = false;
-      wheel.classList.remove("is-dragging");
-    };
-    wheel.addEventListener("pointerdown", onPointerDown);
-    wheel.addEventListener("pointermove", onPointerMove);
-    wheel.addEventListener("pointerup", onPointerUp);
-    wheel.addEventListener("pointercancel", onPointerUp);
-    window.addEventListener("scroll", onScroll, { passive: true });
-    updateAngle();
-    return () => {
-      wheel.removeEventListener("pointerdown", onPointerDown);
-      wheel.removeEventListener("pointermove", onPointerMove);
-      wheel.removeEventListener("pointerup", onPointerUp);
-      wheel.removeEventListener("pointercancel", onPointerUp);
-      window.removeEventListener("scroll", onScroll);
-    };
   }, []);
 
   useEffect(() => {
@@ -262,6 +217,37 @@ export default function Home() {
         activeMagnet.style.removeProperty("--magnet-y");
       }
     };
+  }, []);
+
+  useEffect(() => {
+    const root = document.querySelector<HTMLElement>(".mn27");
+    if (!root || window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const cards = root.querySelectorAll<HTMLElement>(".mn27-track,.archive-card,.mn27-stage");
+    const onMove = (event: PointerEvent) => {
+      const card = event.currentTarget as HTMLElement;
+      const rect = card.getBoundingClientRect();
+      const x = (event.clientX - rect.left) / rect.width;
+      const y = (event.clientY - rect.top) / rect.height;
+      card.style.setProperty("--tilt-x", `${(x - 0.5) * 5}deg`);
+      card.style.setProperty("--tilt-y", `${(0.5 - y) * 5}deg`);
+    };
+    const reset = (event: PointerEvent) => {
+      const card = event.currentTarget as HTMLElement;
+      card.style.removeProperty("--tilt-x");
+      card.style.removeProperty("--tilt-y");
+    };
+    cards.forEach(card => {
+      card.addEventListener("pointermove", onMove);
+      card.addEventListener("pointerleave", reset);
+      card.addEventListener("pointercancel", reset);
+    });
+    return () => cards.forEach(card => {
+      card.removeEventListener("pointermove", onMove);
+      card.removeEventListener("pointerleave", reset);
+      card.removeEventListener("pointercancel", reset);
+      card.style.removeProperty("--tilt-x");
+      card.style.removeProperty("--tilt-y");
+    });
   }, []);
 
   async function submitEnquiry(e: FormEvent<HTMLFormElement>) {
