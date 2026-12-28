@@ -241,3 +241,55 @@ body::after {
   body::before, body::after { animation: none !important; }
   *,*::before,*::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
 }
+
+
+/* Final interaction pass: predictable focus, form feedback and restrained FAQ motion. */
+.mn27 a:focus-visible, .mn27 button:focus-visible,
+.mn-page a:focus-visible, .mn-page button:focus-visible,
+.mn-page summary:focus-visible {
+  outline: 2px solid var(--mn-cyan) !important;
+  outline-offset: 4px;
+}
+.mn-page :is(.mn-registration-submit,.mn-contact-submit button) {
+  color: #071016 !important;
+  background: linear-gradient(110deg,#ff6a1a,var(--mn-orange)) !important;
+  border: 1px solid rgba(255,157,91,.7) !important;
+  box-shadow: 0 0 22px rgba(255,85,0,.18),inset 0 1px rgba(255,255,255,.2) !important;
+  font-family: var(--mn-mono) !important;
+  letter-spacing: .04em;
+  transition: transform .22s ease,filter .22s ease,box-shadow .22s ease !important;
+}
+.mn-page :is(.mn-registration-submit,.mn-contact-submit button):not(:disabled):hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 0 28px rgba(255,85,0,.32) !important;
+}
+.mn-page :is(.mn-registration-submit,.mn-contact-submit button):disabled {
+  opacity: .58;
+  cursor: wait;
+}
+.mn27-faq-item summary { cursor: pointer; list-style: none; }
+.mn27-faq-item summary::-webkit-details-marker { display: none; }
+.mn27-faq-item summary > svg { flex: 0 0 auto; transition: transform .22s ease; }
+.mn27-faq-item[open] summary > svg { transform: rotate(180deg); }
+.mn27-faq-item > p { color: #aebfc7 !important; line-height: 1.75; }
+.mn-page :is(.mn-registration-feedback,.mn-contact-feedback) { font-family: var(--mn-mono); line-height: 1.6; }
+.mn-page :is(.mn-registration-feedback.is-error,.mn-contact-feedback.is-error) {
+  color: #ff9b85 !important;
+  border-left: 2px solid #ff704f;
+  padding-left: 12px;
+}
+.mn-page :is(.mn-registration-success) {
+  border: 1px solid rgba(0,240,255,.28);
+  background: rgba(0,240,255,.055);
+  color: #dffaff;
+}
+.mn-page :is(.mn-registration-privacy) { color: #8499a3 !important; }
+@media (hover: hover) and (pointer: fine) {
+  .mn27-faq-item:hover { border-color: rgba(0,240,255,.34) !important; }
+}
+@media (max-width: 760px) {
+  .mn-page :is(.mn-registration-form,.mn-contact-form) { padding: 18px !important; }
+  .mn-page :is(.mn-page-actions,.mn27-hero-ctas) { align-items: stretch; }
+  .mn-page :is(.mn-page-primary,.mn-page-secondary) { justify-content: center; }
+}
