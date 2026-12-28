@@ -7,7 +7,7 @@ import {
   ArrowDown, ArrowDownRight, ArrowUpRight, Activity, CalendarDays,
   CheckCircle2, Clock3, Cog, ExternalLink, MapPin, Menu, Send,
   Users, Waves, Bot, CarFront, CircleDot, X, Zap, Cpu, Layers3,
-  Gauge, ChevronDown, CircuitBoard, Radio, Cable, Lightbulb
+  Gauge, ChevronDown
 } from "lucide-react";
 
 const MechanicalScene = dynamic(() => import("../components/MechanicalScene"), { ssr: false, loading: () => <div className="mn27-mechanical-loading" aria-label="Loading mechanical assembly" /> });
@@ -140,7 +140,6 @@ export default function Home() {
     let ringX = -100, ringY = -100;
     let raf = 0;
     let activeMagnet: HTMLElement | null = null;
-    const magneticTargets = root.querySelectorAll<HTMLElement>(".mn27-btn,.mn27-register,.mn27-navlinks a,.mn27-track");
 
     const render = () => {
       ringX += (pointerX - ringX) * 0.16;
