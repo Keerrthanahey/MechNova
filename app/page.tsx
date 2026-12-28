@@ -41,20 +41,16 @@ const reasons = [
 ];
 
 const faqs = [
-  ["What is MechNova?", "MechNova: New Year Edition is a 14-hour hybrid mechanical, robotics and smart-systems hackathon organised by the American Society of Mechanical Engineers – VIT Chennai Student Section (ASME VITC), on 8–9 January 2027."],
-  ["Who can participate and what is the fee?", "Undergraduate and postgraduate students from all colleges and universities may participate. Teams can have 1–5 members, and registration is free (₹0). Individual participation is also allowed."],
-  ["Are fixed problem statements provided?", "No. This is open innovation within your chosen track. Select one of the five tracks, identify a real-world problem and define your own solution."],
-  ["What are the five tracks?", "Machine Design & Mechanism; Thermal & Energy Systems; Sustainable Energy and Materials; Robotics & Automation; and Automobile Innovation."],
-  ["What is Round 0?", "Round 0 is mandatory online PPT/PDF shortlisting. Every team must describe its chosen track, identified problem, concept and proposed methodology. Submission instructions will be sent to registered participants by email. Only shortlisted teams advance."],
-  ["Is Day 1 attendance on campus compulsory?", "No. The 8 January build phase is hybrid. Teams may work remotely from anywhere or optionally report to AB3 – 201 (Gallery Classroom), VIT Chennai."],
-  ["What must teams submit during the build phase?", "Every team must maintain a public GitHub repository for project files, CAD models, simulations, code and progress, then submit the repository link at scheduled checkpoints using the instructions emailed to shortlisted teams. Exact timings and judging criteria will be emailed to shortlisted teams."],
-  ["Is the Day 2 finale compulsory?", "Yes. The 9 January final review and live demonstration at Kamaraj Auditorium, VIT Chennai is strictly offline. Every shortlisted team must attend in person; absence results in disqualification."],
-  ["What software and hardware can we use?", "Use any software or simulation tools you choose, including SolidWorks, ANSYS, Fusion 360, MATLAB, Python or AI-based tools. Bring your own hardware, microcontrollers, fabrication tools and licensed software. Organisers do not provide these."],
-  ["Is overnight stay or accommodation provided?", "No. Overnight stay on the VIT Chennai campus is strictly prohibited. On-campus sessions conclude by evening. Participants arrange their own travel and accommodation; organisers do not provide accommodation or meals."],
-  ["Will VIT students receive OD?", "No. VIT participants will not be provided On Duty (OD). Please check your attendance and academic schedule before registering."],
-  ["Are prizes announced?", "Exciting prizes and certificates will be announced soon. Follow official updates for details."],
-  ["How do I register?", "Every participant must submit an individual registration on this website. Team members should use the same team name and team size in their individual entries."],
-  ["How can an organisation support MechNova?", "We welcome sponsorship, industry partnerships, technical resources, mentoring, judging and other support. Use the Contact page to reach the organising team."]
+  ["What is MechNova?", "MechNova is an engineering hackathon organised by ASME VIT Chennai Student Section on 8–9 January 2027."],
+  ["Are fixed problem statements provided?", "No. Choose one of the five technical tracks, identify a real-world problem and define your own solution."],
+  ["Who can participate?", "Undergraduate and postgraduate students from all colleges and universities are welcome. You can participate individually or in a team of up to five."],
+  ["How does shortlisting work?", "Round 0 is a mandatory online PPT/PDF submission. Shortlisted teams receive the next-stage instructions by email."],
+  ["Can we work remotely on Day 1?", "Yes. The build phase on 8 January is hybrid. You may work remotely or optionally use the designated AB3 classrooms at VIT Chennai."],
+  ["Is the final day online?", "No. The final review and live demonstration on 9 January at Kamaraj Auditorium are in person and compulsory for shortlisted teams."],
+  ["Do organisers provide equipment or software?", "No. Bring the hardware, components, fabrication tools and software licences your project requires."],
+  ["Is accommodation available?", "No. Overnight campus stay, accommodation and meals are not provided. Participants must arrange their own travel and stay."],
+  ["Are prizes announced?", "Prize and certificate details will be shared through official event updates."],
+  ["Where can I ask for help?", "For participant support or event-related questions, use the Contact page to reach the organising team."]
 ];
 
 function Countdown() {
@@ -379,7 +375,7 @@ export default function Home() {
 
 
     <section className="mn27-works mn27-wrap" id="works">
-      <div className="mn27-section-tag"><span>03</span> THE STANDARD <i /></div>
+      <div className="mn27-section-tag"><span>04</span> THE STANDARD <i /></div>
       <div className="mn27-works-layout">
         <div><p className="mn27-overline">NOT JUST A PRESENTATION</p><h2>IT HAS TO<br /><em>WORK.</em></h2><p>A strong solution goes beyond a good-looking slide. It should answer the brief, respect the constraints and explain how the idea can work in practice.</p></div>
         <div className="mn27-prototype">
@@ -391,7 +387,7 @@ export default function Home() {
     </section>
 
     <section className="mn27-archive mn27-wrap" id="archive">
-      <div className="mn27-section-tag"><span>04</span> ENGINEERING IN FRAME <i /></div>
+      <div className="mn27-section-tag"><span>05</span> ENGINEERING IN FRAME <i /></div>
       <div className="mn27-heading-row"><div><p className="mn27-overline">THE WORK IS THE STORY</p><h2>IDEAS ON<br /><em>THE BENCH.</em></h2></div><p>A look at the kinds of thinking MechNova brings together: mechanisms, thermal systems, sustainable materials, robotics and mobility.</p></div>
       <div className="mn27-archive-grid">
         <article className="archive-card archive-wide"><div className="archive-art archive-art-one"><div className="archive-blueprint"><Cog /><span>MECHANICAL<br />ASSEMBLY / 01</span></div><i /></div><div><small>01 / MACHINE DESIGN</small><b>THE MECHANISM STUDY</b></div></article>
@@ -404,7 +400,7 @@ export default function Home() {
 
     <section className="mn27-proof" id="event">
       <div className="mn27-wrap mn27-proof-layout">
-        <div className="mn27-proof-copy"><div className="mn27-section-tag"><span>05</span> EVENT / 2027 <i /></div><p className="mn27-overline">THE NEXT CHALLENGE IS HERE</p><h2>TWO DAYS.<br /><em>ONE SHARED</em><br />CHALLENGE.</h2><p>A 14-hour hybrid mechanical, robotics and smart-systems hackathon, ending with a mandatory in-person final review and live demo at Kamaraj Auditorium.</p></div>
+        <div className="mn27-proof-copy"><div className="mn27-section-tag"><span>06</span> EVENT / 2027 <i /></div><p className="mn27-overline">THE NEXT CHALLENGE IS HERE</p><h2>TWO DAYS.<br /><em>ONE SHARED</em><br />CHALLENGE.</h2><p>A 14-hour hybrid mechanical, robotics and smart-systems hackathon, ending with a mandatory in-person final review and live demo at Kamaraj Auditorium.</p></div>
         <div className="mn27-event-board">
           <div className="mn27-board-head"><span>MECHNOVA / EVENT SPECIFICATION</span><span>CHENNAI · 2027</span></div>
           <div className="mn27-date"><small>JANUARY</small><strong>08<span>—</span>09</strong><b>2027</b></div>
@@ -422,7 +418,7 @@ export default function Home() {
     </section>
 
     <section className="mn27-tracks mn27-wrap" id="tracks">
-      <div className="mn27-section-tag"><span>04</span> TECHNICAL DOMAINS <i /></div>
+      <div className="mn27-section-tag"><span>07</span> TECHNICAL DOMAINS <i /></div>
       <div className="mn27-heading-row"><div><p className="mn27-overline">PICK YOUR STARTING POINT</p><h2>FIVE TRACKS.<br /><em>ONE MINDSET.</em></h2></div><p>Choose the engineering field that interests you. Bring your perspective, then follow the problem wherever it leads.</p></div>
       <div className="mn27-track-list">
         {tracks.map(t => <article className="mn27-track" key={t.n} role="button" tabIndex={0} onClick={() => setSelectedTrack(t.n)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelectedTrack(t.n); } }}><span className="mn27-track-no">{t.n}</span><div className="mn27-track-icon"><t.icon size={24} strokeWidth={1.4} /></div><div className="mn27-track-main"><h3>{t.title}</h3><p>{t.desc}</p></div><div className="mn27-track-detail"><small>{t.short}</small><p>{t.detail}</p></div><ArrowUpRight className="mn27-track-arrow" size={18} /></article>)}
@@ -431,27 +427,27 @@ export default function Home() {
 
 
     <section className="mn27-why mn27-wrap" id="why">
-      <div className="mn27-section-tag"><span>07</span> WHY MECHNOVA <i /></div>
+      <div className="mn27-section-tag"><span>08</span> WHY MECHNOVA <i /></div>
       <div className="mn27-heading-row"><div><p className="mn27-overline">MAKE THE TIME COUNT</p><h2>LEARN BY<br /><em>WORKING THROUGH IT.</em></h2></div><p>Not just a place to share an idea. A place to question it, test the reasoning and communicate what you have learned.</p></div>
       <div className="mn27-reasons">{reasons.map(([n, title, desc]) => <article key={n}><span>{n}</span><h3>{title}</h3><p>{desc}</p></article>)}</div>
     </section>
 
     <section className="mn27-register-panel" id="registration">
       <div className="mn27-wrap mn27-register-layout">
-        <div><div className="mn27-section-tag"><span>08</span> PARTICIPATION <i /></div><p className="mn27-overline">YOUR IDEA HAS A PLACE HERE</p><h2>READY TO<br /><em>GET TO WORK?</em></h2><p>Register individually on this website. Teams of 1–5 are welcome; registration is free.</p><RegistrationLink className="mn27-btn mn27-btn-dark">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink></div>
+        <div><div className="mn27-section-tag"><span>09</span> PARTICIPATION <i /></div><p className="mn27-overline">YOUR IDEA HAS A PLACE HERE</p><h2>READY TO<br /><em>GET TO WORK?</em></h2><p>Register individually on this website. Teams of 1–5 are welcome; registration is free.</p><RegistrationLink className="mn27-btn mn27-btn-dark">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink></div>
         <div className="mn27-register-card"><div className="mn27-register-card-head"><Users /><span>PARTICIPANT INFORMATION</span></div><h3>Make your next idea count.</h3><p>Submit your own participant details here. Shortlisted teams must attend the offline finale at Kamaraj Auditorium on 9 January.</p><div className="mn27-register-state"><i className="is-live" />WEBSITE REGISTRATION REQUIRED</div><div className="mn27-register-foot"><Activity size={15} /><span><b>TEAM SIZE</b><small>1–5 MEMBERS · OPEN TO ALL COLLEGES</small></span></div></div>
       </div>
     </section>
 
     <section className="mn27-faq mn27-wrap" id="faq">
-      <div className="mn27-section-tag"><span>09</span> FREQUENTLY ASKED <i /></div>
+      <div className="mn27-section-tag"><span>10</span> FREQUENTLY ASKED <i /></div>
       <div className="mn27-heading-row"><div><p className="mn27-overline">GOOD TO KNOW</p><h2>QUESTIONS,<br /><em>ANSWERED.</em></h2></div><p>Details to help you plan your participation at MechNova.</p></div>
       <div className="mn27-faq-list">{faqs.map(([q, a], i) => <details className="mn27-faq-item" key={q} open={i === 0}><summary><span>{String(i + 1).padStart(2, "0")}</span><b>{q}</b><ChevronDown size={17} aria-hidden="true" /></summary><p>{a}</p></details>)}</div>
     </section>
 
     <section className="mn27-contact" id="contact">
       <div className="mn27-wrap mn27-contact-layout">
-        <div className="mn27-contact-copy"><div className="mn27-section-tag"><span>10</span> GET IN TOUCH <i /></div><p className="mn27-overline">PARTNER · MENTOR · JUDGE</p><h2>BUILD THE<br /><em>NEXT THING.</em></h2><p>Interested in supporting MechNova through sponsorship, mentoring, judging or technical collaboration? We would like to hear from you.</p><a className="mn27-textlink" href="/contact">CONTACT THE ORGANISING TEAM <ArrowUpRight size={14} /></a><div className="mn27-host-lockup"><span>A</span><b>ASME VIT CHENNAI<small>STUDENT SECTION</small></b></div></div>
+        <div className="mn27-contact-copy"><div className="mn27-section-tag"><span>11</span> GET IN TOUCH <i /></div><p className="mn27-overline">PARTNER · MENTOR · JUDGE</p><h2>BUILD THE<br /><em>NEXT THING.</em></h2><p>Interested in supporting MechNova through sponsorship, mentoring, judging or technical collaboration? We would like to hear from you.</p><a className="mn27-textlink" href="/contact">CONTACT THE ORGANISING TEAM <ArrowUpRight size={14} /></a><div className="mn27-host-lockup"><span>A</span><b>ASME VIT CHENNAI<small>STUDENT SECTION</small></b></div></div>
         <form className="mn27-contact-form" onSubmit={submitEnquiry}>
           <div className="mn27-form-head"><span>PARTNER ENQUIRY</span><span>MN / CONTACT</span></div>
           <label>Your name<input required maxLength={100} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="Name" /></label>
