@@ -19,8 +19,8 @@ export const metadata = {
 
 const rounds = [
   { number: "00", title: "Online PPT shortlisting", mode: "ONLINE · MANDATORY", icon: FileText, description: "Every team must submit an initial PPT or PDF outlining its chosen track, identified problem, concept and proposed methodology. Submission instructions will be sent to participants through their registered email. Only shortlisted teams advance to the hackathon." },
-  { number: "01", title: "Hybrid build phase", mode: "DAY 1 · 08 JANUARY 2027", icon: Laptop, description: "Work remotely from anywhere or optionally report to AB3 – 201 (Gallery Classroom), VIT Chennai. Build and document your solution. Maintain a public GitHub repository containing relevant project files, CAD models, simulations, code and progress." },
-  { number: "02", title: "Checkpoint submissions", mode: "ONLINE · SUBMISSION DETAILS BY EMAIL", icon: Github, description: "Maintain a public GitHub repository and submit its link at scheduled evaluation checkpoints. The submission method, checkpoint timings and judging criteria will be emailed to shortlisted teams." },
+  { number: "01", title: "Hybrid build phase", mode: "DAY 1 · 08 JANUARY 2027", icon: Laptop, description: "Work remotely from anywhere or optionally report to AB3 – Rooms 201, 301 and 401, VIT Chennai. Build and document your solution. Document your design decisions, development and progress as you work." },
+  { number: "02", title: "Checkpoint submissions", mode: "ONLINE · SUBMISSION DETAILS BY EMAIL", icon: Github, description: "Submit your public GitHub repository link at the scheduled evaluation checkpoints. The submission method, checkpoint timings and judging criteria will be emailed to shortlisted teams." },
   { number: "03", title: "Final review & live demo", mode: "DAY 2 · 09 JANUARY 2027 · OFFLINE", icon: Presentation, description: "All shortlisted teams must report in person to Kamaraj Auditorium, VIT Chennai, for the final review and live demonstration. Missing the in-person finale results in disqualification." }
 ];
 
@@ -39,7 +39,7 @@ export default function RegisterPage() {
       <div className="mn-page-eyebrow"><i/> PARTICIPANT DESK / 2027</div>
       <p className="mn-page-index">ASME VIT CHENNAI STUDENT SECTION PRESENTS · NEW YEAR EDITION</p>
       <h1>14 HOURS.<br/><em>ENGINEER</em><br/>WHAT’S NEXT.</h1>
-      <p className="mn-page-lead">A 14-hour hybrid mechanical, robotics and smart-systems hackathon, with sessions from 9:00 AM to 4:00 PM on both days. Define a real-world problem, develop your own engineering solution and present it to the jury.</p>
+      <p className="mn-page-lead">Choose an engineering domain, identify a problem worth solving and develop a practical solution. The event moves from online shortlisting to a hybrid build and an in-person final review.</p>
       <div className="mn-page-actions">
         <a className="mn-page-primary" href="#apply">REGISTER ON MECHNOVA <ArrowUpRight size={16}/></a>
         
@@ -59,7 +59,7 @@ export default function RegisterPage() {
       <div className="mn-page-section-label"><span>01</span> THE CHALLENGE <i/></div>
       <div className="mn-page-split">
         <h2>NO FIXED<br/>PROBLEM.<br/><em>YOUR IDEA.</em></h2>
-        <div><p className="mn-page-overline">OPEN INNOVATION WITHIN YOUR CHOSEN TRACK</p><h3>Choose a domain. Define the problem. Engineer a solution.</h3><p>MechNova is organised by the American Society of Mechanical Engineers – VIT Chennai Student Section (ASME VITC). Teams select one of the five tracks and are free to identify a real-world problem and develop their own solution within that domain. No fixed problem statements will be issued.</p><ul className="mn-page-checks"><li><Users/> Open to undergraduate and postgraduate students from all colleges and universities.</li><li><Wrench/> Individual participants or teams of 1–5 members.</li><li><Layers3/> Registration is free: ₹0.</li></ul></div>
+        <div><p className="mn-page-overline">OPEN INNOVATION WITHIN YOUR CHOSEN TRACK</p><h3>Choose a domain. Define the problem. Engineer a solution.</h3><p>Organised by ASME VIT Chennai Student Section, MechNova is open innovation within five engineering domains. There are no fixed problem statements: each participant or team identifies a real-world need and develops an approach within one chosen track.</p><p className="mn-page-challenge-note">Start with a clear problem, show your engineering reasoning and explain the trade-offs behind your solution.</p></div>
       </div>
     </section>
 
@@ -74,11 +74,11 @@ export default function RegisterPage() {
       <div className="mn-page-section-heading"><div><p className="mn-page-overline">FROM SHORTLISTING TO LIVE DEMO</p><h2>FOUR STEPS.<br/><em>ONE BUILD.</em></h2></div><p>The 14-hour hackathon combines an online shortlisting round, a hybrid build phase, online progress checkpoints and a mandatory in-person finale.</p></div>
       <div className="mn-event-rounds">{rounds.map(round=><article key={round.number}><div className="mn-event-round-top"><span>{round.number === "00" ? "ROUND 0" : round.number === "01" ? "DAY 1" : round.number === "02" ? "CHECKPOINTS" : "DAY 2"}</span><small>{round.mode}</small></div><round.icon size={24}/><h3>{round.title}</h3><p>{round.description}</p></article>)}</div>
       <div className="mn-page-event-grid mn-event-venues">
-        <article><small>DAY 01 · 08 JANUARY 2027</small><h3>AB3 – 201</h3><p>Gallery Classroom, VIT Chennai</p><span>Optional physical reporting · Hybrid build phase</span></article>
+        <article><small>DAY 01 · 08 JANUARY 2027</small><h3>AB3 · ROOMS 201, 301 &amp; 401</h3><p>VIT Chennai</p><span>Optional physical reporting · Hybrid build phase</span></article>
         <article><small>DAY 02 · 09 JANUARY 2027</small><h3>KAMARAJ</h3><p>Kamaraj Auditorium, VIT Chennai</p><span>Mandatory offline final review and live demonstration</span></article>
         <div className="mn-page-event-facts"><p><Clock3/> <b>9:00 AM–4:00 PM</b> scheduled campus hours on both days</p><p><MapPin/> <b>VIT Chennai</b> · Chennai, Tamil Nadu</p><p><ClipboardCheck/> Day 1 campus reporting is optional; Day 2 finale attendance is compulsory for shortlisted teams.</p></div>
       </div>
-      <p className="mn-event-important"><ShieldAlert size={17}/> The 14-hour hackathon runs from 9:00 AM to 4:00 PM on both days. Overnight campus stay is not permitted. On-campus sessions conclude by evening; participants must arrange any off-campus work and accommodation independently.</p>
+      <p className="mn-event-important"><ShieldAlert size={17}/> On-campus sessions conclude by evening. Overnight campus stay is not permitted; participants must arrange their own travel and off-campus accommodation.</p>
     </section>
 
     <section className="mn-page-section mn-page-section-alt">
@@ -107,7 +107,7 @@ export default function RegisterPage() {
 
     <section className="mn-page-section mn-page-section-alt" id="apply">
       <div className="mn-page-section-label"><span>06</span> PARTICIPANT REGISTRATION <i/></div>
-      <div className="mn-page-section-heading"><div><p className="mn-page-overline">FREE ENTRY · WEBSITE REGISTRATION</p><h2>YOUR ENTRY.<br/><em>ON RECORD.</em></h2></div><p>Every participant must complete their own registration on this website. Team members should use the same team name and team size in their individual entries.</p></div>
+      <div className="mn-page-section-heading"><div><p className="mn-page-overline">FREE ENTRY · WEBSITE REGISTRATION</p><h2>YOUR ENTRY.<br/><em>ON RECORD.</em></h2></div><p>Complete one entry per participant. If you are registering as a team, use the same team name and team size for every member.</p></div>
       <RegistrationForm/>
     </section>
 
