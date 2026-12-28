@@ -5,9 +5,9 @@ import dynamic from "next/dynamic";
 import MechNovaFAQ from "@/components/MechNovaFAQ";
 import {
   ArrowDown, ArrowDownRight, ArrowUpRight, Activity, CalendarDays,
-  CheckCircle2, Clock3, Cog, ExternalLink, MapPin, Menu, Send,
+  Clock3, Cog, ExternalLink, MapPin, Menu,
   Users, Waves, Bot, CarFront, CircleDot, X, Zap, Cpu, Layers3,
-  Gauge, ChevronDown
+  Gauge
 } from "lucide-react";
 
 const MechanicalScene = dynamic(() => import("../components/MechanicalScene"), { ssr: false, loading: () => <div className="mn27-mechanical-loading" aria-label="Loading mechanical assembly" /> });
@@ -58,138 +58,6 @@ export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedTrack, setSelectedTrack] = useState<string | null>(null);
 
-  useEffect(() => {
-    const root = document.querySelector(".mn27");
-    if (!root || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    root.classList.add("motion-ready");
-    const targets = root.querySelectorAll(".mn27-section-tag,.mn27-heading-row,.mn27-stage,.mn27-track,.mn27-event-board,.mn27-console,.mn27-reasons article,.mn27-faq-item,.mn27-register-card,.mn27-archive-grid .archive-card,.mn27-archive-note,.mn27-status-row,.mn27-build-caption,.mn27-contact-form");
-    const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
-      if (entry.isIntersecting) { entry.target.classList.add("mn27-revealed"); observer.unobserve(entry.target); }
-    }), { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
-    targets.forEach((target) => observer.observe(target));
-    return () => { observer.disconnect(); root.classList.remove("motion-ready"); };
-  }, []);
-
-  useEffect(() => {
-    const nav = document.querySelector<HTMLElement>(".mn27-nav");
-    const onScroll = () => nav?.classList.toggle("is-scrolled", window.scrollY > 24);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  useEffect(() => {
-    const root = document.querySelector<HTMLElement>(".mn27");
-    const finePointer = window.matchMedia("(pointer: fine)").matches;
-    if (!root || !finePointer || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const dot = root.querySelector<HTMLElement>(".mn27-cursor-dot");
-    const ring = root.querySelector<HTMLElement>(".mn27-cursor-ring");
-    const hint = root.querySelector<HTMLElement>(".mn27-cursor-hint");
-    if (!dot || !ring) return;
-
-    let pointerX = -100, pointerY = -100;
-    let ringX = -100, ringY = -100;
-    let raf = 0;
-    let activeMagnet: HTMLElement | null = null;
-
-    const render = () => {
-      ringX += (pointerX - ringX) * 0.16;
-      ringY += (pointerY - ringY) * 0.16;
-      dot.style.transform = `translate3d(${pointerX}px,${pointerY}px,0) translate(-50%,-50%)`;
-      ring.style.transform = `translate3d(${ringX}px,${ringY}px,0) translate(-50%,-50%)`;
-      raf = requestAnimationFrame(render);
-    };
-    const move = (event: PointerEvent) => {
-      pointerX = event.clientX;
-      pointerY = event.clientY;
-      dot.style.opacity = "1";
-      ring.style.opacity = "1";
-      if (!raf) raf = requestAnimationFrame(render);
-
-      const target = (event.target as HTMLElement).closest<HTMLElement>(".mn27-btn,.mn27-register");
-      if (activeMagnet && activeMagnet !== target) {
-        activeMagnet.style.removeProperty("--magnet-x");
-        activeMagnet.style.removeProperty("--magnet-y");
-      }
-      activeMagnet = target;
-      if (activeMagnet) {
-        const rect = activeMagnet.getBoundingClientRect();
-        const dx = (event.clientX - (rect.left + rect.width / 2)) * 0.10;
-        const dy = (event.clientY - (rect.top + rect.height / 2)) * 0.10;
-        activeMagnet.style.setProperty("--magnet-x", `${dx}px`);
-        activeMagnet.style.setProperty("--magnet-y", `${dy}px`);
-      }
-    };
-    const setHover = (event: PointerEvent) => {
-      const target = event.target as HTMLElement;
-      const interactive = target.closest("a,button,[role='button'],input,textarea,select,.mn27-wheel");
-      ring.classList.toggle("is-hover", Boolean(interactive));
-      ring.classList.toggle("is-drag", Boolean(target.closest(".mn27-wheel.is-dragging")));
-      if (hint) hint.textContent = target.closest(".mn27-wheel") ? "DRAG TO ROTATE" : "MOVE TO EXPLORE";
-    };
-    const down = () => ring.classList.add("is-press");
-    const up = () => ring.classList.remove("is-press");
-    const leave = () => {
-      dot.style.opacity = "0";
-      ring.style.opacity = "0";
-      if (activeMagnet) {
-        activeMagnet.style.removeProperty("--magnet-x");
-        activeMagnet.style.removeProperty("--magnet-y");
-        activeMagnet = null;
-      }
-    };
-    window.addEventListener("pointermove", move, { passive: true });
-    window.addEventListener("pointerdown", down);
-    window.addEventListener("pointerup", up);
-    root.addEventListener("pointerover", setHover);
-    root.addEventListener("pointerout", setHover);
-    root.addEventListener("pointerleave", leave);
-    return () => {
-      window.removeEventListener("pointermove", move);
-      window.removeEventListener("pointerdown", down);
-      window.removeEventListener("pointerup", up);
-      root.removeEventListener("pointerover", setHover);
-      root.removeEventListener("pointerout", setHover);
-      root.removeEventListener("pointerleave", leave);
-      cancelAnimationFrame(raf);
-      if (activeMagnet) {
-        activeMagnet.style.removeProperty("--magnet-x");
-        activeMagnet.style.removeProperty("--magnet-y");
-      }
-    };
-  }, []);
-
-  useEffect(() => {
-    const root = document.querySelector<HTMLElement>(".mn27");
-    if (!root || window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const cards = root.querySelectorAll<HTMLElement>(".mn27-track,.archive-card,.mn27-stage");
-    const onMove = (event: PointerEvent) => {
-      const card = event.currentTarget as HTMLElement;
-      const rect = card.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width;
-      const y = (event.clientY - rect.top) / rect.height;
-      card.style.setProperty("--tilt-x", `${(x - 0.5) * 5}deg`);
-      card.style.setProperty("--tilt-y", `${(0.5 - y) * 5}deg`);
-    };
-    const reset = (event: PointerEvent) => {
-      const card = event.currentTarget as HTMLElement;
-      card.style.removeProperty("--tilt-x");
-      card.style.removeProperty("--tilt-y");
-    };
-    cards.forEach(card => {
-      card.addEventListener("pointermove", onMove);
-      card.addEventListener("pointerleave", reset);
-      card.addEventListener("pointercancel", reset);
-    });
-    return () => cards.forEach(card => {
-      card.removeEventListener("pointermove", onMove);
-      card.removeEventListener("pointerleave", reset);
-      card.removeEventListener("pointercancel", reset);
-      card.style.removeProperty("--tilt-x");
-      card.style.removeProperty("--tilt-y");
-    });
-  }, []);
-
   const nav = <>
     <a href="#about" onClick={() => setMenuOpen(false)}>ABOUT</a>
     <a href="#build" onClick={() => setMenuOpen(false)}>THE BUILD</a>
@@ -202,8 +70,6 @@ export default function Home() {
   </>;
 
   return <main className="mn27" id="top" data-theme="dark">
-    <span className="mn27-cursor-dot" aria-hidden="true" /><span className="mn27-cursor-ring" aria-hidden="true" />
-    <span className="mn27-cursor-hint" aria-hidden="true">MOVE TO EXPLORE</span>
     <a className="mn27-skip" href="#registration">SKIP TO REGISTRATION <ArrowUpRight size={13} /></a>
     <div className="mn27-ticker">
       <div>08—09 JAN 2027 · VIT CHENNAI <b>·</b> ENGINEERING HACKATHON <b>·</b> FIVE TECHNICAL TRACKS <b>·</b> OPEN TO ALL COLLEGES <b>·</b> PARTNER ENQUIRIES OPEN <b>·</b> 08—09 JAN 2027 <b>·</b> ENGINEERING HACKATHON <b>·</b> FIVE TECHNICAL TRACKS <b>·</b> OPEN TO ALL COLLEGES <b>·</b></div>
@@ -286,18 +152,6 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="mn27-works mn27-wrap" id="works">
-      <div className="mn27-section-tag"><span>04</span> THE STANDARD <i /></div>
-      <div className="mn27-works-layout">
-        <div><p className="mn27-overline">NOT JUST A PRESENTATION</p><h2>IT HAS TO<br /><em>WORK.</em></h2><p>A strong solution goes beyond a good-looking slide. It should answer the brief, respect the constraints and explain how the idea can work in practice.</p></div>
-        <div className="mn27-prototype">
-          <div className="mn27-prototype-head"><span><i /> SYSTEM CHECK / MN-27</span><span>LIVE CONCEPT</span></div>
-          <div className="mn27-prototype-visual"><div className="mn27-prototype-orbit orbit-a" /><div className="mn27-prototype-orbit orbit-b" /><div className="mn27-prototype-core"><Cog /><small>MECHANISM<br />01</small></div><div className="mn27-prototype-node node-a">INPUT</div><div className="mn27-prototype-node node-b">CONTROL</div><div className="mn27-prototype-node node-c">OUTPUT</div></div>
-          <div className="mn27-prototype-foot"><span>CONCEPT → ANALYSIS → VALIDATION</span><b><i /> SYSTEM READY</b></div>
-        </div>
-      </div>
-    </section>
-
     <section className="mn27-proof" id="event">
       <div className="mn27-wrap mn27-proof-layout">
         <div className="mn27-proof-copy"><div className="mn27-section-tag"><span>03</span> EVENT / 2027 <i /></div><p className="mn27-overline">THE NEXT CHALLENGE IS HERE</p><h2>TWO DAYS.<br /><em>ONE SHARED</em><br />CHALLENGE.</h2><p>A 14-hour hybrid mechanical, robotics and smart-systems hackathon, ending with a mandatory in-person final review and live demo at Kamaraj Auditorium.</p></div>
@@ -325,12 +179,6 @@ export default function Home() {
       </div>
     </section>
 
-
-    <section className="mn27-why mn27-wrap" id="why">
-      <div className="mn27-section-tag"><span>08</span> WHY MECHNOVA <i /></div>
-      <div className="mn27-heading-row"><div><p className="mn27-overline">MAKE THE TIME COUNT</p><h2>LEARN BY<br /><em>WORKING THROUGH IT.</em></h2></div><p>Not just a place to share an idea. A place to question it, test the reasoning and communicate what you have learned.</p></div>
-      <div className="mn27-reasons">{reasons.map(([n, title, desc]) => <article key={n}><span>{n}</span><h3>{title}</h3><p>{desc}</p></article>)}</div>
-    </section>
 
     <section className="mn27-register-panel" id="registration">
       <div className="mn27-wrap mn27-register-layout">
