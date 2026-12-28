@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { animate, useInView, useReducedMotion } from "framer-motion";
 import dynamic from "next/dynamic";
+import MechNovaFAQ from "@/components/MechNovaFAQ";
 import {
   ArrowDown, ArrowDownRight, ArrowUpRight, Activity, CalendarDays,
   CheckCircle2, Clock3, Cog, ExternalLink, MapPin, Menu, Send,
@@ -40,18 +41,7 @@ const reasons = [
   ["04", "Explain your engineering", "Build confidence in presenting your process, defending your choices and communicating clearly."]
 ];
 
-const faqs = [
-  ["What is MechNova?", "MechNova is an engineering hackathon organised by ASME VIT Chennai Student Section on 8–9 January 2027."],
-  ["Are fixed problem statements provided?", "No. Choose one of the five technical tracks, identify a real-world problem and define your own solution."],
-  ["Who can participate?", "Undergraduate and postgraduate students from all colleges and universities are welcome. You can participate individually or in a team of up to five."],
-  ["How does shortlisting work?", "Round 0 is a mandatory online PPT/PDF submission. Shortlisted teams receive the next-stage instructions by email."],
-  ["Can we work remotely on Day 1?", "Yes. The build phase on 8 January is hybrid. You may work remotely or optionally use the designated AB3 classrooms at VIT Chennai."],
-  ["Is the final day online?", "No. The final review and live demonstration on 9 January at Kamaraj Auditorium are in person and compulsory for shortlisted teams."],
-  ["Do organisers provide equipment or software?", "No. Bring the hardware, components, fabrication tools and software licences your project requires."],
-  ["Is accommodation available?", "No. Overnight campus stay, accommodation and meals are not provided. Participants must arrange their own travel and stay."],
-  ["Are prizes announced?", "Prize and certificate details will be shared through official event updates."],
-  ["Where can I ask for help?", "For participant support or event-related questions, use the Contact page to reach the organising team."]
-];
+
 
 function Countdown() {
   const [left, setLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0, milliseconds: 0 });
@@ -426,11 +416,18 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="mn27-faq mn27-wrap" id="faq">
-      <div className="mn27-section-tag"><span>10</span> FREQUENTLY ASKED <i /></div>
-      <div className="mn27-heading-row"><div><p className="mn27-overline">GOOD TO KNOW</p><h2>QUESTIONS,<br /><em>ANSWERED.</em></h2></div><p>Details to help you plan your participation at MechNova.</p></div>
-      <div className="mn27-faq-list">{faqs.map(([q, a], i) => <details className="mn27-faq-item" key={q} open={i === 0}><summary><span>{String(i + 1).padStart(2, "0")}</span><b>{q}</b><ChevronDown size={17} aria-hidden="true" /></summary><p>{a}</p></details>)}</div>
-    </section>
+    <MechNovaFAQ number="10" eyebrow="GOOD TO KNOW" intro="The practical details, in one place." items={[
+      { question: "What is MechNova?", answer: "MechNova is an engineering hackathon organised by ASME VIT Chennai Student Section on 8–9 January 2027." },
+      { question: "Are fixed problem statements provided?", answer: "No. Choose one of the five technical tracks, identify a real-world problem and define your own solution." },
+      { question: "Who can participate?", answer: "Undergraduate and postgraduate students from all colleges and universities are welcome. You can participate individually or in a team of up to five." },
+      { question: "How does shortlisting work?", answer: "Round 0 is a mandatory online PPT/PDF submission. Shortlisted teams receive the next-stage instructions by email." },
+      { question: "Can we work remotely on Day 1?", answer: "Yes. The build phase on 8 January is hybrid. You may work remotely or optionally use the designated AB3 classrooms at VIT Chennai." },
+      { question: "Is the final day online?", answer: "No. The final review and live demonstration on 9 January at Kamaraj Auditorium are in person and compulsory for shortlisted teams." },
+      { question: "Do organisers provide equipment or software?", answer: "No. Bring the hardware, components, fabrication tools and software licences your project requires." },
+      { question: "Is accommodation available?", answer: "No. Overnight campus stay, accommodation and meals are not provided. Participants must arrange their own travel and stay." },
+      { question: "Are prizes announced?", answer: "Prize and certificate details will be shared through official event updates." },
+      { question: "Where can I ask for help?", answer: "For participant support or event-related questions, use the Contact page to reach the organising team." }
+    ]} />
 
     <section className="mn27-contact" id="contact">
       <div className="mn27-wrap mn27-contact-layout">
