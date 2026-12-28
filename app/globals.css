@@ -2602,3 +2602,7 @@ body{font-family:'Rajdhani',sans-serif!important}
  .mn27 .mechanical-scene:before,.mn-page-visual-layer .mechanical-scene:before{top:10%;font-size:6px}
  .mn27 .mechanical-scene:after,.mn-page-visual-layer .mechanical-scene:after{bottom:10%;font-size:6px}
 }
+
+/* Cyan blueprint treatment for the homepage hero layers */
+.mn27 .mn27-hero:before{background-image:linear-gradient(rgba(0,240,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.12) 1px,transparent 1px)!important}
+.mn27[data-theme="dark"] .mn27-hero-grid{background:linear-gradient(90deg,rgba(7,9,14,.97),rgba(7,9,14,.58) 48%,transparent)!important}
