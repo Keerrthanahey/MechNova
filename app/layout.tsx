@@ -3,6 +3,7 @@ import "./globals.css";
 import "./cyber-industrial.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import PageCursor from "@/components/PageCursor";
+import PageMotion from "@/components/PageMotion";
 
 export const metadata: Metadata = {
   title: "MechNova 2027 | Think It. Engineer It. Make It Work.",
@@ -16,5 +17,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><SmoothScroll /><PageCursor />{children}</body></html>;
+  return <html lang="en"><body><SmoothScroll /><PageCursor /><PageMotion />{children}</body></html>;
 }
