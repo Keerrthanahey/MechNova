@@ -385,18 +385,6 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="mn27-archive mn27-wrap" id="archive">
-      <div className="mn27-section-tag"><span>05</span> ENGINEERING IN FRAME <i /></div>
-      <div className="mn27-heading-row"><div><p className="mn27-overline">THE WORK IS THE STORY</p><h2>IDEAS ON<br /><em>THE BENCH.</em></h2></div><p>A look at the kinds of thinking MechNova brings together: mechanisms, thermal systems, sustainable materials, robotics and mobility.</p></div>
-      <div className="mn27-archive-grid">
-        <article className="archive-card archive-wide"><div className="archive-art archive-art-one"><div className="archive-blueprint"><Cog /><span>MECHANICAL<br />ASSEMBLY / 01</span></div><i /></div><div><small>01 / MACHINE DESIGN</small><b>THE MECHANISM STUDY</b></div></article>
-        <article className="archive-card"><div className="archive-art archive-art-two"><Waves /><span>THERMAL<br />FLOW / 02</span></div><div><small>02 / THERMAL SYSTEMS</small><b>FOLLOW THE ENERGY</b></div></article>
-        <article className="archive-card"><div className="archive-art archive-art-three"><Bot /><span>AUTOMATION<br />CONTROL / 03</span></div><div><small>03 / ROBOTICS</small><b>DESIGN THE RESPONSE</b></div></article>
-        <article className="archive-card"><div className="archive-art archive-art-four"><CarFront /><span>MOBILITY<br />SYSTEM / 04</span></div><div><small>04 / AUTOMOTIVE</small><b>ENGINEER THE MOVE</b></div></article>
-      </div>
-      <div className="mn27-archive-note"><span>MECHNOVA / 2027</span><b>FIVE DOMAINS. ONE ENGINEERING MINDSET.</b><span>VIT CHENNAI</span></div>
-    </section>
-
     <section className="mn27-proof" id="event">
       <div className="mn27-wrap mn27-proof-layout">
         <div className="mn27-proof-copy"><div className="mn27-section-tag"><span>06</span> EVENT / 2027 <i /></div><p className="mn27-overline">THE NEXT CHALLENGE IS HERE</p><h2>TWO DAYS.<br /><em>ONE SHARED</em><br />CHALLENGE.</h2><p>A 14-hour hybrid mechanical, robotics and smart-systems hackathon, ending with a mandatory in-person final review and live demo at Kamaraj Auditorium.</p></div>
