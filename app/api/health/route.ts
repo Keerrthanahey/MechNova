@@ -1,17 +1,36 @@
 import { NextResponse } from "next/server";
+import { neon } from "@neondatabase/serverless";
 
+export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-export function GET() {
+export async function GET() {
+  let databaseConnected = false;
+  if (process.env.DATABASE_URL) {
+    try {
+      const sql = neon(process.env.DATABASE_URL);
+      await sql`SELECT 1`;
+      databaseConnected = true;
+    } catch (error) {
+      console.error("MechNova database health check failed:", error);
+    }
+  }
+
+  const emailNotificationsConfigured = Boolean(
+    process.env.RESEND_API_KEY &&
+    process.env.CONTACT_TO_EMAIL &&
+    process.env.CONTACT_FROM_EMAIL
+  );
+
   return NextResponse.json({
-    status: "ok",
+    status: databaseConnected ? "ok" : "degraded",
     service: "mechnova-web",
     event: "MechNova 2027",
     readiness: {
-      participantRegistration: Boolean(process.env.DATABASE_URL),
-      enquiryStorage: Boolean(process.env.DATABASE_URL),
+      participantRegistration: databaseConnected,
+      enquiryStorage: databaseConnected,
       privateAdminAccess: Boolean(process.env.MECHNOVA_ADMIN_TOKEN),
-      enquiryEmailNotifications: Boolean(process.env.RESEND_API_KEY && process.env.CONTACT_TO_EMAIL && process.env.CONTACT_FROM_EMAIL)
+      enquiryEmailNotifications: emailNotificationsConfigured
     }
   }, { headers: { "Cache-Control": "no-store" } });
 }
