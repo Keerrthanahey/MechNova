@@ -372,3 +372,153 @@ body::after {
 @media(prefers-reduced-motion:reduce){
   .mn-unified-faq-item summary>svg{transition:none}
 }
+
+
+/* Final consistency pass: use the participant page as the shared visual baseline. */
+.mn27,.mn-page{
+  background:#07090E!important;
+  background-image:none!important;
+  color:#EAF4F7!important;
+}
+.mn27::before,.mn-page::before,
+.mn27-hero::before,.mn27-hero::after,
+.mn-page-section::before,.mn-page-section::after,
+.mn-page-hero::after{
+  content:none!important;
+  display:none!important;
+}
+body::before,body::after{display:none!important;animation:none!important}
+.mn27 :is(h1,h2,h3,h4),.mn-page :is(h1,h2,h3,h4){
+  font-family:'Orbitron',sans-serif!important;
+  font-weight:700!important;
+  letter-spacing:-.025em!important;
+  text-shadow:none!important;
+}
+.mn27 :is(p,li),.mn-page :is(p,li){
+  font-family:'Rajdhani',sans-serif!important;
+  font-size:clamp(14px,1.05vw,16px)!important;
+  line-height:1.7!important;
+}
+.mn27 :is(.mn27-kicker,.mn27-hero-label,.mn27-section-tag,.mn27-countdown span,.mn27-navlinks,.mn27-ticker),
+.mn-page :is(.mn-page-ticker,.mn-page-eyebrow,.mn-page-index,.mn-page-section-label,.mn-page-hero-meta,.mn-page-nav nav,.mn-page-footer){
+  font-family:'JetBrains Mono',monospace!important;
+}
+.mn27-hero,.mn-page-hero{
+  background:#090E15!important;
+  border:0!important;
+}
+.mn27-hero-grid{display:none!important}
+.mn27 :is(.mn27-about,.mn27-build,.mn27-proof,.mn27-tracks,.mn27-register-panel,.mn27-contact),
+.mn-page-section,.mn-page-stats,.mn-unified-faq{
+  background:#07090E!important;
+  border:0!important;
+  box-shadow:none!important;
+}
+.mn27-wrap{width:min(1180px,88vw)!important;margin-inline:auto!important}
+.mn27 :is(.mn27-about,.mn27-build,.mn27-proof,.mn27-tracks,.mn27-register-panel,.mn27-contact),
+.mn-page-section{
+  padding-top:clamp(64px,8vw,104px)!important;
+  padding-bottom:clamp(64px,8vw,104px)!important;
+}
+.mn27-section-tag,.mn-page-section-label,.mn-unified-faq-label{
+  border:0!important;
+  background:transparent!important;
+}
+.mn27-section-tag::before,.mn-page-section-label i,
+.mn-unified-faq-label>i{display:none!important}
+.mn27 :is(.mn27-track,.mn27-stage,.mn27-event-board,.mn27-console,.mn27-reasons article),
+.mn-page :is(.mn-page-track-grid article,.mn-event-rounds article,.mn-event-tool-grid article,.mn-contact-coordinator-grid article,.mn-event-guidelines article,.mn-event-prizes),
+.mn-registration-form,.mn-contact-form,.mn27-register-card{
+  background:#0B111A!important;
+  border:1px solid rgba(0,240,255,.17)!important;
+  border-radius:3px!important;
+  box-shadow:none!important;
+}
+.mn27 :is(.mn27-track,.mn27-stage)::before,.mn27 :is(.mn27-track,.mn27-stage)::after,
+.mn-page :is(.mn-page-track-grid article,.mn-event-rounds article,.mn-event-tool-grid article,.mn-contact-coordinator-grid article,.mn-event-prizes)::before,
+.mn-page :is(.mn-page-track-grid article,.mn-event-rounds article,.mn-event-tool-grid article,.mn-contact-coordinator-grid article,.mn-event-prizes)::after{
+  display:none!important;
+  content:none!important;
+}
+.mn27 :is(.mn27-track,.mn27-stage):hover,
+.mn-page :is(.mn-page-track-grid article,.mn-event-rounds article,.mn-event-tool-grid article,.mn-contact-coordinator-grid article,.mn-event-prizes):hover{
+  transform:none!important;
+  border-color:rgba(0,240,255,.38)!important;
+  box-shadow:none!important;
+}
+.mn27 :is(.mn27-stage-grid,.mn27-track-list),
+.mn-page :is(.mn-page-track-grid,.mn-event-rounds,.mn-event-tool-grid,.mn-event-guidelines){
+  border:0!important;
+  background:transparent!important;
+}
+.mn27 .mn27-stage-grid:before{display:none!important}
+.mn27 .mn27-stage{border:1px solid rgba(0,240,255,.17)!important}
+.mn27 .mn27-stage:last-child{border-bottom:1px solid rgba(0,240,255,.17)!important}
+.mn27 .mn27-build-caption{border:0!important}
+.mn27 .mn27-build-caption p{color:#B8C7CE!important}
+.mn27 .mn27-event-board{background:#0B111A!important}
+.mn27 .mn27-countdown>div{background:#0B111A!important;box-shadow:none!important}
+.mn27 .mn27-hero-count{background:#0B111A!important;box-shadow:none!important}
+.mn27 :is(.mn27-section-tag,.mn27-overline),.mn-page :is(.mn-page-overline,.mn-page-section-label){color:#00F0FF!important}
+.mn27 em,.mn-page em{color:#FF6A2A!important;text-shadow:none!important}
+.mn27 :is(.mn27-register,.mn27-btn-lime,.mn-page-primary,.mn-page-nav-cta,.mn-registration-submit,.mn-contact-submit button){
+  background:#FF6A2A!important;
+  border:1px solid #FF6A2A!important;
+  border-radius:2px!important;
+  box-shadow:none!important;
+}
+.mn27 :is(.mn27-register,.mn27-btn-lime,.mn-page-primary,.mn-page-nav-cta,.mn-registration-submit,.mn-contact-submit button):hover{
+  transform:translateY(-1px)!important;
+  filter:none!important;
+  box-shadow:none!important;
+}
+.mn27-nav,.mn-page-nav{
+  background:rgba(7,9,14,.96)!important;
+  border-bottom:1px solid rgba(0,240,255,.16)!important;
+  box-shadow:none!important;
+  backdrop-filter:blur(12px)!important;
+}
+.mn27-ticker,.mn-page-ticker{
+  background:#0B111A!important;
+  border:0!important;
+  color:#AFC0C8!important;
+}
+.mn27-ticker>div{animation:none!important;white-space:normal!important;min-width:0!important}
+.mn27-ticker{justify-content:center;padding-inline:18px;text-align:center}
+.mn27-ticker>div{font-size:8px;line-height:1.5}
+.mn27-footer,.mn-page-footer{border-top:1px solid rgba(0,240,255,.16)!important}
+.mn-unified-faq{background:#07090E!important}
+.mn-unified-faq-heading h2{font-family:'Orbitron',sans-serif!important}
+.mn-unified-faq-list{border:0!important;background:transparent!important}
+.mn-unified-faq-item{border:0!important;border-bottom:1px solid rgba(0,240,255,.15)!important;background:transparent!important}
+.mn-unified-faq-item[open]{background:transparent!important}
+.mn-unified-faq-item summary>svg{transition:transform .16s ease!important}
+.mn27 :is(.mn27-hero-animation-only,.mechanical-scene),
+.mn-page-visual-layer{opacity:.18!important}
+.mn-page-hud{display:none!important}
+.mn-page-visual-layer canvas{opacity:.7!important}
+.mn27 :is(.mn27-track,.mn27-stage),.mn-page :is(.mn-event-rounds article,.mn-event-tool-grid article){will-change:auto!important}
+.mn27 *,.mn-page *{animation-duration:0s!important;animation-iteration-count:1!important}
+.mn-page-cursor-dot,.mn27-cursor-dot{
+  position:fixed!important;z-index:9999!important;width:7px!important;height:7px!important;
+  border-radius:50%!important;background:#FF6A2A!important;pointer-events:none!important;
+}
+.mn-page-cursor-ring,.mn27-cursor-ring{
+  position:fixed!important;z-index:9998!important;width:34px!important;height:34px!important;
+  border:1px solid #00F0FF!important;border-radius:50%!important;pointer-events:none!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.mn-page-cursor-hint{display:none!important}
+.mn-page-scroll-progress{height:2px!important;box-shadow:none!important}
+@media(max-width:760px){
+  .mn27-wrap{width:88vw!important}
+  .mn27 :is(.mn27-about,.mn27-build,.mn27-proof,.mn27-tracks,.mn27-register-panel,.mn27-contact),
+  .mn-page-section{padding-top:58px!important;padding-bottom:58px!important}
+  .mn27-ticker{min-height:34px;height:auto;padding-block:7px}
+  .mn27-ticker>div{font-size:7px}
+  .mn-page-visual-layer{opacity:.12!important}
+}
+@media(pointer:coarse){.mn-page-cursor-dot,.mn-page-cursor-ring,.mn-page-scroll-progress{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+  .mn27 *, .mn-page *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
