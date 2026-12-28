@@ -11,6 +11,11 @@
   --mn-lime: #38D5E6;
   --mn-blue: #38D5E6;
   --mn-copper: #FF873A;
+  --mp-bg: #0B1117;
+  --mp-panel: #151F29;
+  --mp-muted: #9BAAB2;
+  --mp-line: rgba(56,213,230,.18);
+  --mp-yellow: #38D5E6;
 }
 .mn27[data-theme="dark"] {
   --mn-bg: #0B1117;
@@ -35,7 +40,7 @@
   max-height:44px; object-fit:contain; object-position:left center;
 }
 .mn-page-footer {
-  display:grid!important; grid-template-columns:minmax(150px,220px) 1fr auto;
+  display:grid!important; grid-template-columns:auto auto minmax(160px,1fr) auto;
   align-items:center; gap:22px; padding:22px clamp(20px,5vw,72px)!important;
   background:#0B1117!important; border-top:1px solid rgba(56,213,230,.18)!important;
 }
