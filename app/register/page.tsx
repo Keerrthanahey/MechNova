@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, CalendarDays, Clock3, MapPin, Users, Wrench, Layers3, ClipboardCheck, Presentation, Github, Laptop, ShieldAlert, Trophy, FileText, Monitor, Code2 } from "lucide-react";
 import RegistrationForm from "@/components/RegistrationForm";
 import PageExperience from "@/components/PageExperience";
+import MobilePageMenu from "@/components/MobilePageMenu";
 
 const tracks = [
   "Machine Design & Mechanism",
@@ -30,6 +31,7 @@ export default function RegisterPage() {
       <Link href="/" className="mn-page-brand"><img src="/mechnova-logo.svg" alt="MechNova — ASME VIT Chennai" /></Link>
       <nav><Link href="/">HOME</Link><Link href="/contact">CONTACT</Link><a href="#eligibility">ELIGIBILITY</a><a href="#tracks">TRACKS</a><a href="#format">FORMAT</a><a href="#guidelines">GUIDELINES</a></nav>
       <Link className="mn-page-nav-cta" href="#apply">REGISTER <ArrowUpRight size={15}/></Link>
+      <MobilePageMenu/>
     </header>
 
     <section className="mn-page-hero mn-register-hero">
