@@ -53,7 +53,7 @@ export async function POST(request:NextRequest) {
       VALUES (${fullName},${email},${phone},${college},${yearOfStudy},${participationType},${teamName||null},${teamSize},${track},${teamMembers||null})
       ON CONFLICT (email) DO UPDATE SET full_name=EXCLUDED.full_name,phone=EXCLUDED.phone,college=EXCLUDED.college,year_of_study=EXCLUDED.year_of_study,participation_type=EXCLUDED.participation_type,team_name=EXCLUDED.team_name,team_size=EXCLUDED.team_size,track=EXCLUDED.track,team_members=EXCLUDED.team_members,updated_at=NOW()
       RETURNING id`;
-    return NextResponse.json({ok:true,registrationId:rows[0].id,message:"Your MechNova website registration has been saved. Check your registered email for further instructions."},{headers:{"Cache-Control":"no-store"}});
+    return NextResponse.json({ok:true,registrationId:rows[0].id,message:"Your MechNova website registration has been saved. Further event instructions will be shared by the organising team."},{headers:{"Cache-Control":"no-store"}});
   } catch(error) {
     console.error("MechNova registration error:",error);
     return NextResponse.json({error:"We could not save your registration. Please try again or contact the organising team."},{status:500});
