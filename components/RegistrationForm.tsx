@@ -30,10 +30,10 @@ export default function RegistrationForm() {
     <div className="mn-registration-intro">
       <p className="mn-page-overline">01 / MECHNOVA WEBSITE REGISTRATION</p>
       <h3>First, register<br/>your <em>details here.</em></h3>
-      <p>Every participant, including every member of a team, must submit their own registration on this website. Team members should use the same team name and team size in their individual entries.</p>
+      <p>Enter your details below. Use the same team name and team size as your teammates so the organising team can match your entries.</p>
       <ol className="mn-registration-steps">
         <li><b>01</b><span><strong>Complete your details</strong><small>Enter your personal, academic and team information.</small></span></li>
-        <li><b>02</b><span><strong>Submit your registration</strong><small>Your details are recorded for the MechNova organising team.</small></span></li>
+        <li><b>02</b><span><strong>Submit your registration</strong><small>Review the information before submitting.</small></span></li>
         <li><b>03</b><span><strong>Watch your email</strong><small>Further event instructions and shortlisted-team updates will be shared with your registered email.</small></span></li>
       </ol>
     </div>
@@ -52,11 +52,11 @@ export default function RegistrationForm() {
         <label className="mn-registration-full">TEAM MEMBERS <small>IF APPLICABLE · INCLUDE NAMES AND EMAIL ADDRESSES</small><textarea name="teamMembers" rows={4} maxLength={1200} placeholder="One member per line: Full name — email address"/></label>
       </div>
       <div className="mn-registration-honeypot" aria-hidden="true"><label>Website<input name="website" tabIndex={-1} autoComplete="off"/></label></div>
-      <label className="mn-registration-consent"><input name="consent" type="checkbox" value="yes" required/><span>I confirm that the information above is accurate. I understand that each participant must complete their own MechNova website registration.</span></label>
+      <label className="mn-registration-consent"><input name="consent" type="checkbox" value="yes" required/><span>I confirm that the information above is accurate and that I am submitting my own participant entry.</span></label>
       <button className="mn-registration-submit" type="submit" disabled={busy}>{busy?<><LoaderCircle size={16} className="mn-registration-spinner"/> SAVING REGISTRATION…</>:<>SUBMIT WEBSITE REGISTRATION <ArrowUpRight size={16}/></>}</button>
       {error&&<p className="mn-registration-feedback is-error" role="alert">{error}</p>}
       {saved&&<div className="mn-registration-success" role="status"><CheckCircle2 size={19}/><div><b>Your MechNova registration has been saved.</b><p>Please check your registered email for further event instructions.</p></div></div>}
-      <p className="mn-registration-privacy">Your details are collected for MechNova registration and event coordination. Each team member must submit this form separately. Do not submit sensitive personal information.</p>
+      <p className="mn-registration-privacy">Your information will be used by the organising team for event registration and coordination.</p>
     </form>
   </div>;
 }
