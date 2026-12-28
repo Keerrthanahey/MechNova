@@ -38,5 +38,5 @@ export default function PageExperience() {
     });
   },[]);
 
-  return <div className="mn-page-visual-layer" aria-hidden="true"><ParticleField/><MechanicalScene/></div>;
+  return <div className="mn-page-visual-layer" aria-hidden="true"><ParticleField/><MechanicalScene/><div className="mn-page-hud"><span className="mn-hud-top">MN / 2027 · SYSTEM ONLINE</span><span className="mn-hud-left">MECHANICAL ASSEMBLY<br/>ROTATION / LIVE</span><span className="mn-hud-right">TORQUE STUDY<br/>AXIS X · Y · Z</span><span className="mn-hud-bottom">VIT CHENNAI · ENGINEERING IN MOTION</span></div></div>;
 }
