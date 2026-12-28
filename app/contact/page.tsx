@@ -62,6 +62,6 @@ export default function ContactPage() {
       { question: "Can I speak directly with a coordinator?", answer: "Yes. The student coordinators' phone numbers are listed in the Organising Team section above." },
       { question: "When will I receive a response?", answer: "The organising team will review your enquiry and respond using the contact details you provide." }
     ]} />
-    <footer className="mn-page-footer"><Link href="/"><ArrowLeft size={14}/> BACK TO MECHNOVA</Link><span>ASME VIT CHENNAI STUDENT SECTION · 2027</span><Link href="/register">PARTICIPANT REGISTRATION <ArrowUpRight size={14}/></Link></footer>
+    <footer className="mn-page-footer"><img className="mn-footer-event-logo" src="/mechnova-logo.svg" alt="MechNova event logo" /><Link href="/"><ArrowLeft size={14}/> BACK TO MECHNOVA</Link><span>ASME VIT CHENNAI STUDENT SECTION · 2027</span><Link href="/register">PARTICIPANT REGISTRATION <ArrowUpRight size={14}/></Link></footer>
   </main>;
 }
