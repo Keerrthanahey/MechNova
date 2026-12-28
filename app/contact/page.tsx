@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, CalendarDays, MapPin, Phone, Users } from "luc
 import ContactForm from "./ContactForm";
 import PageExperience from "@/components/PageExperience";
 import MobilePageMenu from "@/components/MobilePageMenu";
+import MechNovaFAQ from "@/components/MechNovaFAQ";
 
 export const metadata = {
   title: "Contact the Team | MechNova 2027",
@@ -54,11 +55,13 @@ export default function ContactPage() {
       </div>
     </section>
 
-    <section className="mn-page-section mn-contact-faq">
-      <div className="mn-page-section-label"><span>03</span> BEFORE YOU WRITE <i/></div>
-      <div className="mn-page-section-heading"><div><p className="mn-page-overline">QUICK ROUTING</p><h2>THE RIGHT<br/><em>CONVERSATION.</em></h2></div><p>For participant registration, use the MechNova registration page. For all other questions, use the enquiry form.</p></div>
-      <div className="mn-contact-route-grid"><Link href="/register"><span>01 / PARTICIPANTS</span><b>Registration and event information</b><ArrowUpRight/></Link><a href="#enquiry"><span>02 / PARTNERS</span><b>Sponsorship, resources and collaboration</b><ArrowUpRight/></a><a href="#coordinators"><span>03 / COORDINATORS</span><b>Speak directly with the student team</b><ArrowUpRight/></a></div>
-    </section>
+    <MechNovaFAQ number="03" eyebrow="BEFORE YOU GET IN TOUCH" intro="Quick answers to help direct your question." items={[
+      { question: "Where do I register as a participant?", answer: "Use the Participant Registration page. Each person submits their own entry, including every member of a team." },
+      { question: "Who should I contact about Round 0 or checkpoints?", answer: "Send your question through the enquiry form above. Include your team name and the email used for registration where relevant." },
+      { question: "How can an organisation support MechNova?", answer: "We welcome enquiries about sponsorship, technical resources, mentoring, judging and other forms of collaboration." },
+      { question: "Can I speak directly with a coordinator?", answer: "Yes. The student coordinators' phone numbers are listed in the Organising Team section above." },
+      { question: "When will I receive a response?", answer: "The organising team will review your enquiry and respond using the contact details you provide." }
+    ]} />
     <footer className="mn-page-footer"><Link href="/"><ArrowLeft size={14}/> BACK TO MECHNOVA</Link><span>ASME VIT CHENNAI STUDENT SECTION · 2027</span><Link href="/register">PARTICIPANT REGISTRATION <ArrowUpRight size={14}/></Link></footer>
   </main>;
 }
