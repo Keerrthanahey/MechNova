@@ -53,7 +53,7 @@ export function GET() {
     ],
     campusHours: { start: "09:00", end: "16:00", timezone: "Asia/Kolkata", note: "Scheduled on-campus hours; campus overnight stay is prohibited." },
     venues: {
-      day1: { date: "2027-01-08", name: "AB3 – 201 (Gallery Classroom), VIT Chennai", attendance: "Optional; hybrid build phase" },
+      day1: { date: "2027-01-08", name: "AB3 classrooms 201, 301 and 401, VIT Chennai", attendance: "Optional; hybrid build phase" },
       day2: { date: "2027-01-09", name: "Kamaraj Auditorium, VIT Chennai", attendance: "Mandatory offline finale for shortlisted teams" }
     },
     toolsPolicy: {
