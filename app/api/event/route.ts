@@ -14,9 +14,9 @@ export function GET() {
     eligibility: "Undergraduate and postgraduate students from all colleges and universities",
     teamSize: { minimum: 1, maximum: 5 },
     tracks: [
-      "Machine Design & Mechanism",
+      "Machine Design & Mechanisms",
       "Thermal & Energy Systems",
-      "Sustainable Energy and Materials",
+      "Sustainable Energy & Materials",
       "Robotics & Automation",
       "Automobile Innovation"
     ],
@@ -33,7 +33,7 @@ export function GET() {
         number: 1,
         title: "Hybrid build phase",
         date: "2027-01-08",
-        details: "Remote participation permitted. Optional campus reporting at AB3 – 201 (Gallery Classroom), VIT Chennai."
+        details: "Remote participation permitted. Optional campus reporting at AB3 classrooms 201, 301 and 401, VIT Chennai."
       },
       {
         number: 2,
