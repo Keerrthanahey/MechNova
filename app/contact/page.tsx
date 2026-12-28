@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, CalendarDays, MapPin, Phone, Users } from "lucide-react";
 import ContactForm from "./ContactForm";
 import PageExperience from "@/components/PageExperience";
+import MobilePageMenu from "@/components/MobilePageMenu";
 
 export const metadata = {
   title: "Contact the Team | MechNova 2027",
@@ -20,6 +21,7 @@ export default function ContactPage() {
       <Link href="/" className="mn-page-brand"><img src="/mechnova-logo.svg" alt="MechNova — ASME VIT Chennai"/></Link>
       <nav><Link href="/">HOME</Link><Link href="/register">PARTICIPANTS</Link><Link href="/register#format">EVENT FORMAT</Link><a href="#coordinators">COORDINATORS</a><a href="#enquiry">ENQUIRY FORM</a></nav>
       <Link className="mn-page-nav-cta" href="/register">REGISTER <ArrowUpRight size={15}/></Link>
+      <MobilePageMenu/>
     </header>
     <section className="mn-page-hero mn-contact-hero">
       <PageExperience/>
