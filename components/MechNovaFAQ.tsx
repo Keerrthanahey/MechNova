@@ -1,4 +1,5 @@
 import { ChevronDown } from "lucide-react";
+import type { ReactNode } from "react";
 
 type FAQItem = { question: string; answer: string };
 
@@ -12,7 +13,7 @@ export default function MechNovaFAQ({
   items: FAQItem[];
   number: string;
   eyebrow?: string;
-  title?: React.ReactNode;
+  title?: ReactNode;
   intro?: string;
 }) {
   return (
