@@ -6,18 +6,20 @@ type FAQItem = { question: string; answer: string };
 export default function MechNovaFAQ({
   items,
   number,
+  id,
   eyebrow = "GOOD TO KNOW",
   title = <>QUESTIONS,<br /><em>ANSWERED.</em></>,
   intro = "Clear answers to help you plan your MechNova experience."
 }: {
   items: FAQItem[];
   number: string;
+  id?: string;
   eyebrow?: string;
   title?: ReactNode;
   intro?: string;
 }) {
   return (
-    <section className="mn-unified-faq" aria-labelledby={`mn-faq-title-${number}`}>
+    <section id={id} className="mn-unified-faq" aria-labelledby={`mn-faq-title-${number}`}>
       <div className="mn-unified-faq-label"><span>{number}</span><i /> FREQUENTLY ASKED QUESTIONS</div>
       <div className="mn-unified-faq-heading">
         <div>
