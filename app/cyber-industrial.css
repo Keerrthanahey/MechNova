@@ -293,3 +293,82 @@ body::after {
   .mn-page :is(.mn-page-actions,.mn27-hero-ctas) { align-items: stretch; }
   .mn-page :is(.mn-page-primary,.mn-page-secondary) { justify-content: center; }
 }
+
+
+/* Shared FAQ system — identical structure and spacing on every route. */
+.mn-unified-faq{
+  position:relative;
+  padding:clamp(68px,8vw,108px) 9vw;
+  background:linear-gradient(180deg,rgba(9,15,23,.98),rgba(7,10,16,.98));
+  border-top:1px solid rgba(0,240,255,.16);
+  border-bottom:1px solid rgba(0,240,255,.16);
+  color:#eaf4f7;
+}
+.mn-unified-faq-label{
+  display:flex;align-items:center;gap:12px;
+  color:#00f0ff;font:600 10px/1.5 'JetBrains Mono',monospace;
+  letter-spacing:.1em;text-transform:uppercase;
+}
+.mn-unified-faq-label>span{color:#ff6b24}
+.mn-unified-faq-label>i{display:block;width:clamp(28px,5vw,60px);height:1px;background:linear-gradient(90deg,#00f0ff,#ff5500)}
+.mn-unified-faq-heading{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:36px;
+  margin:42px 0 34px;
+}
+.mn-unified-faq-heading>div{min-width:0}
+.mn-unified-faq-heading>div>p{
+  margin:0 0 12px;color:#00f0ff;
+  font:600 10px/1.5 'JetBrains Mono',monospace;letter-spacing:.12em;
+}
+.mn-unified-faq-heading h2{
+  margin:0;color:#f3fbff;
+  font:800 clamp(38px,5.2vw,68px)/.98 'Orbitron',sans-serif;
+  letter-spacing:-.04em;text-wrap:balance;
+}
+.mn-unified-faq-heading h2 em{font-style:normal;color:#ff6b24!important}
+.mn-unified-faq-intro{
+  max-width:360px;margin:0 0 5px;color:#a9bac3;
+  font:400 16px/1.65 'Rajdhani',sans-serif;
+}
+.mn-unified-faq-list{
+  width:100%;border:1px solid rgba(0,240,255,.2);
+  background:rgba(8,14,22,.88);
+}
+.mn-unified-faq-item{margin:0;border:0;border-bottom:1px solid rgba(0,240,255,.14);background:transparent!important}
+.mn-unified-faq-item:last-child{border-bottom:0}
+.mn-unified-faq-item summary{
+  display:grid;grid-template-columns:48px minmax(0,1fr) 24px;align-items:center;gap:14px;
+  min-height:70px;padding:14px 22px;cursor:pointer;list-style:none;
+}
+.mn-unified-faq-item summary::-webkit-details-marker{display:none}
+.mn-unified-faq-item summary::marker{content:""}
+.mn-unified-faq-item summary>span{
+  color:#00f0ff;font:600 11px 'JetBrains Mono',monospace;
+}
+.mn-unified-faq-item summary>b{
+  color:#e6f1f5;font:600 13px/1.5 'JetBrains Mono',monospace;letter-spacing:.005em;
+}
+.mn-unified-faq-item summary>svg{color:#ff6b24;transition:transform .22s ease}
+.mn-unified-faq-item[open] summary>svg{transform:rotate(180deg)}
+.mn-unified-faq-item[open]{background:rgba(0,240,255,.025)!important}
+.mn-unified-faq-answer{padding:0 58px 20px 84px}
+.mn-unified-faq-answer p{
+  max-width:760px;margin:0;padding:2px 0 0 16px;
+  border-left:1px solid rgba(0,240,255,.38);
+  color:#aebfc7;font:400 15px/1.7 'Rajdhani',sans-serif;
+}
+.mn-unified-faq-item summary:focus-visible{
+  outline:2px solid #00f0ff;outline-offset:-3px;
+}
+@media(max-width:760px){
+  .mn-unified-faq{padding:66px 6vw}
+  .mn-unified-faq-heading{display:block;margin:32px 0 25px}
+  .mn-unified-faq-intro{margin-top:18px;max-width:480px}
+  .mn-unified-faq-item summary{grid-template-columns:30px minmax(0,1fr) 20px;gap:10px;min-height:66px;padding:13px 14px}
+  .mn-unified-faq-item summary>b{font-size:11px;line-height:1.55}
+  .mn-unified-faq-answer{padding:0 16px 18px 54px}
+  .mn-unified-faq-answer p{font-size:14px;padding-left:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .mn-unified-faq-item summary>svg{transition:none}
+}
