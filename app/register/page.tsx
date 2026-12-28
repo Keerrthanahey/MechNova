@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight, CalendarDays, Clock3, MapPin, Wrench, Clipboar
 import RegistrationForm from "@/components/RegistrationForm";
 import PageExperience from "@/components/PageExperience";
 import MobilePageMenu from "@/components/MobilePageMenu";
+import MechNovaFAQ from "@/components/MechNovaFAQ";
 
 const tracks = [
   "Machine Design & Mechanism",
@@ -110,6 +111,16 @@ export default function RegisterPage() {
       <div className="mn-page-section-heading"><div><p className="mn-page-overline">FREE ENTRY · WEBSITE REGISTRATION</p><h2>YOUR ENTRY.<br/><em>ON RECORD.</em></h2></div><p>Complete one entry per participant. If you are registering as a team, use the same team name and team size for every member.</p></div>
       <RegistrationForm/>
     </section>
+
+    <MechNovaFAQ number="07" eyebrow="BEFORE YOU SUBMIT" intro="A few useful answers about entering and taking part." items={[
+      { question: "Can I register individually?", answer: "Yes. Individual entries are welcome. If you are part of a team, each member must submit their own registration." },
+      { question: "How many members can be in a team?", answer: "Teams can have one to five members. Every member should enter the same team name and team size." },
+      { question: "Is registration free?", answer: "Yes. There is no registration fee." },
+      { question: "What happens after I register?", answer: "Keep an eye on the email address you submitted. Shortlisting results and further instructions will be sent there." },
+      { question: "Is Round 0 compulsory?", answer: "Yes. Every entry must complete the online PPT or PDF shortlisting submission to be considered for the hackathon." },
+      { question: "Do I need to attend the final day in person?", answer: "Yes. Shortlisted teams must attend the final review and live demonstration at Kamaraj Auditorium on 9 January." },
+      { question: "Will equipment or accommodation be provided?", answer: "No. Participants must bring their own project equipment and arrange their own travel, meals and accommodation." }
+    ]} />
 
     <footer className="mn-page-footer"><Link href="/"><ArrowLeft size={14}/> BACK TO MECHNOVA</Link><span>ASME VIT CHENNAI STUDENT SECTION · 2027</span><Link href="/contact">CONTACT THE TEAM <ArrowUpRight size={14}/></Link></footer>
   </main>;
