@@ -58,24 +58,26 @@ const faqs = [
 ];
 
 function Countdown() {
-  const [left, setLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
+  const [left, setLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0, milliseconds: 0 });
   useEffect(() => {
     const target = new Date("2027-01-08T09:00:00+05:30").getTime();
+    let frame = 0;
     const tick = () => {
       const d = Math.max(0, target - Date.now());
       setLeft({
         days: Math.floor(d / 86400000),
         hours: Math.floor(d / 3600000) % 24,
         minutes: Math.floor(d / 60000) % 60,
-        seconds: Math.floor(d / 1000) % 60
+        seconds: Math.floor(d / 1000) % 60,
+        milliseconds: d % 1000
       });
+      if (d > 0) frame = window.requestAnimationFrame(tick);
     };
     tick();
-    const timer = window.setInterval(tick, 1000);
-    return () => window.clearInterval(timer);
+    return () => window.cancelAnimationFrame(frame);
   }, []);
   return <div className="mn27-countdown" aria-label="Countdown to MechNova">
-    {Object.entries(left).map(([k, v]) => <div key={k}><strong>{String(v).padStart(2, "0")}</strong><span>{k}</span></div>)}
+    {Object.entries(left).map(([k, v]) => <div key={k}><strong>{String(v).padStart(k === "milliseconds" ? 3 : 2, "0")}</strong><span>{k === "milliseconds" ? "ms" : k}</span></div>)}
   </div>;
 }
 
@@ -304,7 +306,8 @@ export default function Home() {
           <RegistrationLink className="mn27-btn mn27-btn-lime">REGISTER AS A PARTICIPANT <ArrowUpRight size={16} /></RegistrationLink>
           <a className="mn27-btn mn27-btn-quiet" href="#build">EXPLORE THE BUILD <ArrowDownRight size={16} /></a>
         </div>
-        <div className="mn27-hero-data">
+        <div className="mn27-hero-count"><span>COUNTDOWN TO LAUNCH / IST</span><Countdown /></div>
+      <div className="mn27-hero-data">
           <div><CalendarDays /><span><b>08—09 JAN 2027</b><small>DATES</small></span></div>
           <div><MapPin /><span><b>VIT CHENNAI</b><small>VENUE</small></span></div>
           <div><Clock3 /><span><b>9 AM—4 PM</b><small>ON-CAMPUS HOURS</small></span></div>
@@ -323,7 +326,7 @@ export default function Home() {
       <div><strong>01—05</strong><span>MEMBERS PER TEAM</span></div>
       <div><AnimatedStat value={2} /><span>EVENT DAYS</span></div>
       <div><strong>ALL</strong><span>COLLEGES WELCOME</span></div>
-      <div className="mn27-count-cell"><Countdown /></div>
+      
     </section>
 
     <section className="mn27-about mn27-wrap" id="about">
