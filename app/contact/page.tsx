@@ -55,7 +55,7 @@ export default function ContactPage() {
       </div>
     </section>
 
-    <MechNovaFAQ number="03" eyebrow="BEFORE YOU GET IN TOUCH" intro="Quick answers to help direct your question." items={[
+    <MechNovaFAQ id="faq" number="03" eyebrow="BEFORE YOU GET IN TOUCH" intro="Quick answers to help direct your question." items={[
       { question: "Where do I register as a participant?", answer: "Use the Participant Registration page. Each person submits their own entry, including every member of a team." },
       { question: "Who should I contact about Round 0 or checkpoints?", answer: "Send your question through the enquiry form above. Include your team name and the email used for registration where relevant." },
       { question: "How can an organisation support MechNova?", answer: "We welcome enquiries about sponsorship, technical resources, mentoring, judging and other forms of collaboration." },
