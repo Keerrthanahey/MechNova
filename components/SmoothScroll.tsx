@@ -85,10 +85,6 @@ export default function SmoothScroll() {
         removeNavScroll = () => window.removeEventListener("scroll", updateNav);
       }
 
-      gsap.fromTo(".mn-page-hero h1",
-        { y: 34, autoAlpha: 0 },
-        { y: 0, autoAlpha: 1, duration: 0.9, delay: 0.12, ease: "power3.out" }
-      );
     }, document.body);
 
     return () => {
