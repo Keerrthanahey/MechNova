@@ -3,6 +3,8 @@
 import { useEffect, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import MechNovaFAQ from "@/components/MechNovaFAQ";
+import ParticleField from "@/components/ParticleField";
+import AnimatedStat from "@/components/AnimatedStat";
 import {
   ArrowDown, ArrowDownRight, ArrowUpRight, Activity, CalendarDays,
   Clock3, Cog, ExternalLink, MapPin, Menu,
@@ -109,6 +111,7 @@ export default function Home() {
       </div>
       <div className="mn27-hero-model mn27-hero-editorial">
         <div className="mn27-hero-visual mn27-hero-animation-only">
+          <ParticleField />
           <MechanicalScene />
         </div>
       </div>
@@ -116,9 +119,9 @@ export default function Home() {
     </section>
 
     <section className="mn27-stats" aria-label="Event facts">
-      <div><strong>05</strong><span>ENGINEERING TRACKS</span></div>
-      <div><strong>01—05</strong><span>MEMBERS PER TEAM</span></div>
-      <div><strong>02</strong><span>EVENT DAYS</span></div>
+      <div><strong><AnimatedStat value="05" /></strong><span>ENGINEERING TRACKS</span></div>
+      <div><strong><AnimatedStat value="01—05" /></strong><span>MEMBERS PER TEAM</span></div>
+      <div><strong><AnimatedStat value="02" /></strong><span>EVENT DAYS</span></div>
       <div><strong>ALL</strong><span>COLLEGES WELCOME</span></div>
       
     </section>
