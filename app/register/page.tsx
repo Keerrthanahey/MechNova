@@ -4,6 +4,7 @@ import RegistrationForm from "@/components/RegistrationForm";
 import PageExperience from "@/components/PageExperience";
 import MobilePageMenu from "@/components/MobilePageMenu";
 import MechNovaFAQ from "@/components/MechNovaFAQ";
+import AnimatedStat from "@/components/AnimatedStat";
 
 const tracks = [
   "Machine Design & Mechanisms",
@@ -50,10 +51,10 @@ export default function RegisterPage() {
     </section>
 
     <section className="mn-page-stats" id="eligibility">
-      <div><strong>01—05</strong><span>MEMBERS PER TEAM</span></div>
+      <div><strong><AnimatedStat value="01—05" /></strong><span>MEMBERS PER TEAM</span></div>
       <div><strong>ALL</strong><span>COLLEGES & UNIVERSITIES</span></div>
-      <div><strong>₹0</strong><span>REGISTRATION FEE</span></div>
-      <div><strong>05</strong><span>OPEN INNOVATION TRACKS</span></div>
+      <div><strong>₹<AnimatedStat value="0" /></strong><span>REGISTRATION FEE</span></div>
+      <div><strong><AnimatedStat value="05" /></strong><span>OPEN INNOVATION TRACKS</span></div>
     </section>
 
     <section className="mn-page-section">
