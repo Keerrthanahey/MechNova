@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./cyber-industrial.css";
+import "./mechnova-overrides.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import PageCursor from "@/components/PageCursor";
 import PageMotion from "@/components/PageMotion";
