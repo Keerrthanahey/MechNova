@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./cyber-industrial.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import PageCursor from "@/components/PageCursor";
 
