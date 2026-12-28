@@ -187,7 +187,7 @@ export default function Home() {
       </div>
     </section>
 
-    <MechNovaFAQ number="06" eyebrow="GOOD TO KNOW" intro="The practical details, in one place." items={[
+    <MechNovaFAQ id="faq" number="06" eyebrow="GOOD TO KNOW" intro="The practical details, in one place." items={[
       { question: "What is MechNova?", answer: "MechNova is an engineering hackathon organised by ASME VIT Chennai Student Section on 8–9 January 2027." },
       { question: "Are fixed problem statements provided?", answer: "No. Choose one of the five technical tracks, identify a real-world problem and define your own solution." },
       { question: "Who can participate?", answer: "Undergraduate and postgraduate students from all colleges and universities are welcome. You can participate individually or in a team of up to five." },
