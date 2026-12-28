@@ -107,7 +107,7 @@ function EngineAssembly() {
       </mesh>
       <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.26]}>
         <torusGeometry args={[0.34, 0.07, 12, 48]} />
-        <meshStandardMaterial color="#eaf3fa" metalness={0.88} roughness={0.18} />
+        <meshStandardMaterial color="#D9F8FF" metalness={0.88} roughness={0.18} />
       </mesh>
       {Array.from({ length: 8 }).map((_, i) => (
         <mesh key={i} position={[Math.cos(i * Math.PI / 4) * 0.4, Math.sin(i * Math.PI / 4) * 0.4, 0.24]}>
@@ -124,7 +124,7 @@ export default function MechanicalScene() {
     <div className="mechanical-scene" aria-label="Interactive 3D engineering rotor. Pointer movement changes the angle; scrolling separates and recombines its components.">
       <Canvas camera={{ position: [0, 0, 7.2], fov: 38 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}>
         <ambientLight intensity={1.45} />
-        <directionalLight position={[4, 5, 6]} intensity={2.4} color="#eaf3fa" />
+        <directionalLight position={[4, 5, 6]} intensity={2.4} color="#D9F8FF" />
         <pointLight position={[-4, -2, 2]} intensity={2.2} color="#00f0ff" />
         <pointLight position={[3, 1, -3]} intensity={1.2} color="#00f0ff" />
         <Float speed={0.8} rotationIntensity={0.05} floatIntensity={0.1}><EngineAssembly /></Float>
