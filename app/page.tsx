@@ -1,7 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { animate, useInView, useReducedMotion } from "framer-motion";
+import { useEffect, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import MechNovaFAQ from "@/components/MechNovaFAQ";
 import {
@@ -12,7 +11,6 @@ import {
 } from "lucide-react";
 
 const MechanicalScene = dynamic(() => import("../components/MechanicalScene"), { ssr: false, loading: () => <div className="mn27-mechanical-loading" aria-label="Loading mechanical assembly" /> });
-const ParticleField = dynamic(() => import("../components/ParticleField"), { ssr: false });
 
 const asmeUrl = "https://asme-vit-chennai-student-chapter.vercel.app/";
 
@@ -34,67 +32,30 @@ const stages = [
   { n: "03", title: "Make the case.", label: "PRESENT", desc: "Communicate your solution, explain the engineering decisions and respond to the review panel.", output: "FINAL PRESENTATION", icon: Gauge }
 ];
 
-const reasons = [
-  ["01", "A real engineering brief", "Start with a challenge and learn to turn an open-ended problem into a clear direction."],
-  ["02", "Different minds, one solution", "Work with people who bring different skills, disciplines and ways of looking at a problem."],
-  ["03", "Decisions with constraints", "Think about feasibility, trade-offs, materials, performance and the details that make ideas work."],
-  ["04", "Explain your engineering", "Build confidence in presenting your process, defending your choices and communicating clearly."]
-];
-
-
-
 function Countdown() {
-  const [left, setLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0, milliseconds: 0 });
+  const [left, setLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
   useEffect(() => {
     const target = new Date("2027-01-08T09:00:00+05:30").getTime();
-    let frame = 0;
     const tick = () => {
-      const d = Math.max(0, target - Date.now());
+      const remaining = Math.max(0, target - Date.now());
       setLeft({
-        days: Math.floor(d / 86400000),
-        hours: Math.floor(d / 3600000) % 24,
-        minutes: Math.floor(d / 60000) % 60,
-        seconds: Math.floor(d / 1000) % 60,
-        milliseconds: d % 1000
+        days: Math.floor(remaining / 86400000),
+        hours: Math.floor(remaining / 3600000) % 24,
+        minutes: Math.floor(remaining / 60000) % 60,
+        seconds: Math.floor(remaining / 1000) % 60
       });
-      if (d > 0) frame = window.requestAnimationFrame(tick);
     };
     tick();
-    return () => window.cancelAnimationFrame(frame);
+    const interval = window.setInterval(tick, 1000);
+    return () => window.clearInterval(interval);
   }, []);
   return <div className="mn27-countdown" aria-label="Countdown to MechNova">
-    {Object.entries(left).map(([k, v]) => <div key={k}><strong>{String(v).padStart(k === "milliseconds" ? 3 : 2, "0")}</strong><span>{k === "milliseconds" ? "ms" : k}</span></div>)}
+    {Object.entries(left).map(([unit, value]) => <div key={unit}><strong>{String(value).padStart(2, "0")}</strong><span>{unit}</span></div>)}
   </div>;
-}
-
-function AnimatedStat({ value, pad = 2 }: { value: number; pad?: number }) {
-  const ref = useRef<HTMLElement>(null);
-  const inView = useInView(ref, { once: true, amount: 0.7 });
-  const reduceMotion = useReducedMotion();
-  const [count, setCount] = useState(reduceMotion ? value : 0);
-
-  useEffect(() => {
-    if (!inView) return;
-    if (reduceMotion) {
-      setCount(value);
-      return;
-    }
-    const controls = animate(0, value, {
-      duration: 0.95,
-      ease: [0.22, 1, 0.36, 1],
-      onUpdate: latest => setCount(Math.round(latest))
-    });
-    return () => controls.stop();
-  }, [inView, reduceMotion, value]);
-
-  return <strong ref={ref}>{String(count).padStart(pad, "0")}</strong>;
 }
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [theme] = useState<"light" | "dark">("dark");
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
-  const [formState, setFormState] = useState({ loading: false, message: "", error: false });
   const [selectedTrack, setSelectedTrack] = useState<string | null>(null);
 
   useEffect(() => {
@@ -229,24 +190,6 @@ export default function Home() {
     });
   }, []);
 
-  async function submitEnquiry(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setFormState({ loading: true, message: "", error: false });
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form)
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Unable to send your enquiry.");
-      setForm({ name: "", email: "", message: "" });
-      setFormState({ loading: false, message: data.message || "Enquiry sent.", error: false });
-    } catch (error) {
-      setFormState({ loading: false, message: error instanceof Error ? error.message : "Something went wrong.", error: true });
-    }
-  }
-
   const nav = <>
     <a href="#about" onClick={() => setMenuOpen(false)}>ABOUT</a>
     <a href="#build" onClick={() => setMenuOpen(false)}>THE BUILD</a>
@@ -258,12 +201,12 @@ export default function Home() {
     <a href="/contact" onClick={() => setMenuOpen(false)}>CONTACT</a>
   </>;
 
-  return <main className="mn27" id="top" data-theme={theme}>
+  return <main className="mn27" id="top" data-theme="dark">
     <span className="mn27-cursor-dot" aria-hidden="true" /><span className="mn27-cursor-ring" aria-hidden="true" />
     <span className="mn27-cursor-hint" aria-hidden="true">MOVE TO EXPLORE</span>
     <a className="mn27-skip" href="#registration">SKIP TO REGISTRATION <ArrowUpRight size={13} /></a>
     <div className="mn27-ticker">
-      <div>08—09 JAN 2027 · VIT CHENNAI <b>✳</b> ENGINEERING HACKATHON <b>✳</b> FIVE TECHNICAL TRACKS <b>✳</b> OPEN TO ALL COLLEGES <b>✳</b> PARTNER ENQUIRIES OPEN <b>✳</b> 08—09 JAN 2027 <b>✳</b> ENGINEERING HACKATHON <b>✳</b> FIVE TECHNICAL TRACKS <b>✳</b> OPEN TO ALL COLLEGES <b>✳</b></div>
+      <div>08—09 JAN 2027 · VIT CHENNAI <b>·</b> ENGINEERING HACKATHON <b>·</b> FIVE TECHNICAL TRACKS <b>·</b> OPEN TO ALL COLLEGES <b>·</b> PARTNER ENQUIRIES OPEN <b>·</b> 08—09 JAN 2027 <b>·</b> ENGINEERING HACKATHON <b>·</b> FIVE TECHNICAL TRACKS <b>·</b> OPEN TO ALL COLLEGES <b>·</b></div>
     </div>
 
     <header className="mn27-nav">
@@ -281,7 +224,7 @@ export default function Home() {
 
     <section className="mn27-hero">
       <div className="mn27-hero-grid" />
-      <ParticleField />
+      
       <div className="mn27-hero-copy">
         <div className="mn27-kicker"><i /> ASME VIT CHENNAI PRESENTS <span>· NEW YEAR EDITION / 2027</span></div>
         <p className="mn27-hero-label">14-HOUR HYBRID ENGINEERING HACKATHON · 9 AM—4 PM BOTH DAYS</p>
@@ -307,9 +250,9 @@ export default function Home() {
     </section>
 
     <section className="mn27-stats" aria-label="Event facts">
-      <div><AnimatedStat value={5} /><span>ENGINEERING TRACKS</span></div>
+      <div><strong>05</strong><span>ENGINEERING TRACKS</span></div>
       <div><strong>01—05</strong><span>MEMBERS PER TEAM</span></div>
-      <div><AnimatedStat value={2} /><span>EVENT DAYS</span></div>
+      <div><strong>02</strong><span>EVENT DAYS</span></div>
       <div><strong>ALL</strong><span>COLLEGES WELCOME</span></div>
       
     </section>
@@ -343,26 +286,6 @@ export default function Home() {
       </div>
     </section>
 
-    <section className="mn27-code-section">
-      <div className="mn27-wrap mn27-code-layout">
-        <div className="mn27-code-copy"><div className="mn27-section-tag"><span>03</span> THE METHOD <i /></div><p className="mn27-overline">THINK BEYOND THE FIRST ANSWER</p><h2>THEN,<br /><em>THE THINKING.</em></h2><p>Every design choice has a reason. What does the system need to do? What limits the design? Which trade-off is worth making? MechNova is a place to work through those questions.</p><a className="mn27-textlink" href="#tracks">FIND YOUR ENGINEERING DOMAIN <ArrowUpRight size={14} /></a></div>
-        <div className="mn27-console">
-          <div className="mn27-console-top"><span><i /> MECHNOVA.ENGINEERING / NOTES</span><span>FIELD LOG 001</span></div>
-          <div className="mn27-console-tabs"><span>PROBLEM.MD</span><span>ANALYSIS</span><span>DESIGN REVIEW</span></div>
-          <div className="mn27-console-code">
-            <div><i>01</i><code><b>01</b>  DEFINE the problem</code></div>
-            <div><i>02</i><code><b>02</b>  Identify constraints</code></div>
-            <div><i>03</i><code><b>03</b>  Explore possible concepts</code></div>
-            <div><i>04</i><code><b>04</b>  Evaluate trade-offs</code></div>
-            <div><i>05</i><code><b>05</b>  Refine the solution</code></div>
-            <div><i>06</i><code><b>06</b>  Explain the decisions</code></div>
-          </div>
-          <div className="mn27-console-result"><span><Activity size={14} /> ENGINEERING CHECKLIST</span><b>READY FOR REVIEW <i /></b></div>
-        </div>
-      </div>
-    </section>
-
-
     <section className="mn27-works mn27-wrap" id="works">
       <div className="mn27-section-tag"><span>04</span> THE STANDARD <i /></div>
       <div className="mn27-works-layout">
@@ -377,7 +300,7 @@ export default function Home() {
 
     <section className="mn27-proof" id="event">
       <div className="mn27-wrap mn27-proof-layout">
-        <div className="mn27-proof-copy"><div className="mn27-section-tag"><span>06</span> EVENT / 2027 <i /></div><p className="mn27-overline">THE NEXT CHALLENGE IS HERE</p><h2>TWO DAYS.<br /><em>ONE SHARED</em><br />CHALLENGE.</h2><p>A 14-hour hybrid mechanical, robotics and smart-systems hackathon, ending with a mandatory in-person final review and live demo at Kamaraj Auditorium.</p></div>
+        <div className="mn27-proof-copy"><div className="mn27-section-tag"><span>03</span> EVENT / 2027 <i /></div><p className="mn27-overline">THE NEXT CHALLENGE IS HERE</p><h2>TWO DAYS.<br /><em>ONE SHARED</em><br />CHALLENGE.</h2><p>A 14-hour hybrid mechanical, robotics and smart-systems hackathon, ending with a mandatory in-person final review and live demo at Kamaraj Auditorium.</p></div>
         <div className="mn27-event-board">
           <div className="mn27-board-head"><span>MECHNOVA / EVENT SPECIFICATION</span><span>CHENNAI · 2027</span></div>
           <div className="mn27-date"><small>JANUARY</small><strong>08<span>—</span>09</strong><b>2027</b></div>
@@ -395,7 +318,7 @@ export default function Home() {
     </section>
 
     <section className="mn27-tracks mn27-wrap" id="tracks">
-      <div className="mn27-section-tag"><span>07</span> TECHNICAL DOMAINS <i /></div>
+      <div className="mn27-section-tag"><span>04</span> TECHNICAL DOMAINS <i /></div>
       <div className="mn27-heading-row"><div><p className="mn27-overline">PICK YOUR STARTING POINT</p><h2>FIVE TRACKS.<br /><em>ONE MINDSET.</em></h2></div><p>Choose the engineering field that interests you. Bring your perspective, then follow the problem wherever it leads.</p></div>
       <div className="mn27-track-list">
         {tracks.map(t => <article className="mn27-track" key={t.n} role="button" tabIndex={0} onClick={() => setSelectedTrack(t.n)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelectedTrack(t.n); } }}><span className="mn27-track-no">{t.n}</span><div className="mn27-track-icon"><t.icon size={24} strokeWidth={1.4} /></div><div className="mn27-track-main"><h3>{t.title}</h3><p>{t.desc}</p></div><div className="mn27-track-detail"><small>{t.short}</small><p>{t.detail}</p></div><ArrowUpRight className="mn27-track-arrow" size={18} /></article>)}
@@ -411,12 +334,12 @@ export default function Home() {
 
     <section className="mn27-register-panel" id="registration">
       <div className="mn27-wrap mn27-register-layout">
-        <div><div className="mn27-section-tag"><span>09</span> PARTICIPATION <i /></div><p className="mn27-overline">YOUR IDEA HAS A PLACE HERE</p><h2>READY TO<br /><em>GET TO WORK?</em></h2><p>Register individually on this website. Teams of 1–5 are welcome; registration is free.</p><RegistrationLink className="mn27-btn mn27-btn-dark">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink></div>
+        <div><div className="mn27-section-tag"><span>05</span> PARTICIPATION <i /></div><p className="mn27-overline">YOUR IDEA HAS A PLACE HERE</p><h2>READY TO<br /><em>GET TO WORK?</em></h2><p>Register individually on this website. Teams of 1–5 are welcome; registration is free.</p><RegistrationLink className="mn27-btn mn27-btn-dark">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink></div>
         <div className="mn27-register-card"><div className="mn27-register-card-head"><Users /><span>PARTICIPANT INFORMATION</span></div><h3>Make your next idea count.</h3><p>Submit your own participant details here. Shortlisted teams must attend the offline finale at Kamaraj Auditorium on 9 January.</p><div className="mn27-register-state"><i className="is-live" />WEBSITE REGISTRATION REQUIRED</div><div className="mn27-register-foot"><Activity size={15} /><span><b>TEAM SIZE</b><small>1–5 MEMBERS · OPEN TO ALL COLLEGES</small></span></div></div>
       </div>
     </section>
 
-    <MechNovaFAQ number="10" eyebrow="GOOD TO KNOW" intro="The practical details, in one place." items={[
+    <MechNovaFAQ number="06" eyebrow="GOOD TO KNOW" intro="The practical details, in one place." items={[
       { question: "What is MechNova?", answer: "MechNova is an engineering hackathon organised by ASME VIT Chennai Student Section on 8–9 January 2027." },
       { question: "Are fixed problem statements provided?", answer: "No. Choose one of the five technical tracks, identify a real-world problem and define your own solution." },
       { question: "Who can participate?", answer: "Undergraduate and postgraduate students from all colleges and universities are welcome. You can participate individually or in a team of up to five." },
@@ -430,16 +353,12 @@ export default function Home() {
     ]} />
 
     <section className="mn27-contact" id="contact">
-      <div className="mn27-wrap mn27-contact-layout">
-        <div className="mn27-contact-copy"><div className="mn27-section-tag"><span>11</span> GET IN TOUCH <i /></div><p className="mn27-overline">PARTNER · MENTOR · JUDGE</p><h2>BUILD THE<br /><em>NEXT THING.</em></h2><p>Interested in supporting MechNova through sponsorship, mentoring, judging or technical collaboration? We would like to hear from you.</p><a className="mn27-textlink" href="/contact">CONTACT THE ORGANISING TEAM <ArrowUpRight size={14} /></a><div className="mn27-host-lockup"><span>A</span><b>ASME VIT CHENNAI<small>STUDENT SECTION</small></b></div></div>
-        <form className="mn27-contact-form" onSubmit={submitEnquiry}>
-          <div className="mn27-form-head"><span>PARTNER ENQUIRY</span><span>MN / CONTACT</span></div>
-          <label>Your name<input required maxLength={100} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} placeholder="Name" /></label>
-          <label>Email address<input required type="email" maxLength={254} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} placeholder="you@example.com" /></label>
-          <label>How would you like to collaborate?<textarea required maxLength={3000} rows={4} value={form.message} onChange={e => setForm({ ...form, message: e.target.value })} placeholder="Tell us about your organisation or idea..." /></label>
-          <button className="mn27-btn mn27-btn-lime" disabled={formState.loading}>{formState.loading ? "SENDING..." : "SEND ENQUIRY"} <Send size={14} /></button>
-          {formState.message && <p className={formState.error ? "mn27-form-message error" : "mn27-form-message"}>{formState.error ? null : <CheckCircle2 size={14} />} {formState.message}</p>}
-        </form>
+      <div className="mn27-wrap mn27-contact-copy">
+        <div className="mn27-section-tag"><span>07</span> GET IN TOUCH <i /></div>
+        <p className="mn27-overline">PARTICIPANT SUPPORT · PARTNERSHIPS · JUDGING</p>
+        <h2>NEED A HAND?<br /><em>CONTACT THE TEAM.</em></h2>
+        <p>For registration questions, event guidance or ways to support MechNova, reach the organising team through the contact page.</p>
+        <a className="mn27-textlink" href="/contact">CONTACT THE ORGANISING TEAM <ArrowUpRight size={14} /></a>
       </div>
     </section>
 
