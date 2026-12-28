@@ -6,9 +6,9 @@ import MobilePageMenu from "@/components/MobilePageMenu";
 import MechNovaFAQ from "@/components/MechNovaFAQ";
 
 const tracks = [
-  "Machine Design & Mechanism",
+  "Machine Design & Mechanisms",
   "Thermal & Energy Systems",
-  "Sustainable Energy and Materials",
+  "Sustainable Energy & Materials",
   "Robotics & Automation",
   "Automobile Innovation"
 ];
