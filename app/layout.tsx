@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import PageCursor from "@/components/PageCursor";
 
 export const metadata: Metadata = {
   title: "MechNova 2027 | Think It. Engineer It. Make It Work.",
@@ -14,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><SmoothScroll />{children}</body></html>;
+  return <html lang="en"><body><SmoothScroll /><PageCursor />{children}</body></html>;
 }
