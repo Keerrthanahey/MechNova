@@ -5,7 +5,7 @@ Official event website for **MechNova – The Engineering Hackathon (New Year Ed
 ## Confirmed event information
 - Format: 14-hour hybrid mechanical, robotics and smart-systems hackathon: 7 scheduled hours per day, 9:00 AM–4:00 PM on both 8 and 9 January 2027.
 - Round 0: mandatory online PPT/PDF shortlisting; submission instructions are emailed to website-registered participants.
-- Day 1 (8 Jan): hybrid build phase; remote participation is allowed and optional campus reporting is at AB3 – 201 (Gallery Classroom).
+- Day 1 (8 Jan): hybrid build phase; remote participation is allowed and optional campus reporting is at AB3 classrooms 201, 301 and 401.
 - Checkpoints: each team maintains a public GitHub repository and submits its link at scheduled checkpoints using instructions emailed to shortlisted teams.
 - Day 2 (9 Jan): mandatory strictly offline final review and live demo at Kamaraj Auditorium; absence means disqualification.
 - Campus hours: 9:00 AM–4:00 PM; no overnight campus stay. Participants arrange their own travel and accommodation; meals are not provided.
