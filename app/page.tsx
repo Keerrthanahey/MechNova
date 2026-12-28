@@ -7,7 +7,7 @@ import {
   ArrowDown, ArrowDownRight, ArrowUpRight, Activity, CalendarDays,
   CheckCircle2, Clock3, Cog, ExternalLink, MapPin, Menu, Send,
   Users, Waves, Bot, CarFront, CircleDot, X, Zap, Cpu, Layers3,
-  Gauge, ChevronDown, CircuitBoard, Radio, Cable, Lightbulb, Sun, Moon
+  Gauge, ChevronDown, CircuitBoard, Radio, Cable, Lightbulb
 } from "lucide-react";
 
 const MechanicalScene = dynamic(() => import("../components/MechanicalScene"), { ssr: false, loading: () => <div className="mn27-mechanical-loading" aria-label="Loading mechanical assembly" /> });
@@ -104,20 +104,10 @@ function AnimatedStat({ value, pad = 2 }: { value: number; pad?: number }) {
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [theme] = useState<"light" | "dark">("dark");
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [formState, setFormState] = useState({ loading: false, message: "", error: false });
   const [selectedTrack, setSelectedTrack] = useState<string | null>(null);
-
-  useEffect(() => {
-    const saved = window.localStorage.getItem("mechnova-theme");
-    const preferred = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    setTheme(saved === "light" || saved === "dark" ? saved : preferred);
-  }, []);
-
-  useEffect(() => {
-    window.localStorage.setItem("mechnova-theme", theme);
-  }, [theme]);
 
   useEffect(() => {
     const root = document.querySelector(".mn27");
@@ -296,7 +286,6 @@ export default function Home() {
       <nav className="mn27-navlinks">{nav}</nav>
       <div className="mn27-navactions">
         <a className="mn27-chapter" href={asmeUrl} target="_blank" rel="noreferrer">ASME CHAPTER <ExternalLink size={12} /></a>
-        <button className="mn27-theme-toggle" type="button" onClick={() => setTheme(theme === "dark" ? "light" : "dark")} aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`} title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}>{theme === "dark" ? <Sun size={17} /> : <Moon size={17} />}<span>{theme === "dark" ? "LIGHT" : "DARK"}</span></button>
         <RegistrationLink className="mn27-register">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink>
       </div>
       <button className="mn27-menu" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle navigation">{menuOpen ? <X /> : <Menu />}</button>
