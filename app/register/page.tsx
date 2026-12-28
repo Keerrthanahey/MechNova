@@ -112,7 +112,7 @@ export default function RegisterPage() {
       <RegistrationForm/>
     </section>
 
-    <MechNovaFAQ number="07" eyebrow="BEFORE YOU SUBMIT" intro="A few useful answers about entering and taking part." items={[
+    <MechNovaFAQ id="faq" number="07" eyebrow="BEFORE YOU SUBMIT" intro="A few useful answers about entering and taking part." items={[
       { question: "Can I register individually?", answer: "Yes. Individual entries are welcome. If you are part of a team, each member must submit their own registration." },
       { question: "How many members can be in a team?", answer: "Teams can have one to five members. Every member should enter the same team name and team size." },
       { question: "Is registration free?", answer: "Yes. There is no registration fee." },
