@@ -404,7 +404,7 @@ export default function Home() {
 
     <section className="mn27-proof" id="event">
       <div className="mn27-wrap mn27-proof-layout">
-        <div className="mn27-proof-copy"><div className="mn27-section-tag"><span>05</span> EVENT / 2027 <i /></div><p className="mn27-overline">THE NEXT CHALLENGE IS HERE</p><h2>TWO DAYS.<br /><em>ONE SHARED</em><br />CHALLENGE.</h2><p>A 14-hour hybrid mechanical, robotics and smart-systems hackathon, ending with a mandatory in-person final review and live demo at Kamaraj Auditorium.</p><RegistrationLink className="mn27-btn mn27-btn-lime">PARTICIPANT DETAILS <ArrowUpRight size={15} /></RegistrationLink></div>
+        <div className="mn27-proof-copy"><div className="mn27-section-tag"><span>05</span> EVENT / 2027 <i /></div><p className="mn27-overline">THE NEXT CHALLENGE IS HERE</p><h2>TWO DAYS.<br /><em>ONE SHARED</em><br />CHALLENGE.</h2><p>A 14-hour hybrid mechanical, robotics and smart-systems hackathon, ending with a mandatory in-person final review and live demo at Kamaraj Auditorium.</p></div>
         <div className="mn27-event-board">
           <div className="mn27-board-head"><span>MECHNOVA / EVENT SPECIFICATION</span><span>CHENNAI · 2027</span></div>
           <div className="mn27-date"><small>JANUARY</small><strong>08<span>—</span>09</strong><b>2027</b></div>
@@ -417,16 +417,6 @@ export default function Home() {
             <div><Zap /><span><small>FORMAT</small><b>HYBRID BUILD · OFFLINE FINALE</b></span></div>
           </div>
           <div className="mn27-board-foot"><span>HOSTED BY ASME VIT CHENNAI STUDENT SECTION</span><span>MN / 027</span></div>
-        </div>
-      </div>
-    </section>
-
-    <section className="mn27-next mn27-wrap">
-      <div className="mn27-section-tag"><span>06</span> PARTICIPANT REGISTRATION <i /></div>
-      <div className="mn27-next-grid"><div><p className="mn27-overline">MECHNOVA / NEW YEAR EDITION</p><h2>YOUR NEXT<br />BUILD STARTS<br /><em>RIGHT HERE.</em></h2><p>Open to undergraduate and postgraduate students from all colleges. Teams of 1–5. Registration fee: ₹0. Every participant registers individually on this website.</p><RegistrationLink className="mn27-btn mn27-btn-lime">REGISTER AS A PARTICIPANT <ArrowUpRight size={15} /></RegistrationLink></div>
-        <div className="mn27-status-board"><div className="mn27-board-head"><span>EVENT STATUS</span><span>MN / 2027</span></div>
-          {[["EDITION","NEW YEAR 2027"],["ORGANISER","ASME VIT CHENNAI"],["VENUE","VIT CHENNAI"],["TRACKS","05 TECHNICAL DOMAINS"],["TEAM SIZE","01—05 MEMBERS"],["PARTNER ENQUIRIES","OPEN"]].map(([k,v])=><div className="mn27-status-row" key={k}><span>{k}</span><b>{v}</b><i /></div>)}
-          <div className="mn27-status-note"><span>PARTICIPANT INFORMATION</span><p>Every participant must register on this website. Round 0 PPT/PDF shortlisting and checkpoint instructions will be sent to registered participants by email.</p></div>
         </div>
       </div>
     </section>
