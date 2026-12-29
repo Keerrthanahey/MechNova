@@ -194,3 +194,32 @@ body::after{opacity:.025!important}
 @media(max-width:980px){.mn27-navlinks{gap:12px!important}.mn27-chapter{display:none!important}.mn27-hero{grid-template-columns:1fr!important}.mn27-hero-model{max-width:760px;width:100%;margin-inline:auto}.mn-event-rounds{grid-template-columns:1fr 1fr!important}}
 @media(max-width:760px){.mn27-navlinks{display:none!important}.mn27-menu{display:grid!important}.mn27-mobile{display:flex!important}.mn27-hero{padding:54px 6vw 74px!important}.mn27-hero h1{font-size:clamp(58px,13vw,82px)!important}.mn27-hero-data{flex-wrap:wrap;gap:14px 22px!important}.mn27-hero-visual{min-height:300px!important}.mn27-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding-inline:6vw!important}.mn27-stats>div{min-height:76px!important;padding:13px!important;border-bottom:1px solid var(--mn-line)!important}.mn27-stats>div:nth-child(2n){border-right:0!important}.mn27-about-grid{grid-template-columns:1fr!important;gap:24px!important;padding-top:28px!important}.mn27-heading-row{display:block!important}.mn27-heading-row>p{margin-top:16px!important}.mn27-stage-grid{grid-template-columns:1fr!important}.mn27-stage-art{height:145px!important}.mn27-track{grid-template-columns:28px 42px minmax(0,1fr) 18px!important}.mn27-track-detail{display:none!important}.mn27-wrap{width:88vw!important}.mn-page-section{padding:54px 6vw!important}.mn-page-section-heading{display:block!important}.mn-page-section-heading>p{margin-top:16px!important}.mn-page-split{grid-template-columns:1fr!important;gap:24px!important}.mn-event-rounds{grid-template-columns:1fr!important}.mn-round-paths{grid-template-columns:1fr!important}.mn-page-hero{padding:92px 6vw 48px!important}.mn-page-hero h1{font-size:clamp(50px,13vw,72px)!important}.mn-page-hero-meta{flex-wrap:wrap!important;gap:12px 18px!important}.mn-page-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.mn-page-stats>div{padding:14px!important}.mn-page-footer{grid-template-columns:1fr!important;gap:14px!important}.mn-page-footer>*{justify-self:start!important}.mn-page-footer .mn-footer-event-logo{grid-column:auto!important}.mn27-footer{flex-wrap:wrap!important;gap:18px!important}.mn27-footer>div{flex-wrap:wrap!important;gap:14px!important}}
 @media(prefers-reduced-motion:reduce){.mn27 *, .mn-page *,body::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}.mn-reveal{opacity:1!important;transform:none!important}}
+
+
+/* Full-bleed section correction: the content wrapper must not become the section background. */
+.mn27-about.mn27-wrap,.mn27-tracks.mn27-wrap{
+  width:100%!important;max-width:none!important;margin-inline:0!important;
+  padding-left:max(6vw,calc((100vw - 1180px)/2))!important;
+  padding-right:max(6vw,calc((100vw - 1180px)/2))!important;
+  box-sizing:border-box!important;
+}
+.mn27-about{padding-top:clamp(54px,6vw,76px)!important;padding-bottom:clamp(54px,6vw,76px)!important}
+.mn27-tracks{padding-top:clamp(54px,6vw,76px)!important;padding-bottom:clamp(54px,6vw,76px)!important}
+.mn27-hero{min-height:min(760px,calc(100svh - 108px))!important;padding-top:clamp(44px,5vw,66px)!important;padding-bottom:clamp(48px,5vw,66px)!important}
+.mn27-hero-bottom{margin-top:clamp(28px,4vw,48px)!important}
+.mn27-stats{margin:0!important}
+.mn27 :is(.mn27-build,.mn27-proof,.mn27-register-panel,.mn27-contact){padding-top:clamp(56px,6.5vw,82px)!important;padding-bottom:clamp(56px,6.5vw,82px)!important}
+.mn27-about-grid{padding-top:clamp(30px,4vw,46px)!important;gap:clamp(36px,7vw,100px)!important}
+.mn27-heading-row{margin:26px 0 24px!important}
+.mn27-stage-art{height:clamp(135px,16vw,190px)!important}
+.mn27-stage{padding:clamp(16px,2vw,22px)!important}
+.mn27-track{padding-block:18px!important}
+.mn27 .mn27-particle-field{pointer-events:none!important}
+.mn27 .mechanical-scene{pointer-events:auto!important}
+@media(max-width:760px){
+ .mn27-about.mn27-wrap,.mn27-tracks.mn27-wrap{width:100%!important;padding-inline:6vw!important}
+ .mn27-hero{min-height:0!important;padding:48px 6vw 44px!important}
+ .mn27-hero-bottom{margin-top:28px!important}
+ .mn27-about-grid{padding-top:28px!important}
+ .mn27 :is(.mn27-build,.mn27-proof,.mn27-register-panel,.mn27-contact){padding-block:54px!important}
+}
