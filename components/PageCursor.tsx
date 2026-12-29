@@ -73,7 +73,7 @@ export default function PageCursor() {
         activeMagnet.style.setProperty("--magnet-x",`${(x-(rect.left+rect.width/2))*.025}px`);
         activeMagnet.style.setProperty("--magnet-y",`${(y-(rect.top+rect.height/2))*.025}px`);
       }
-      const tilt=target?.closest<HTMLElement>(tilts) ?? null;
+      const tilt=(event.target as HTMLElement).closest<HTMLElement>(tilts);
       if(activeTilt && activeTilt!==tilt) activeTilt.style.transform="";
       activeTilt=tilt;
       if(activeTilt && fine && !reduced){
