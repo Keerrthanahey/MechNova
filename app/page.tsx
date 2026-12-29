@@ -29,9 +29,9 @@ const tracks = [
 ];
 
 const stages = [
-  { n: "01", title: "Break it down.", label: "UNDERSTAND", desc: "Read the brief, identify the real need and define what a successful solution must achieve.", output: "PROBLEM DEFINITION", icon: Layers3 },
-  { n: "02", title: "Work through it.", label: "ENGINEER", desc: "Explore concepts, compare approaches and account for technical and practical constraints.", output: "CONCEPT + CONSTRAINT ANALYSIS", icon: Cpu },
-  { n: "03", title: "Make the case.", label: "PRESENT", desc: "Communicate your solution, explain the engineering decisions and respond to the review panel.", output: "FINAL PRESENTATION", icon: Gauge }
+  { n: "00", title: "Start with an idea.", label: "ROUND 0 · PPT", desc: "Identify a problem, explain your concept and show why your proposed engineering direction matters. PPT submission only.", output: "20 MARKS · IDEA PRESENTATION", icon: Layers3 },
+  { n: "01", title: "Engineer and simulate.", label: "ROUND 1 · DAY 1", desc: "Develop the concept through CAD, simulation, calculations or software. Submit the technical work at the end of Day 1.", output: "30 MARKS · SIMULATION & SOFTWARE", icon: Cpu },
+  { n: "02", title: "Build or make the case.", label: "ROUND 2 · DAY 2", desc: "Demonstrate a physical hardware model, or present a technically grounded business model when hardware is not feasible.", output: "50 MARKS · HARDWARE / BUSINESS MODEL", icon: Gauge }
 ];
 
 function Countdown() {
@@ -133,7 +133,7 @@ export default function Home() {
         <div className="mn27-about-copy">
           <h3>Engineering is what happens after the idea.</h3>
           <p>MechNova: New Year Edition is a 14-hour hybrid mechanical, robotics and smart-systems hackathon organised by the American Society of Mechanical Engineers – VIT Chennai Student Section (ASME VITC), on 8 and 9 January 2027 at Vellore Institute of Technology, Chennai.</p>
-          <p>Teams choose one of five tracks, identify a real-world problem and develop their own solution. The event moves from mandatory online PPT/PDF shortlisting to a hybrid build phase and a strictly offline final evaluation.</p>
+          <p>Teams choose one of five tracks, identify a real-world problem and develop their own solution. The event moves from PPT-only idea submission to simulation/software development and a final hardware or business-model presentation.</p>
           <a className="mn27-textlink" href="#build">SEE HOW THE CHALLENGE WORKS <ArrowUpRight size={14} /></a>
         </div>
       </div>
@@ -142,7 +142,7 @@ export default function Home() {
     <section className="mn27-build" id="build">
       <div className="mn27-wrap">
         <div className="mn27-section-tag"><span>02</span> THE BUILD <i /></div>
-        <div className="mn27-heading-row"><div><p className="mn27-overline">FROM BRIEF TO ENGINEERING DECISION</p><h2>EVERY BUILD<br />STARTS IN <em>PIECES.</em></h2></div><p>MechNova is open innovation: choose one track, define your own problem, document the work and explain why your solution makes sense.</p></div>
+        <div className="mn27-heading-row"><div><p className="mn27-overline">IDEA → SIMULATION & SOFTWARE → FINAL PRESENTATION</p><h2>IDEAS BECOME<br /><em>ENGINEERED OUTCOMES.</em></h2></div><p>Move through three scored rounds: a PPT-only idea submission, simulation/software development, and a final hardware demonstration or business-model presentation.</p></div>
         <div className="mn27-stage-grid">
           {stages.map((s, i) => <article className="mn27-stage" key={s.n}>
             <div className="mn27-stage-top"><span>{s.n} / 03</span><span>{s.label}</span></div>
@@ -151,7 +151,7 @@ export default function Home() {
             <div className="mn27-stage-output"><small>PROCESS OUTPUT</small><b>{s.output}</b></div>
           </article>)}
         </div>
-        <div className="mn27-build-caption"><span>THE ENGINEERING LOOP</span><p>DEFINE <b>→</b> EXPLORE <b>→</b> EVALUATE <b>→</b> PRESENT</p></div>
+        <div className="mn27-build-caption"><span>THE MECHNOVA JOURNEY</span><p>IDEA <b>→</b> SIMULATION & SOFTWARE <b>→</b> HARDWARE / BUSINESS MODEL</p></div>
       </div>
     </section>
 
@@ -194,7 +194,7 @@ export default function Home() {
       { question: "What is MechNova?", answer: "MechNova is an engineering hackathon organised by ASME VIT Chennai Student Section on 8–9 January 2027." },
       { question: "Are fixed problem statements provided?", answer: "No. Choose one of the five technical tracks, identify a real-world problem and define your own solution." },
       { question: "Who can participate?", answer: "Undergraduate and postgraduate students from all colleges and universities are welcome. You can participate individually or in a team of up to five." },
-      { question: "How does shortlisting work?", answer: "Round 0 is a mandatory online PPT/PDF submission. Shortlisted teams receive the next-stage instructions by email." },
+      { question: "How does shortlisting work?", answer: "Round 0 is PPT-only (20 marks), Round 1 is simulation/software (30 marks), and Round 2 is a final hardware or business-model presentation (50 marks)." },
       { question: "Can we work remotely on Day 1?", answer: "Yes. The build phase on 8 January is hybrid. You may work remotely or optionally use the designated AB3 classrooms at VIT Chennai." },
       { question: "Is the final day online?", answer: "No. The final review and live demonstration on 9 January at Kamaraj Auditorium are in person and compulsory for shortlisted teams." },
       { question: "Do organisers provide equipment or software?", answer: "No. Bring the hardware, components, fabrication tools and software licences your project requires." },
