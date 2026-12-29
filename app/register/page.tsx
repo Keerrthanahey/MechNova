@@ -20,10 +20,9 @@ export const metadata = {
 };
 
 const rounds = [
-  { number: "00", title: "Online PPT shortlisting", mode: "ONLINE · MANDATORY", icon: FileText, description: "Every team must submit an initial PPT or PDF outlining its chosen track, identified problem, concept and proposed methodology. Submission instructions will be sent to participants through their registered email. Only shortlisted teams advance to the hackathon." },
-  { number: "01", title: "Hybrid build phase", mode: "DAY 1 · 08 JANUARY 2027", icon: Laptop, description: "Work remotely from anywhere or optionally report to AB3 – Rooms 201, 301 and 401, VIT Chennai. Build and document your solution. Document your design decisions, development and progress as you work." },
-  { number: "02", title: "Checkpoint submissions", mode: "ONLINE · SUBMISSION DETAILS BY EMAIL", icon: Github, description: "Submit your public GitHub repository link at the scheduled evaluation checkpoints. The submission method, checkpoint timings and judging criteria will be emailed to shortlisted teams." },
-  { number: "03", title: "Final review & live demo", mode: "DAY 2 · 09 JANUARY 2027 · OFFLINE", icon: Presentation, description: "All shortlisted teams must report in person to Kamaraj Auditorium, VIT Chennai, for the final review and live demonstration. Missing the in-person finale results in disqualification." }
+  { number: "00", title: "Idea submission", mode: "ROUND 0 · PPT ONLY", icon: FileText, score: 20, description: "Submit a PowerPoint presentation describing the problem you want to solve, your concept and how you plan to approach it. No CAD model, simulation or physical prototype is required in this round.", rubric: [["Problem identification & understanding",5],["Originality & innovation",5],["Proposed solution & technical concept",5],["Clarity of idea & PPT presentation",5]] },
+  { number: "01", title: "Simulation & software", mode: "ROUND 1 · END OF DAY 1 · 08 JAN", icon: Laptop, score: 30, description: "Develop your concept using relevant CAD, simulation, engineering calculations or software. Submit your work at the end of Day 1. A physical hardware prototype is not compulsory.", rubric: [["Simulation/software implementation",10],["Engineering analysis & technical accuracy",8],["Design development & functionality",5],["Results interpretation & validation",4],["Submission & documentation",3]] },
+  { number: "02", title: "Final build & presentation", mode: "ROUND 2 · DAY 2 · 09 JAN", icon: Presentation, score: 50, description: "Present a complete final outcome to the jury. Choose a hardware model demonstration or, where hardware is not feasible, a technically grounded business model for your engineering solution.", rubric: [["Solution development & completeness",10],["Technical feasibility & understanding",10],["Demo / business model quality",10],["Testing / market feasibility",8],["Innovation & practical application",7],["Final presentation & jury interaction",5]], paths: true }
 ];
 
 export default function RegisterPage() {
@@ -73,8 +72,8 @@ export default function RegisterPage() {
 
     <section className="mn-page-section" id="format">
       <div className="mn-page-section-label"><span>03</span> EVENT FORMAT & ROUNDS <i/></div>
-      <div className="mn-page-section-heading"><div><p className="mn-page-overline">FROM SHORTLISTING TO LIVE DEMO</p><h2>FOUR STEPS.<br/><em>ONE BUILD.</em></h2></div><p>The 14-hour hackathon combines an online shortlisting round, a hybrid build phase, online progress checkpoints and a mandatory in-person finale.</p></div>
-      <div className="mn-event-rounds">{rounds.map(round=><article key={round.number}><div className="mn-event-round-top"><span>{round.number === "00" ? "ROUND 0" : round.number === "01" ? "DAY 1" : round.number === "02" ? "CHECKPOINTS" : "DAY 2"}</span><small>{round.mode}</small></div><round.icon size={24}/><h3>{round.title}</h3><p>{round.description}</p></article>)}</div>
+      <div className="mn-page-section-heading"><div><p className="mn-page-overline">IDEA → SIMULATION → FINAL OUTCOME</p><h2>THREE ROUNDS.<br/><em>ONE BUILD.</em></h2></div><p>Move from a PPT concept to engineering simulation/software, then present a hardware model or a business model at the in-person finale.</p></div>
+      <div className="mn-event-rounds">{rounds.map(round=><article key={round.number}><div className="mn-event-round-top"><span>ROUND {round.number}</span><small>{round.mode}</small></div><round.icon size={24}/><h3>{round.title}</h3><div className="mn-round-score">{round.score} MARKS</div><p>{round.description}</p><ul className="mn-round-rubric">{round.rubric.map(([label,marks])=><li key={label}><span>{label}</span><b>{marks} MARKS</b></li>)}</ul>{round.paths&&<div className="mn-round-paths"><div><strong>PATH A · HARDWARE</strong><p>Build and demonstrate a physical model with testing and performance observations.</p></div><div><strong>PATH B · BUSINESS MODEL</strong><p>Present the market, customer, revenue, cost, feasibility and implementation plan.</p></div></div>}</article>)}</div>
       <div className="mn-page-event-grid mn-event-venues">
         <article><small>DAY 01 · 08 JANUARY 2027</small><h3>AB3 · ROOMS 201, 301 &amp; 401</h3><p>VIT Chennai</p><span>Optional physical reporting · Hybrid build phase</span></article>
         <article><small>DAY 02 · 09 JANUARY 2027</small><h3>KAMARAJ</h3><p>Kamaraj Auditorium, VIT Chennai</p><span>Mandatory offline final review and live demonstration</span></article>
@@ -118,7 +117,7 @@ export default function RegisterPage() {
       { question: "How many members can be in a team?", answer: "Teams can have one to five members. Every member should enter the same team name and team size." },
       { question: "Is registration free?", answer: "Yes. There is no registration fee." },
       { question: "What happens after I register?", answer: "Keep an eye on the email address you submitted. Shortlisting results and further instructions will be sent there." },
-      { question: "Is Round 0 compulsory?", answer: "Yes. Every entry must complete the online PPT or PDF shortlisting submission to be considered for the hackathon." },
+      { question: "What is required in Round 0?", answer: "Submit a PowerPoint presentation describing your idea. CAD, simulation and hardware are not required in Round 0." },
       { question: "Do I need to attend the final day in person?", answer: "Yes. Shortlisted teams must attend the final review and live demonstration at Kamaraj Auditorium on 9 January." },
       { question: "Will equipment or accommodation be provided?", answer: "No. Participants must bring their own project equipment and arrange their own travel, meals and accommodation." }
     ]} />
