@@ -40,7 +40,7 @@ export default function RegisterPage() {
       <div className="mn-page-eyebrow"><i/> PARTICIPANT DESK / 2027</div>
       <p className="mn-page-index">ASME VIT CHENNAI STUDENT SECTION PRESENTS · NEW YEAR EDITION</p>
       <h1>14 HOURS.<br/><em>ENGINEER</em><br/>WHAT’S NEXT.</h1>
-      <p className="mn-page-lead">Choose an engineering domain, identify a problem worth solving and develop a practical solution. The event moves from online shortlisting to a hybrid build and an in-person final review.</p>
+      <p className="mn-page-lead">Choose an engineering domain, identify a problem worth solving and develop a practical solution. Start with a PPT-only idea submission, move into simulation and software development, then present a hardware model or business model at the offline finale.</p>
       <div className="mn-page-actions">
         <a className="mn-page-primary" href="#apply">REGISTER ON MECHNOVA <ArrowUpRight size={16}/></a>
         
