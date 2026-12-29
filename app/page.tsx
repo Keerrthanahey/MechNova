@@ -110,10 +110,16 @@ export default function Home() {
         </div>
       </div>
       <div className="mn27-hero-model mn27-hero-editorial">
+        <div className="mn27-hero-model-head"><span><i /> LIVE ENGINEERING VISUALISATION</span><span>MN / ROTOR-01 · 3D</span></div>
         <div className="mn27-hero-visual mn27-hero-animation-only">
+          <div className="mn27-hero-visual-grid" />
           <ParticleField />
           <MechanicalScene />
+          <div className="mn27-hero-visual-copy"><small>MECHANICAL SYSTEMS / 2027</small><strong>DESIGN.<br/><em>ASSEMBLE.</em><br/>MAKE IT MOVE.</strong><span>INTERACTIVE 3D ASSEMBLY · MOVE POINTER / SCROLL</span></div>
+          <div className="mn27-hero-visual-index"><span>01</span><span>12 ROTOR ELEMENTS</span><span>360° STUDY</span></div>
+          <div className="mn27-hero-visual-rule"><span>FIG. 01 — MECHNOVA ENGINEERING STUDY</span><span>SCROLL TO DISASSEMBLE ↓</span></div>
         </div>
+        <div className="mn27-model-foot"><span>POINTER-RESPONSIVE · SCROLL-LINKED MOTION</span><span>ASME VIT CHENNAI</span></div>
       </div>
       <div className="mn27-hero-bottom"><span>VIT CHENNAI · TAMIL NADU</span><a href="#about">SCROLL TO EXPLORE <ArrowDown size={14} /></a><span>MN / 2027</span></div>
     </section>
