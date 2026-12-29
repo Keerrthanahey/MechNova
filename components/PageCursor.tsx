@@ -25,23 +25,6 @@ export default function PageCursor() {
     updateScroll();
     window.addEventListener("scroll", updateScroll, { passive: true });
 
-    const revealTargets = page.querySelectorAll<HTMLElement>(
-      ".mn27-section-tag,.mn27-about-grid>div,.mn27-heading-row,.mn27-stage,.mn27-proof-copy,.mn27-event-board,.mn27-track,.mn27-register-card,.mn-unified-faq-heading,.mn-unified-faq-item,.mn-page-section,.mn-page-track-grid article,.mn-event-rounds article,.mn-event-tool-grid article,.mn-registration-form,.mn-contact-form"
-    );
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
-    revealTargets.forEach((element, index) => {
-      element.classList.add("mn-reveal");
-      if (index % 4) element.dataset.revealDelay = String(index % 4);
-      observer.observe(element);
-    });
-
     let raf = 0;
     let x = -100, y = -100, rx = -100, ry = -100;
     let activeMagnet: HTMLElement | null = null;
@@ -106,7 +89,6 @@ export default function PageCursor() {
     }
     return ()=>{
       cancelAnimationFrame(raf);
-      observer.disconnect();
       window.removeEventListener("scroll",updateScroll);
       window.removeEventListener("pointermove",move);
       window.removeEventListener("pointerdown",down);
