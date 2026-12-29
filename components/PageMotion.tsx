@@ -21,7 +21,7 @@ export default function PageMotion() {
     }
 
     const candidates = root.querySelectorAll<HTMLElement>(
-      ".mn27-about-grid > *, .mn27-heading-row > *, .mn27-stage, .mn27-proof-layout > *, .mn27-track, .mn27-register-layout > *, .mn27-contact-copy > *, .mn-page-split > *, .mn-page-section-heading > *, .mn-page-track-grid article, .mn-event-rounds article, .mn-event-tool-grid article, .mn-event-guidelines article, .mn-contact-coordinator-grid article, .mn-contact-enquiry-layout > *, .mn-unified-faq-heading > *, .mn-unified-faq-item"
+      ".mn27-hero-copy > *, .mn27-hero-model, .mn27-about-grid > *, .mn27-about-copy h3, .mn27-about-copy p, .mn27-overline, .mn27-stage h3, .mn27-stage > p, .mn27-stage-output, .mn27-track-main h3, .mn27-track-main p, .mn27-event-board > *, .mn27-heading-row > *, .mn27-stage, .mn27-proof-layout > *, .mn27-track, .mn27-register-layout > *, .mn27-contact-copy > *, .mn-page-split > *, .mn-page-section-heading > *, .mn-page-track-grid article, .mn-event-rounds article, .mn-event-tool-grid article, .mn-event-guidelines article, .mn-contact-coordinator-grid article, .mn-contact-enquiry-layout > *, .mn-unified-faq-heading > *, .mn-unified-faq-item"
     );
 
     const observer = new IntersectionObserver((entries) => {
