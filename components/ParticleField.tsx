@@ -77,7 +77,7 @@ export default function ParticleField() {
 
         context.beginPath();
         context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
-        context.fillStyle = "rgba(0, 240, 255, 0.48)";
+        context.fillStyle = "rgba(56, 213, 230, 0.58)";
         context.fill();
 
         for (let j = i + 1; j < particles.length; j++) {
@@ -87,7 +87,7 @@ export default function ParticleField() {
             context.beginPath();
             context.moveTo(particle.x, particle.y);
             context.lineTo(other.x, other.y);
-            context.strokeStyle = `rgba(0, 240, 255, ${(1 - distance / 92) * 0.12})`;
+            context.strokeStyle = `rgba(56, 213, 230, ${(1 - distance / 92) * 0.14})`;
             context.lineWidth = 0.7;
             context.stroke();
           }
