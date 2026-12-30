@@ -180,8 +180,24 @@ export default function Home() {
       </div>
     </section>
 
+    <section className="mn27-roadmap" id="roadmap">
+      <div className="mn27-wrap">
+        <div className="mn27-section-tag"><span>04</span> EVENT ROADMAP <i /></div>
+        <div className="mn27-heading-row">
+          <div><p className="mn27-overline">TWO DAYS · THREE ROUNDS</p><h2>KNOW THE<br /><em>JOURNEY.</em></h2></div>
+          <p>From your first presentation to the final jury review, here is how the MechNova experience progresses across 8 and 9 January.</p>
+        </div>
+        <div className="mn27-roadmap-line">
+          <article><span className="mn27-roadmap-index">01</span><div><small>08 JAN · DAY 1</small><h3>Present the idea</h3><p>Begin with Round 0. Submit a PPT explaining your chosen problem, concept and proposed engineering direction.</p><b>ROUND 0 · 20 MARKS</b></div></article>
+          <article><span className="mn27-roadmap-index">02</span><div><small>08 JAN · END OF DAY 1</small><h3>Develop and submit</h3><p>Work on CAD, simulation, calculations or software implementation and submit your Round 1 technical work.</p><b>ROUND 1 · 30 MARKS</b></div></article>
+          <article><span className="mn27-roadmap-index">03</span><div><small>09 JAN · DAY 2 · KAMARAJ AUDITORIUM</small><h3>Show the outcome</h3><p>Present a hardware model and its demonstration, or a technically grounded business model when hardware is not feasible.</p><b>ROUND 2 · 50 MARKS</b></div></article>
+          <article><span className="mn27-roadmap-index">04</span><div><small>09 JAN · FINAL REVIEW</small><h3>Present to the jury</h3><p>Explain your engineering decisions, demonstrate the work or business case, and respond to the judges' questions.</p><b>FINAL EVALUATION · 100 MARKS TOTAL</b></div></article>
+        </div>
+      </div>
+    </section>
+
     <section className="mn27-tracks mn27-wrap" id="tracks">
-      <div className="mn27-section-tag"><span>04</span> TECHNICAL DOMAINS <i /></div>
+      <div className="mn27-section-tag"><span>05</span> TECHNICAL DOMAINS <i /></div>
       <div className="mn27-heading-row"><div><p className="mn27-overline">PICK YOUR STARTING POINT</p><h2>FIVE TRACKS.<br /><em>ONE MINDSET.</em></h2></div><p>Choose the engineering field that interests you. Bring your perspective, then follow the problem wherever it leads.</p></div>
       <div className="mn27-track-list">
         {tracks.map(t => <article className="mn27-track" key={t.n} role="button" tabIndex={0} onClick={() => setSelectedTrack(t.n)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelectedTrack(t.n); } }}><span className="mn27-track-no">{t.n}</span><div className="mn27-track-icon"><t.icon size={24} strokeWidth={1.4} /></div><div className="mn27-track-main"><h3>{t.title}</h3><p>{t.desc}</p></div><div className="mn27-track-detail"><small>{t.short}</small><p>{t.detail}</p></div><ArrowUpRight className="mn27-track-arrow" size={18} /></article>)}
@@ -191,7 +207,7 @@ export default function Home() {
 
     <section className="mn27-register-panel" id="registration">
       <div className="mn27-wrap mn27-register-layout">
-        <div><div className="mn27-section-tag"><span>05</span> PARTICIPATION <i /></div><p className="mn27-overline">YOUR IDEA HAS A PLACE HERE</p><h2>READY TO<br /><em>GET TO WORK?</em></h2><p>Register individually on this website. Teams of 1–5 are welcome; registration is free.</p><RegistrationLink className="mn27-btn mn27-btn-dark">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink></div>
+        <div><div className="mn27-section-tag"><span>06</span> PARTICIPATION <i /></div><p className="mn27-overline">YOUR IDEA HAS A PLACE HERE</p><h2>READY TO<br /><em>GET TO WORK?</em></h2><p>Register individually on this website. Teams of 1–5 are welcome; registration is free.</p><RegistrationLink className="mn27-btn mn27-btn-dark">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink></div>
         <div className="mn27-register-card"><div className="mn27-register-card-head"><Users /><span>PARTICIPANT INFORMATION</span></div><h3>Make your next idea count.</h3><p>Submit your own participant details here. Shortlisted teams must attend the offline finale at Kamaraj Auditorium on 9 January.</p><div className="mn27-register-state"><i className="is-live" />WEBSITE REGISTRATION REQUIRED</div><div className="mn27-register-foot"><Activity size={15} /><span><b>TEAM SIZE</b><small>1–5 MEMBERS · OPEN TO ALL COLLEGES</small></span></div></div>
       </div>
     </section>
