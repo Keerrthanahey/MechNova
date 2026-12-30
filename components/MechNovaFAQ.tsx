@@ -1,4 +1,7 @@
-import { ChevronDown } from "lucide-react";
+"use client";
+
+import { useMemo, useState } from "react";
+import { ChevronDown, Search, X } from "lucide-react";
 import type { ReactNode } from "react";
 
 type FAQItem = { question: string; answer: string };
@@ -18,6 +21,13 @@ export default function MechNovaFAQ({
   title?: ReactNode;
   intro?: string;
 }) {
+  const [query, setQuery] = useState("");
+  const filteredItems = useMemo(() => {
+    const normalized = query.trim().toLowerCase();
+    if (!normalized) return items;
+    return items.filter((item) => `${item.question} ${item.answer}`.toLowerCase().includes(normalized));
+  }, [items, query]);
+
   return (
     <section id={id} className="mn-unified-faq" aria-labelledby={`mn-faq-title-${number}`}>
       <div className="mn-unified-faq-label"><span>{number}</span><i /> FREQUENTLY ASKED QUESTIONS</div>
