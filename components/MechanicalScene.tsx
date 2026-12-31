@@ -14,6 +14,15 @@ function EngineAssembly() {
   const easedProgress = useRef(0);
   const pointer = useRef({ x: 0, y: 0 });
   const bladeCount = 12;
+  const reducedMotion = useRef(false);
+  const bladeGeometry = useMemo(() => {
+    const shape = new THREE.Shape();
+    shape.moveTo(0.34, -0.10);
+    shape.bezierCurveTo(0.72, -0.23, 1.28, -0.16, 1.72, 0.08);
+    shape.bezierCurveTo(1.30, 0.25, 0.78, 0.25, 0.34, 0.13);
+    shape.closePath();
+    return new THREE.ExtrudeGeometry(shape, { depth: 0.13, bevelEnabled: true, bevelSegments: 2, steps: 1, bevelSize: 0.035, bevelThickness: 0.025 });
+  }, []);
 
   const bladeMaterials = useMemo(() => ({
     dark: new THREE.MeshStandardMaterial({ color: "#38D5E6", metalness: 0.78, roughness: 0.24 }),
@@ -21,6 +30,10 @@ function EngineAssembly() {
   }), []);
 
   useEffect(() => {
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    reducedMotion.current = media.matches;
+    const onMotionChange = (event: MediaQueryListEvent) => { reducedMotion.current = event.matches; };
+    media.addEventListener?.("change", onMotionChange);
     const onScroll = () => {
       const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       targetProgress.current = THREE.MathUtils.clamp(window.scrollY / max, 0, 1);
@@ -37,8 +50,10 @@ function EngineAssembly() {
       window.removeEventListener("pointermove", onPointer);
       bladeMaterials.dark.dispose();
       bladeMaterials.light.dispose();
+      bladeGeometry.dispose();
+      media.removeEventListener?.("change", onMotionChange);
     };
-  }, [bladeMaterials]);
+  }, [bladeMaterials, bladeGeometry]);
 
   useFrame((state, delta) => {
     if (!root.current || !rotor.current) return;
@@ -58,7 +73,7 @@ function EngineAssembly() {
     root.current.rotation.y = THREE.MathUtils.damp(root.current.rotation.y, -0.28 + x * 0.16, 3, delta);
     root.current.rotation.x = THREE.MathUtils.damp(root.current.rotation.x, 0.28 + y * 0.13, 3, delta);
     root.current.position.y = THREE.MathUtils.damp(root.current.position.y, Math.sin(p * Math.PI * 2) * 0.12, 3, delta);
-    rotor.current.rotation.z += delta * (0.14 + p * 0.42);
+    if (!reducedMotion.current) rotor.current.rotation.z += delta * (0.14 + p * 0.42);
 
     blades.current.forEach((blade, i) => {
       if (!blade) return;
@@ -84,19 +99,24 @@ function EngineAssembly() {
         <meshStandardMaterial color="#38D5E6" metalness={0.86} roughness={0.2} emissive="#123D45" emissiveIntensity={0.3} />
       </mesh>
       <mesh>
-        <torusGeometry args={[1.55, 0.045, 12, 100]} />
-        <meshStandardMaterial color="#d5e4f2" metalness={0.8} roughness={0.24} />
+        <torusGeometry args={[1.78, 0.055, 14, 120]} />
+        <meshStandardMaterial color="#AABBC4" metalness={0.86} roughness={0.24} />
       </mesh>
+      <mesh>
+        <torusGeometry args={[1.48, 0.035, 12, 100]} />
+        <meshStandardMaterial color="#536A78" metalness={0.82} roughness={0.28} />
+      </mesh>
+      {Array.from({ length: 12 }).map((_, i) => (
+        <mesh key={"bolt-" + i} position={[Math.cos(i * Math.PI / 6) * 1.92, Math.sin(i * Math.PI / 6) * 1.92, 0]}>
+          <cylinderGeometry args={[0.045, 0.045, 0.07, 12]} />
+          <meshStandardMaterial color="#FF6A2A" metalness={0.72} roughness={0.3} />
+        </mesh>
+      ))}
       <group ref={rotor}>
         {Array.from({ length: bladeCount }).map((_, i) => (
           <group key={i} ref={(node) => { if (node) blades.current[i] = node; }}>
-            <mesh position={[0.55, 0, 0]}>
-              <boxGeometry args={[1.18, 0.12, 0.18]} />
-              <meshStandardMaterial color="#38D5E6" metalness={0.78} roughness={0.24} />
-            </mesh>
-            <mesh position={[1.05, 0, 0]}>
-              <boxGeometry args={[0.2, 0.22, 0.24]} />
-              <meshStandardMaterial color="#38D5E6" metalness={0.62} roughness={0.28} />
+            <mesh geometry={bladeGeometry}>
+              <meshStandardMaterial color="#38D5E6" metalness={0.82} roughness={0.22} />
             </mesh>
           </group>
         ))}
@@ -122,13 +142,13 @@ function EngineAssembly() {
 export default function MechanicalScene() {
   return (
     <div className="mechanical-scene" aria-label="Interactive 3D engineering rotor. Pointer movement changes the angle; scrolling separates and recombines its components.">
-      <Canvas camera={{ position: [0, 0, 7.2], fov: 38 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}>
+      <Canvas camera={{ position: [0, 0, 7.2], fov: 38 }} dpr={[1, 1.35]} gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}>
         <ambientLight intensity={1.45} />
         <directionalLight position={[4, 5, 6]} intensity={2.4} color="#D9F8FF" />
         <pointLight position={[-4, -2, 2]} intensity={2.2} color="#38D5E6" />
         <pointLight position={[3, 1, -3]} intensity={1.2} color="#38D5E6" />
         <Float speed={0.8} rotationIntensity={0.05} floatIntensity={0.1}><EngineAssembly /></Float>
-        <Sparkles count={52} scale={6.2} size={1.5} speed={0.16} color="#38D5E6" />
+        <Sparkles count={24} scale={5.8} size={1.1} speed={0.08} color="#00D9F5" />
         <OrbitControls enablePan={false} enableZoom={false} enableRotate rotateSpeed={0.45} minPolarAngle={Math.PI / 3} maxPolarAngle={Math.PI / 1.7} />
       </Canvas>
     </div>
