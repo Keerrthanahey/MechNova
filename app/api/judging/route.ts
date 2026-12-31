@@ -62,26 +62,22 @@ function authorised(request: NextRequest) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-function teamSql(sql: ReturnType<typeof neon>) {
-  return sql`SELECT
-    md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) AS team_id,
-    COALESCE(NULLIF(TRIM(team_name), ''), full_name) AS team_name,
-    college,
-    track,
-    COUNT(*)::int AS registered_members,
-    MAX(team_size)::int AS declared_team_size
-    FROM mechnova_registrations
-    GROUP BY COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text),
-      COALESCE(NULLIF(TRIM(team_name), ''), full_name), college, track
-    ORDER BY team_name ASC`;
-}
-
 export async function GET(request: NextRequest) {
   if (!authorised(request)) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
   try {
     const sql = await database();
     const [teams, scores, statuses] = await Promise.all([
-      teamSql(sql),
+      sql`SELECT
+        md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) AS team_id,
+        COALESCE(NULLIF(TRIM(team_name), ''), full_name) AS team_name,
+        college,
+        track,
+        COUNT(*)::int AS registered_members,
+        MAX(team_size)::int AS declared_team_size
+        FROM mechnova_registrations
+        GROUP BY COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text),
+          COALESCE(NULLIF(TRIM(team_name), ''), full_name), college, track
+        ORDER BY team_name ASC`,
       sql`SELECT team_id, round_no, criteria, total, feedback, judge_name, updated_at FROM mechnova_judging_scores ORDER BY round_no`,
       sql`SELECT team_id, is_finalist, finalist_note FROM mechnova_judging_teams`
     ]);
