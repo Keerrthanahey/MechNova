@@ -143,36 +143,29 @@ export default function Home() {
     </header>
     {menuOpen && <nav className="mn27-mobile">{nav}<RegistrationLink className="mn27-mobile-register">REGISTER AS A PARTICIPANT <ArrowUpRight size={14} /></RegistrationLink><a href={asmeUrl} target="_blank" rel="noreferrer">ASME CHAPTER <ExternalLink size={12} /></a></nav>}
 
-    <section className="mn27-hero">
-      <div className="mn27-hero-grid" />
-      
-      <div className="mn27-hero-copy">
-        <div className="mn27-kicker"><i /> ASME VIT CHENNAI PRESENTS <span>· NEW YEAR EDITION / 2027</span></div>
-        <p className="mn27-hero-label">14-HOUR HYBRID ENGINEERING HACKATHON · 9 AM—4 PM BOTH DAYS</p>
-        <h1>THINK IT.<br /><em>ENGINEER</em> IT.<br />MAKE IT <span>WORK.</span></h1>
-        <p className="mn27-hero-desc">Choose an engineering track, define a real-world problem, develop your solution and present it to the jury. Seven scheduled hours are available each day, from 9:00 AM to 4:00 PM.</p>
-        <div className="mn27-hero-ctas">
-          <RegistrationLink className="mn27-btn mn27-btn-lime">REGISTER AS A PARTICIPANT <ArrowUpRight size={16} /></RegistrationLink>
-          <a className="mn27-btn mn27-btn-quiet" href="#build">EXPLORE THE BUILD <ArrowDownRight size={16} /></a>
+    <section className="mn27-hero mn27-hero-centered">
+      <div className="mn27-hero-grid" aria-hidden="true" />
+      <div className="mn27-hero-orbital" aria-hidden="true"><span /><i /><b /></div>
+      <div className="mn27-centered-content">
+        <div className="mn27-announcement"><b>NEW YEAR EDITION</b><span>MechNova 2027 · Registrations open</span><ArrowUpRight size={13} /></div>
+        <p className="mn27-centered-eyebrow"><i /> ASME VIT CHENNAI PRESENTS <span>· ENGINEERING HACKATHON</span></p>
+        <h1>Build what<br />moves the <em>world.</em></h1>
+        <p className="mn27-centered-description">Two days to turn engineering thinking into something tangible. Choose your track, take on a real-world challenge and bring your work to the floor.</p>
+        <div className="mn27-centered-actions">
+          <RegistrationLink className="mn27-centered-primary">REGISTER YOUR TEAM <ArrowUpRight size={16} /></RegistrationLink>
+          <a className="mn27-centered-secondary" href="#tracks">EXPLORE THE TRACKS <ArrowDown size={15} /></a>
         </div>
-        <div className="mn27-hero-count"><span>COUNTDOWN TO LAUNCH / IST</span><Countdown /></div>
-      <div className="mn27-hero-data">
-          <div><CalendarDays /><span><b>08—09 JAN 2027</b><small>DATES</small></span></div>
+        <div className="mn27-centered-countdown">
+          <span className="mn27-centered-count-label">COUNTDOWN TO MECHNOVA</span>
+          <Countdown />
+        </div>
+        <div className="mn27-centered-meta">
+          <div><CalendarDays /><span><b>08—09 JAN 2027</b><small>EVENT DATES</small></span></div>
           <div><MapPin /><span><b>VIT CHENNAI</b><small>VENUE</small></span></div>
-          <div><Clock3 /><span><b>9 AM—4 PM</b><small>ON-CAMPUS HOURS</small></span></div>
+          <div><Clock3 /><span><b>9 AM—4 PM</b><small>BOTH DAYS</small></span></div>
         </div>
       </div>
-      <div className="mn27-hero-model mn27-hero-editorial">
-        <div className="mn27-hero-model-head"><span><i /> MECHANICAL SYSTEM STUDY</span><span>MN / TURBINE-01 · 3D</span></div>
-        <div className="mn27-hero-visual mn27-hero-animation-only">
-          <div className="mn27-hero-visual-grid" />
-          <div className="mn27-hero-visual-copy"><small>MECHANICAL SYSTEMS / 2027</small><strong>DESIGN.<br/><em>ASSEMBLE.</em><br/>MAKE IT MOVE.</strong><span>INTERACTIVE 3D ASSEMBLY · MOVE POINTER / SCROLL</span></div>
-          <div className="mn27-hero-visual-index"><span>01</span><span>12 TURBINE BLADES</span><span>360° STUDY</span></div>
-          <div className="mn27-hero-visual-rule"><span>FIG. 01 — MECHNOVA ENGINEERING STUDY</span><span>SCROLL TO DISASSEMBLE ↓</span></div>
-        </div>
-        <div className="mn27-model-foot"><span>POINTER-RESPONSIVE · SCROLL-LINKED MOTION</span><span>ASME VIT CHENNAI</span></div>
-      </div>
-      <div className="mn27-hero-bottom"><span>VIT CHENNAI · TAMIL NADU</span><a href="#about">SCROLL TO EXPLORE <ArrowDown size={14} /></a><span>MN / 2027</span></div>
+      <div className="mn27-centered-bottom"><span>01 / 05 — ENGINEERING TRACKS</span><a href="#about">SCROLL TO EXPLORE <ArrowDown size={13} /></a><span>ASME VIT CHENNAI</span></div>
     </section>
 
     <section className="mn27-stats" aria-label="Event facts">
