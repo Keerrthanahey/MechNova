@@ -200,7 +200,7 @@ export default function Home() {
     {selectedTrack && <div className="mn27-track-modal" role="dialog" aria-modal="true" aria-label="Track details" onClick={() => setSelectedTrack(null)}>
       <div className="mn27-track-modal-card" onClick={e => e.stopPropagation()}>
         <button className="mn27-modal-close" onClick={() => setSelectedTrack(null)} aria-label="Close track details"><X /></button>
-        {tracks.filter(t => t.n === selectedTrack).map(t => <div key={t.n}><p className="mn27-overline">MECHNOVA / TRACK {t.n}</p><t.icon size={38} strokeWidth={1.2} /><h2>{t.title}</h2><p>{t.detail}</p><p>Judging focuses on engineering clarity, feasibility, evidence, practical impact and how clearly you communicate the work. Software choice alone does not determine the score.</p><a className="mn27-textlink" href="/rubrics">VIEW THE JUDGING RUBRICS <ArrowUpRight size={14}/></a><RegistrationLink className="mn27-btn mn27-btn-lime">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink></div>)
+        {tracks.filter(t => t.n === selectedTrack).map(t => <div key={t.n}><p className="mn27-overline">MECHNOVA / TRACK {t.n}</p><t.icon size={38} strokeWidth={1.2} /><h2>{t.title}</h2><p>{t.detail}</p><p>Judging focuses on engineering clarity, feasibility, evidence, practical impact and how clearly you communicate the work. Software choice alone does not determine the score.</p><a className="mn27-textlink" href="/rubrics">VIEW THE JUDGING RUBRICS <ArrowUpRight size={14}/></a><RegistrationLink className="mn27-btn mn27-btn-lime">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink></div>)}
       </div>
     </div>}
 
