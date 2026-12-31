@@ -1,12 +1,15 @@
 "use client";
 
+import Link from "next/link";
+
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { LockKeyhole, RefreshCw, Save, Search, Trophy, Users, Medal, CheckCircle2, LogOut } from "lucide-react";
+import { LockKeyhole, RefreshCw, Save, Search, Trophy, Users, CheckCircle2, LogOut } from "lucide-react";
 
 type Team = { team_id:string; team_name:string; college:string; track:string; registered_members:number; declared_team_size:number };
 type Criterion = { key:string; label:string; max:number };
 type Score = { team_id:string; round_no:number; criteria:Record<string,number>; total:number; feedback:string|null; judge_name:string|null };
 type Rubrics = Record<string,Criterion[]>;
+type TeamStatus = { team_id: string; is_finalist: boolean };
 
 export default function JudgingDashboard() {
   const [token,setToken]=useState("");
@@ -32,13 +35,13 @@ export default function JudgingDashboard() {
       const data=await response.json();
       if(!response.ok)throw new Error(data.error||"Unable to load judging data.");
       setTeams(data.teams||[]);setScores(data.scores||[]);setRubrics(data.rubrics||{});
-      const next:Record<string,boolean>={};(data.statuses||[]).forEach((s:any)=>next[s.team_id]=s.is_finalist);setStatuses(next);
+      const next:Record<string,boolean>={};((data.statuses||[]) as TeamStatus[]).forEach((s)=>{next[s.team_id]=s.is_finalist;});setStatuses(next);
       setAuthenticated(true);
-      if(!selected&&data.teams?.length)setSelected(data.teams[0].team_id);
+      setSelected(current=>current || data.teams?.[0]?.team_id || "");
       setMessage("Judging data loaded.");
     }catch(e){setAuthenticated(false);setError(e instanceof Error?e.message:"Unable to connect.");}
     finally{setBusy(false);}
-  },[selected]);
+  },[]);
 
   useEffect(()=>{if(typeof window!=="undefined"){const saved=sessionStorage.getItem("mn_judge_token");if(saved){setToken(saved);void load(saved);}}},[load]);
 
@@ -51,7 +54,7 @@ export default function JudgingDashboard() {
     const next:Record<string,string>={};
     criteria.forEach(c=>next[c.key]=String(currentScore?.criteria?.[c.key]??""));
     setMarks(next);setFeedback(currentScore?.feedback||"");
-  },[selected,round,scores,rubrics]);
+  },[selected,round,scores,rubrics,criteria,currentScore?.criteria,currentScore?.feedback]);
 
   async function saveScore(){
     if(!currentTeam)return;
@@ -84,7 +87,7 @@ export default function JudgingDashboard() {
 
   const totals=teams.map(team=>({team,r0:scores.find(s=>s.team_id===team.team_id&&s.round_no===0)?.total??null,r1:scores.find(s=>s.team_id===team.team_id&&s.round_no===1)?.total??null,r2:scores.find(s=>s.team_id===team.team_id&&s.round_no===2)?.total??null}));
   return <main className="mn-judge-shell">
-    <header className="mn-judge-header"><a href="/" className="mn-judge-brand">MN<span>/</span>27 <small>JUDGING & RESULTS</small></a><div><a href="/leaderboard" target="_blank">PUBLIC LEADERBOARD ↗</a><button onClick={()=>void load(token)} disabled={busy}><RefreshCw size={15}/> REFRESH</button><button onClick={logout}><LogOut size={15}/> LOG OUT</button></div></header>
+    <header className="mn-judge-header"><Link href="/" className="mn-judge-brand">MN<span>/</span>27 <small>JUDGING & RESULTS</small></Link><div><a href="/leaderboard" target="_blank">PUBLIC LEADERBOARD ↗</a><button onClick={()=>void load(token)} disabled={busy}><RefreshCw size={15}/> REFRESH</button><button onClick={logout}><LogOut size={15}/> LOG OUT</button></div></header>
     <section className="mn-judge-title"><div><span>ASME VIT CHENNAI · PRIVATE CONSOLE</span><h1>SCORING <em>CONTROL.</em></h1><p>Enter criterion-wise marks, save each round and select the teams advancing to the finale.</p></div><div className="mn-judge-kpis"><div><b>{teams.length}</b><span>REGISTERED TEAMS</span></div><div><b>{scores.length}</b><span>ROUND SCORES SAVED</span></div><div><b>{Object.values(statuses).filter(Boolean).length}</b><span>FINALISTS</span></div></div></section>
     {message&&<p className="mn-judge-success"><CheckCircle2 size={16}/>{message}</p>}{error&&<p className="mn-judge-error">{error}</p>}
     <section className="mn-judge-workspace">
