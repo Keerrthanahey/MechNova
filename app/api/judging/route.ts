@@ -125,7 +125,6 @@ export async function POST(request: NextRequest) {
 
     if (body.action === "publish") {
       if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to publish results." }, { status: 403 });
-      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to publish results." }, { status: 403 });
       if (typeof body.isPublic !== "boolean") return NextResponse.json({ error: "Invalid publication setting." }, { status: 400 });
       await sql`INSERT INTO mechnova_judging_teams (team_id, is_public)
         VALUES (${teamId}, ${body.isPublic})
@@ -134,7 +133,7 @@ export async function POST(request: NextRequest) {
     }
 
     if (body.action === "finalist") {
-      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to change finalist status." }, { status: 403 });\n      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to change finalist status." }, { status: 403 });
+      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to change finalist status." }, { status: 403 });
       if (typeof body.isFinalist !== "boolean") return NextResponse.json({ error: "Invalid finalist selection." }, { status: 400 });
       const note = typeof body.note === "string" ? body.note.slice(0, 500) : "";
       await sql`INSERT INTO mechnova_judging_teams (team_id, is_finalist, finalist_note)
