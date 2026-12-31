@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { REGISTRATION_URL } from "@/lib/site";
 
 export function GET() {
   return NextResponse.json({
@@ -42,6 +43,6 @@ export function GET() {
     ],
     prizes: "Prizes and certificates will be announced soon.",
     registrationPlatform: "MechNova website",
-    registrationUrl: "https://mechnova-asme.vercel.app/register"
+    registrationUrl: REGISTRATION_URL
   }, { headers: { "Cache-Control": "public, max-age=300" } });
 }

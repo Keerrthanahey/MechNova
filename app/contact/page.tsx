@@ -4,6 +4,7 @@ import ContactForm from "./ContactForm";
 import PageExperience from "@/components/PageExperience";
 import MobilePageMenu from "@/components/MobilePageMenu";
 import MechNovaFAQ from "@/components/MechNovaFAQ";
+import { REGISTRATION_URL } from "@/lib/site";
 
 export const metadata = {
   title: "Contact the Team | MechNova 2027",
@@ -20,8 +21,8 @@ export default function ContactPage() {
     <div className="mn-page-ticker">MECHNOVA 2027 <span>·</span> CONTACT THE TEAM <span>·</span> PARTNERSHIPS <span>·</span> PARTICIPANT SUPPORT</div>
     <header className="mn-page-nav">
       <Link href="/" className="mn-page-brand"><img src="/mechnova-logo.svg" alt="MechNova — ASME VIT Chennai"/></Link>
-      <nav aria-label="Main navigation"><Link href="/">HOME</Link><Link href="/#tracks">TRACKS</Link><Link href="/register">PARTICIPANTS</Link><Link href="/rubrics">JUDGING RUBRICS</Link><Link href="/leaderboard">LEADERBOARD</Link><Link href="/contact">CONTACT</Link></nav>
-      <Link className="mn-page-nav-cta" href="/register">REGISTER <ArrowUpRight size={15}/></Link>
+      <nav aria-label="Main navigation"><Link href="/">HOME</Link><Link href="/#tracks">TRACKS</Link><Link href={REGISTRATION_URL}>PARTICIPANTS</Link><Link href="/rubrics">JUDGING RUBRICS</Link><Link href="/leaderboard">LEADERBOARD</Link><Link href="/contact">CONTACT</Link></nav>
+      <Link className="mn-page-nav-cta" href={REGISTRATION_URL}>REGISTER <ArrowUpRight size={15}/></Link>
       <MobilePageMenu/>
     </header>
     <section className="mn-page-hero mn-contact-hero">
@@ -30,7 +31,7 @@ export default function ContactPage() {
       <p className="mn-page-index">ASME VIT CHENNAI STUDENT SECTION</p>
       <h1>LET’S MAKE<br/><em>SOMETHING</em><br/>HAPPEN.</h1>
       <p className="mn-page-lead">Questions about individual registration, Round 0 PPT shortlisting, GitHub checkpoints or the mandatory offline finale? Interested in supporting the event? Reach the MechNova organising team.</p>
-      <div className="mn-page-actions"><a className="mn-page-primary" href="#enquiry">SEND AN ENQUIRY <ArrowUpRight size={16}/></a><Link className="mn-page-secondary" href="/register">PARTICIPANT INFORMATION <ArrowUpRight size={15}/></Link></div>
+      <div className="mn-page-actions"><a className="mn-page-primary" href="#enquiry">SEND AN ENQUIRY <ArrowUpRight size={16}/></a><Link className="mn-page-secondary" href={REGISTRATION_URL}>PARTICIPANT INFORMATION <ArrowUpRight size={15}/></Link></div>
       <div className="mn-page-hero-meta"><span><CalendarDays/> 08—09 JAN 2027</span><span><Users/> ASME VIT CHENNAI</span></div>
       <div className="mn-page-hero-mark">MN<span>/</span>27</div>
     </section>
@@ -62,6 +63,6 @@ export default function ContactPage() {
       { question: "Can I speak directly with a coordinator?", answer: "Yes. The student coordinators&apos; phone numbers are listed in the Organising Team section above." },
       { question: "When will I receive a response?", answer: "The organising team will review your enquiry and respond using the contact details you provide." }
     ]} />
-    <footer className="mn-page-footer"><img className="mn-footer-event-logo" src="/mechnova-logo.svg" alt="MechNova event logo" /><Link href="/"><ArrowLeft size={14}/> BACK TO MECHNOVA</Link><span>ASME VIT CHENNAI STUDENT SECTION · 2027</span><Link href="/register">PARTICIPANT REGISTRATION <ArrowUpRight size={14}/></Link></footer>
+    <footer className="mn-page-footer"><img className="mn-footer-event-logo" src="/mechnova-logo.svg" alt="MechNova event logo" /><Link href="/"><ArrowLeft size={14}/> BACK TO MECHNOVA</Link><span>ASME VIT CHENNAI STUDENT SECTION · 2027</span><Link href={REGISTRATION_URL}>PARTICIPANT REGISTRATION <ArrowUpRight size={14}/></Link></footer>
   </main>;
 }

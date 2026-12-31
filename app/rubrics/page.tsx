@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import MobilePageMenu from "@/components/MobilePageMenu";
 import PageExperience from "@/components/PageExperience";
+import { REGISTRATION_URL } from "@/lib/site";
 
 export const metadata = {
   title: "Judging Rubrics | MechNova 2027",
@@ -51,9 +52,9 @@ export default function RubricsPage() {
     <header className="mn-page-nav">
       <Link href="/" className="mn-page-brand"><img src="/mechnova-logo.svg" alt="MechNova — ASME VIT Chennai" /></Link>
       <nav aria-label="Main navigation">
-        <Link href="/">HOME</Link><Link href="/#tracks">TRACKS</Link><Link href="/register">PARTICIPANTS</Link><Link href="/leaderboard">LEADERBOARD</Link><Link href="/contact">CONTACT</Link>
+        <Link href="/">HOME</Link><Link href="/#tracks">TRACKS</Link><Link href={REGISTRATION_URL}>PARTICIPANTS</Link><Link href="/leaderboard">LEADERBOARD</Link><Link href="/contact">CONTACT</Link>
       </nav>
-      <Link className="mn-page-nav-cta" href="/register#apply">REGISTER <ArrowUpRight size={15}/></Link>
+      <Link className="mn-page-nav-cta" href={REGISTRATION_URL}>REGISTER <ArrowUpRight size={15}/></Link>
       <MobilePageMenu/>
     </header>
 
@@ -100,7 +101,7 @@ export default function RubricsPage() {
         <article><span>03</span><h3>Two valid final paths</h3><p>Hardware and business-model teams are assessed against the same outcomes, with evidence appropriate to the chosen path.</p></article>
         <article><span>04</span><h3>Record clear feedback</h3><p>Judges should use the available mark range and record concise, evidence-based comments.</p></article>
       </div>
-      <div className="mn-rubric-cta"><div><h3>Need the participant details?</h3><p>Registration and event instructions are available on the participant page.</p></div><Link className="mn-page-primary" href="/register">PARTICIPANT INFORMATION <ArrowUpRight size={15}/></Link></div>
+      <div className="mn-rubric-cta"><div><h3>Need the participant details?</h3><p>Registration and event instructions are available on the participant page.</p></div><Link className="mn-page-primary" href={REGISTRATION_URL}>PARTICIPANT INFORMATION <ArrowUpRight size={15}/></Link></div>
     </section>
 
     <footer className="mn-page-footer"><img className="mn-footer-event-logo" src="/mechnova-logo.svg" alt="MechNova event logo" /><Link href="/"><ArrowLeft size={14}/> BACK TO MECHNOVA</Link><span>ASME VIT CHENNAI STUDENT SECTION · 2027</span><Link href="/contact">CONTACT THE TEAM <ArrowUpRight size={14}/></Link></footer>

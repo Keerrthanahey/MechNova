@@ -11,13 +11,16 @@ import {
   Users, Waves, Bot, CarFront, CircleDot, X, Zap, Cpu, Layers3,
   Gauge
 } from "lucide-react";
+import { REGISTRATION_URL } from "@/lib/site";
+import TiltCard from "@/components/TiltCard";
+import ScrollReveal from "@/components/ScrollReveal";
 
 const MechanicalScene = dynamic(() => import("../components/MechanicalScene"), { ssr: false, loading: () => <div className="mn27-mechanical-loading" aria-label="Loading mechanical assembly" /> });
 
 const asmeUrl = "https://asme-vit-chennai-student-chapter.vercel.app/";
 
 function RegistrationLink({ className, children }: { className: string; children: ReactNode }) {
-  return <a className={className} href="/register">{children}</a>;
+  return <a className={className} href={REGISTRATION_URL}>{children}</a>;
 }
 
 const tracks = [
@@ -65,13 +68,14 @@ export default function Home() {
     <a href="#roadmap" onClick={() => setMenuOpen(false)}>EVENT FLOW</a>
     <a href="#tracks" onClick={() => setMenuOpen(false)}>TRACKS</a>
     <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
-    <a href="/register" onClick={() => setMenuOpen(false)}>PARTICIPANTS</a>
+    <a href={REGISTRATION_URL} onClick={() => setMenuOpen(false)}>PARTICIPANTS</a>
     <a href="/leaderboard" onClick={() => setMenuOpen(false)}>LEADERBOARD</a>
     <a href="/rubrics" onClick={() => setMenuOpen(false)}>JUDGING RUBRICS</a>
     <a href="/contact" onClick={() => setMenuOpen(false)}>CONTACT</a>
   </>;
 
   return <main className="mn27" id="top" data-theme="dark">
+    <ScrollReveal />
     <a className="mn27-skip" href="#registration">SKIP TO REGISTRATION <ArrowUpRight size={13} /></a>
     <div className="mn27-ticker">
       <div>08—09 JAN 2027 · VIT CHENNAI <b>·</b> ENGINEERING HACKATHON <b>·</b> FIVE TECHNICAL TRACKS <b>·</b> OPEN TO ALL COLLEGES <b>·</b> PARTNER ENQUIRIES OPEN <b>·</b> 08—09 JAN 2027 <b>·</b> ENGINEERING HACKATHON <b>·</b> FIVE TECHNICAL TRACKS <b>·</b> OPEN TO ALL COLLEGES <b>·</b></div>
@@ -165,7 +169,7 @@ export default function Home() {
       <div className="mn27-section-tag"><span>03</span> TECHNICAL DOMAINS <i /></div>
       <div className="mn27-heading-row"><div><p className="mn27-overline">PICK YOUR STARTING POINT</p><h2>FIVE TRACKS.<br /><em>ONE MINDSET.</em></h2></div><p>Each track is open-ended. Select a domain, define your own problem and choose a practical way to show your work. Full evaluation criteria are available in the judging rubrics.</p></div>
       <div className="mn27-track-list">
-        {tracks.map(t => <article className="mn27-track" key={t.n} role="button" tabIndex={0} onClick={() => setSelectedTrack(t.n)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelectedTrack(t.n); } }}><span className="mn27-track-no">{t.n}</span><div className="mn27-track-icon"><t.icon size={24} strokeWidth={1.4} /></div><div className="mn27-track-main"><h3>{t.title}</h3><p>{t.desc}</p></div><div className="mn27-track-detail"><small>{t.short}</small><p>{t.detail}</p></div><ArrowUpRight className="mn27-track-arrow" size={18} /></article>)}
+        {tracks.map(t => <TiltCard key={t.n}><article className="mn27-track" key={t.n} role="button" tabIndex={0} onClick={() => setSelectedTrack(t.n)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelectedTrack(t.n); } }}><span className="mn27-track-no">{t.n}</span><div className="mn27-track-icon"><t.icon size={24} strokeWidth={1.4} /></div><div className="mn27-track-main"><h3>{t.title}</h3><p>{t.desc}</p></div><div className="mn27-track-detail"><small>{t.short}</small><p>{t.detail}</p></div><ArrowUpRight className="mn27-track-arrow" size={18} /></article></TiltCard>)}
       </div>
     </section>
 
@@ -207,7 +211,7 @@ export default function Home() {
     <footer className="mn27-footer">
       <a className="mn27-brand" href="#top" aria-label="MechNova home"><img src="/mechnova-logo.svg" alt="MechNova — ASME VIT Chennai" /></a>
       <p>THINK IT. ENGINEER IT. MAKE IT WORK.</p>
-      <div><a href="/register">PARTICIPANT REGISTRATION <ArrowUpRight size={12} /></a><a href="/contact">CONTACT THE TEAM <ArrowUpRight size={12} /></a><a href={asmeUrl} target="_blank" rel="noreferrer">ASME VIT CHENNAI <ExternalLink size={12} /></a><a href="#top">BACK TO TOP <ArrowUpRight size={12} /></a></div>
+      <div><a href={REGISTRATION_URL}>PARTICIPANT REGISTRATION <ArrowUpRight size={12} /></a><a href="/contact">CONTACT THE TEAM <ArrowUpRight size={12} /></a><a href={asmeUrl} target="_blank" rel="noreferrer">ASME VIT CHENNAI <ExternalLink size={12} /></a><a href="#top">BACK TO TOP <ArrowUpRight size={12} /></a></div>
       <small>© 2027 MECHNOVA · VIT CHENNAI</small>
     </footer>
   </main>;
