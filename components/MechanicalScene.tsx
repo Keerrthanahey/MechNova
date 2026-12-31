@@ -78,7 +78,7 @@ function EngineAssembly() {
     blades.current.forEach((blade, i) => {
       if (!blade) return;
       const angle = (i / bladeCount) * Math.PI * 2;
-      const distance = 0.9 + explode * 0.82;
+      const distance = explode * 0.82;
       blade.position.set(Math.cos(angle) * distance, Math.sin(angle) * distance, explode * (i % 2 ? 0.62 : -0.62));
       blade.rotation.z = angle;
       const material = (blade.children[0] as THREE.Mesh).material as THREE.MeshStandardMaterial;
