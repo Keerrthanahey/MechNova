@@ -2,7 +2,6 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import MechNovaFAQ from "@/components/MechNovaFAQ";
-import AnimatedStat from "@/components/AnimatedStat";
 import {
   ArrowDown, ArrowDownRight, ArrowUpRight, Activity, CalendarDays,
   Clock3, Cog, ExternalLink, MapPin, Menu,
@@ -109,7 +108,6 @@ export default function Home() {
     <a href="#about" onClick={() => setMenuOpen(false)}>ABOUT</a>
     <a href="#roadmap" onClick={() => setMenuOpen(false)}>EVENT FLOW</a>
     <a href="#tracks" onClick={() => setMenuOpen(false)}>TRACKS</a>
-    <a href="#prizes" onClick={() => setMenuOpen(false)}>RECOGNITION</a>
     <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
     <a href={REGISTRATION_URL} onClick={() => setMenuOpen(false)}>PARTICIPANTS</a>
     <a href="/leaderboard" onClick={() => setMenuOpen(false)}>LEADERBOARD</a>
@@ -166,14 +164,6 @@ export default function Home() {
       <div className="mn27-centered-bottom"><span>01 / 05 — ENGINEERING TRACKS</span><a href="#about">SCROLL TO EXPLORE <ArrowDown size={13} /></a><span>ASME VIT CHENNAI</span></div>
     </section>
 
-    <section className="mn27-stats" aria-label="Event facts">
-      <div><strong><AnimatedStat value="05" /></strong><span>ENGINEERING TRACKS</span></div>
-      <div><strong><AnimatedStat value="01—05" /></strong><span>MEMBERS PER TEAM</span></div>
-      <div><strong><AnimatedStat value="02" /></strong><span>EVENT DAYS</span></div>
-      <div><strong>ALL</strong><span>COLLEGES WELCOME</span></div>
-      
-    </section>
-
     <section className="mn27-about mn27-wrap" id="about">
       <div className="mn27-section-tag"><span>01</span> ABOUT MECHNOVA <i /></div>
       <div className="mn27-about-grid">
@@ -198,7 +188,6 @@ export default function Home() {
           <article><span className="mn27-roadmap-index">01</span><div><small>08 JAN · ROUND 0</small><h3>Submit your PPT</h3><p>Present the problem, your concept and the engineering reasoning behind your proposed direction. This is a presentation-only submission.</p><b>20 MARKS · SHORTLISTING ROUND</b></div></article>
           <article><span className="mn27-roadmap-index">02</span><div><small>08 JAN · ROUND 1 · END OF DAY</small><h3>Develop the concept</h3><p>Shortlisted teams submit technical work such as calculations, CAD, simulation, software, circuit design or supporting analysis.</p><b>30 MARKS · NO PROTOTYPE REQUIRED</b></div></article>
           <article><span className="mn27-roadmap-index">03</span><div><small>09 JAN · ROUND 2 · KAMARAJ AUDITORIUM</small><h3>Present your outcome</h3><p>Choose a hardware demonstration or a technically grounded business model. Explain feasibility, evidence and practical use to the jury.</p><b>50 MARKS · IN-PERSON FINALE</b></div></article>
-          <article><span className="mn27-roadmap-index">04</span><div><small>09 JAN · AFTER EVALUATION</small><h3>Results and recognition</h3><p>Final scores are consolidated across the three rounds. Published results will be available on the event leaderboard.</p><b>100 MARKS · COMBINED SCORE</b></div></article>
         </div>
       </div>
     </section>
@@ -212,22 +201,6 @@ export default function Home() {
     </section>
 
 
-
-    <section className="mn27-recognition mn27-wrap" id="prizes">
-      <div className="mn27-section-tag"><span>06</span> RECOGNITION & PARTNERS <i /></div>
-      <div className="mn27-recognition-grid">
-        <div>
-          <p className="mn27-overline">ENGINEERING DESERVES TO BE SEEN</p>
-          <h2>BUILD IT.<br /><em>SHOW WHAT IS POSSIBLE.</em></h2>
-          <p>Prize and certificate details will be announced through official MechNova updates once confirmed. We will publish verified information here rather than display unconfirmed amounts.</p>
-        </div>
-        <div className="mn27-partner-panel">
-          <div className="mn27-partner-panel-head"><span>MECHNOVA / PARTNER NETWORK</span><span>2027</span></div>
-          <div className="mn27-partner-placeholder"><span className="mn27-partner-cross">+</span><b>INDUSTRY PARTNERS</b><small>PARTNER ANNOUNCEMENTS WILL APPEAR HERE</small></div>
-          <a className="mn27-textlink" href="/contact">SPONSORSHIP & PARTNERSHIP ENQUIRIES <ArrowUpRight size={14} /></a>
-        </div>
-      </div>
-    </section>
 
     <section className="mn27-register-panel" id="registration">
       <div className="mn27-wrap mn27-register-layout">
@@ -247,7 +220,7 @@ export default function Home() {
 
     <section className="mn27-contact" id="contact">
       <div className="mn27-wrap mn27-contact-copy">
-        <div className="mn27-section-tag"><span>05</span> GET IN TOUCH <i /></div>
+        <div className="mn27-section-tag"><span>06</span> GET IN TOUCH <i /></div>
         <p className="mn27-overline">PARTICIPANT SUPPORT · PARTNERSHIPS · JUDGING</p>
         <h2>NEED A HAND?<br /><em>CONTACT THE TEAM.</em></h2>
         <p>For registration questions, event guidance or ways to support MechNova, reach the organising team through the contact page.</p>
