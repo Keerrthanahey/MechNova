@@ -64,7 +64,9 @@ export async function POST(request: NextRequest) {
   if (!isSameOriginMutation(request)) return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
   if (!hasRole(request, "judge")) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
   try {
-    const body = await request.json();
+    const raw = await request.text();
+    if (raw.length > 20000) return NextResponse.json({ error: "The judging request is too large." }, { status: 413 });
+    const body = JSON.parse(raw) as Record<string, unknown>;
     const sql = database();
     if (typeof body.teamId !== "string" || !body.teamId.trim()) {
       return NextResponse.json({ error: "Select a valid team." }, { status: 400 });
