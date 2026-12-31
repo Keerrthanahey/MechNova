@@ -12,6 +12,7 @@ import {
 import { REGISTRATION_URL } from "@/lib/site";
 import TiltCard from "@/components/TiltCard";
 import ScrollReveal from "@/components/ScrollReveal";
+import PageExperience from "@/components/PageExperience";
 
 const asmeUrl = "https://asme-vit-chennai-student-chapter.vercel.app/";
 
@@ -140,6 +141,7 @@ export default function Home() {
     {menuOpen && <nav className="mn27-mobile">{nav}<RegistrationLink className="mn27-mobile-register">REGISTER AS A PARTICIPANT <ArrowUpRight size={14} /></RegistrationLink><a href={asmeUrl} target="_blank" rel="noreferrer">ASME CHAPTER <ExternalLink size={12} /></a></nav>}
 
     <section className="mn27-hero mn27-hero-centered">
+      <PageExperience />
       <div className="mn27-hero-grid" aria-hidden="true" />
       <div className="mn27-hero-orbital" aria-hidden="true"><span /><i /><b /></div>
       <div className="mn27-centered-content">
