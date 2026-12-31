@@ -56,30 +56,12 @@ export default function RegisterPage() {
       <div><strong><AnimatedStat value="05" /></strong><span>OPEN INNOVATION TRACKS</span></div>
     </section>
 
-    <section className="mn-page-section">
-      <div className="mn-page-section-label"><span>01</span> THE CHALLENGE <i/></div>
+    <section className="mn-page-section" id="overview">
+      <div className="mn-page-section-label"><span>01</span> PROJECT INFORMATION <i/></div>
       <div className="mn-page-split">
-        <h2>NO FIXED<br/>PROBLEM.<br/><em>YOUR IDEA.</em></h2>
-        <div><p className="mn-page-overline">OPEN INNOVATION WITHIN YOUR CHOSEN TRACK</p><h3>Choose a domain. Define the problem. Engineer a solution.</h3><p>Organised by ASME VIT Chennai Student Section, MechNova is open innovation within five engineering domains. There are no fixed problem statements: each participant or team identifies a real-world need and develops an approach within one chosen track.</p><p className="mn-page-challenge-note">Start with a clear problem, show your engineering reasoning and explain the trade-offs behind your solution.</p></div>
+        <h2>FOCUS ON<br/>YOUR <em>ENTRY.</em></h2>
+        <div><p className="mn-page-overline">TRACKS, ROUNDS & EVALUATION</p><h3>Everything about the challenge is in one place.</h3><p>Explore the five engineering tracks on the homepage and refer to the official judging rubrics for the scoring criteria. This page is kept focused on participant registration and the practical information you need before attending.</p><div className="mn-page-actions"><Link className="mn-page-primary" href="/#tracks">EXPLORE TRACKS <ArrowUpRight size={15}/></Link><Link className="mn-page-secondary" href="/rubrics">VIEW JUDGING RUBRICS <ArrowUpRight size={15}/></Link></div></div>
       </div>
-    </section>
-
-    <section className="mn-page-section mn-page-section-alt" id="tracks">
-      <div className="mn-page-section-label"><span>02</span> OPEN INNOVATION TRACKS <i/></div>
-      <div className="mn-page-section-heading"><div><p className="mn-page-overline">CHOOSE ONE DOMAIN</p><h2>FIND YOUR<br/><em>ENGINEERING.</em></h2></div><p>There are no prescribed problem statements. Choose one track, identify a problem worth solving and define your own approach.</p></div>
-      <div className="mn-page-track-grid">{tracks.map((track,index)=><article key={track}><span>0{index+1}</span><h3>{track}</h3><ArrowUpRight size={17}/></article>)}</div>
-    </section>
-
-    <section className="mn-page-section" id="format">
-      <div className="mn-page-section-label"><span>03</span> EVENT FORMAT & ROUNDS <i/></div>
-      <div className="mn-page-section-heading"><div><p className="mn-page-overline">IDEA → SIMULATION → FINAL OUTCOME</p><h2>THREE ROUNDS.<br/><em>ONE BUILD.</em></h2></div><p>Move from a PPT concept to engineering simulation/software, then present a hardware model or a business model at the in-person finale.</p></div>
-      <div className="mn-event-rounds">{rounds.map(round=><article key={round.number}><div className="mn-event-round-top"><span>ROUND {round.number}</span><small>{round.mode}</small></div><round.icon size={24}/><h3>{round.title}</h3><div className="mn-round-score">{round.score} MARKS</div><p>{round.description}</p><ul className="mn-round-rubric">{round.rubric.map(([label,marks])=><li key={label}><span>{label}</span><b>{marks} MARKS</b></li>)}</ul>{round.paths&&<div className="mn-round-paths"><div><strong>PATH A · HARDWARE</strong><p>Build and demonstrate a physical model with testing and performance observations.</p></div><div><strong>PATH B · BUSINESS MODEL</strong><p>Present the market, customer, revenue, cost, feasibility and implementation plan.</p></div></div>}</article>)}</div>
-      <div className="mn-page-event-grid mn-event-venues">
-        <article><small>DAY 01 · 08 JANUARY 2027</small><h3>AB3 · ROOMS 201, 301 &amp; 401</h3><p>VIT Chennai</p><span>Optional physical reporting · Hybrid build phase</span></article>
-        <article><small>DAY 02 · 09 JANUARY 2027</small><h3>KAMARAJ</h3><p>Kamaraj Auditorium, VIT Chennai</p><span>Mandatory offline final review and live demonstration</span></article>
-        <div className="mn-page-event-facts"><p><Clock3/> <b>9:00 AM–4:00 PM</b> scheduled campus hours on both days</p><p><MapPin/> <b>VIT Chennai</b> · Chennai, Tamil Nadu</p><p><ClipboardCheck/> Day 1 campus reporting is optional; Day 2 finale attendance is compulsory for shortlisted teams.</p></div>
-      </div>
-      <p className="mn-event-important"><ShieldAlert size={17}/> On-campus sessions conclude by evening. Overnight campus stay is not permitted; participants must arrange their own travel and off-campus accommodation.</p>
     </section>
 
     <section className="mn-page-section mn-page-section-alt">
@@ -113,13 +95,10 @@ export default function RegisterPage() {
     </section>
 
     <MechNovaFAQ id="faq" number="07" eyebrow="BEFORE YOU SUBMIT" intro="A few useful answers about entering and taking part." items={[
-      { question: "Can I register individually?", answer: "Yes. Individual entries are welcome. If you are part of a team, each member must submit their own registration." },
-      { question: "How many members can be in a team?", answer: "Teams can have one to five members. Every member should enter the same team name and team size." },
-      { question: "Is registration free?", answer: "Yes. There is no registration fee." },
-      { question: "What happens after I register?", answer: "Keep an eye on the email address you submitted. Shortlisting results and further instructions will be sent there." },
-      { question: "What is required in Round 0?", answer: "Submit a PowerPoint presentation describing your idea. CAD, simulation and hardware are not required in Round 0." },
-      { question: "Do I need to attend the final day in person?", answer: "Yes. Shortlisted teams must attend the final review and live demonstration at Kamaraj Auditorium on 9 January." },
-      { question: "Will equipment or accommodation be provided?", answer: "No. Participants must bring their own project equipment and arrange their own travel, meals and accommodation." }
+      { question: "Does every team member need to register?", answer: "Yes. Each participant submits an individual entry. Use the same team name and team size for every member so entries can be matched." },
+      { question: "What happens after I register?", answer: "Keep an eye on the email address you submitted. The organising team will use it for registration updates and further instructions." },
+      { question: "Can I correct my details after submitting?", answer: "If you need to correct a name, email, team detail or track selection, contact the organising team with the email address used for registration." },
+      { question: "Where can I find the judging criteria?", answer: "The complete scoring framework is published on the Judging Rubrics page. Use the Contact page if you need help with a submission or event instruction." }
     ]} />
 
     <footer className="mn-page-footer"><img className="mn-footer-event-logo" src="/mechnova-logo.svg" alt="MechNova event logo" /><Link href="/"><ArrowLeft size={14}/> BACK TO MECHNOVA</Link><span>ASME VIT CHENNAI STUDENT SECTION · 2027</span><Link href="/contact">CONTACT THE TEAM <ArrowUpRight size={14}/></Link></footer>
