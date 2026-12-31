@@ -58,10 +58,10 @@
 .mn-att .mn-att-table td small{display:block;color:#8e95a5;font-size:11px;margin-top:3px}
 .mn-att .mn-att-table td strong{display:block}
 .mn-att .mn-att-empty{text-align:center;color:#8e95a5;padding:30px!important}
-.mn-att .mn-att-tag{display:inline-block;margin-top:6px;padding:2px 6px;font:700 9px monospace;letter-spacing:.1em;color:#F5B041;border:1px solid rgba(245,176,65,.5)}
+.mn-att .mn-att-tag{display:inline-block;margin-top:6px;padding:2px 6px;font:700 9px monospace;letter-spacing:.1em;color:#c5a8ff;border:1px solid rgba(245,176,65,.5)}
 .mn-att .mn-att-pill{display:inline-block;padding:4px 9px;font:800 10px monospace;letter-spacing:.06em;border:1px solid rgba(143,165,175,.4);color:#8e95a5;white-space:nowrap}
 .mn-att .mn-att-pill.present{color:#5DE3A0;border-color:rgba(93,227,160,.5)}
-.mn-att .mn-att-pill.late{color:#F5B041;border-color:rgba(245,176,65,.5)}
+.mn-att .mn-att-pill.late{color:#c5a8ff;border-color:rgba(245,176,65,.5)}
 .mn-att .mn-att-pill.absent{color:#FF7A7A;border-color:rgba(255,122,122,.5)}
 .mn-att .mn-att-pill.excused{color:#A7B8FF;border-color:rgba(167,184,255,.5)}
 .mn-att .mn-att-marks{display:flex;flex-wrap:wrap;gap:6px}
