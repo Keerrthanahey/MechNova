@@ -6,14 +6,8 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const RUBRICS = {
-  0: [
-    { key: "problem", label: "Problem identification & understanding", max: 5 },
-    { key: "originality", label: "Originality & innovation", max: 5 },
-    { key: "concept", label: "Proposed solution & technical concept", max: 5 },
-    { key: "presentation", label: "Clarity of idea & PPT presentation", max: 5 }
-  ],
   1: [
-    { key: "implementation", label: "Simulation/software implementation", max: 10 },
+    { key: "implementation", label: "Simulation / software implementation", max: 10 },
     { key: "accuracy", label: "Engineering analysis & technical accuracy", max: 8 },
     { key: "development", label: "Design development & functionality", max: 5 },
     { key: "validation", label: "Results interpretation & validation", max: 4 },
@@ -29,27 +23,9 @@ const RUBRICS = {
   ]
 } as const;
 
-async function database() {
+function database() {
   if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not configured");
-  const sql = neon(process.env.DATABASE_URL);
-  await sql`CREATE TABLE IF NOT EXISTS mechnova_judging_scores (
-    id BIGSERIAL PRIMARY KEY,
-    team_id TEXT NOT NULL,
-    round_no INTEGER NOT NULL CHECK (round_no BETWEEN 0 AND 2),
-    criteria JSONB NOT NULL,
-    total NUMERIC(6,2) NOT NULL,
-    feedback TEXT,
-    judge_name TEXT,
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
-    UNIQUE(team_id, round_no)
-  )`;
-  await sql`CREATE TABLE IF NOT EXISTS mechnova_judging_teams (
-    team_id TEXT PRIMARY KEY,
-    is_finalist BOOLEAN NOT NULL DEFAULT FALSE,
-    finalist_note TEXT,
-    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-  )`;
-  return sql;
+  return neon(process.env.DATABASE_URL);
 }
 
 function authorised(request: NextRequest) {
@@ -65,26 +41,25 @@ function authorised(request: NextRequest) {
 export async function GET(request: NextRequest) {
   if (!authorised(request)) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
   try {
-    const sql = await database();
+    const sql = database();
     const [teams, scores, statuses] = await Promise.all([
       sql`SELECT
         md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) AS team_id,
         COALESCE(NULLIF(TRIM(team_name), ''), full_name) AS team_name,
-        college,
-        track,
-        COUNT(*)::int AS registered_members,
-        MAX(team_size)::int AS declared_team_size
+        college, track, COUNT(*)::int AS registered_members, MAX(team_size)::int AS declared_team_size
         FROM mechnova_registrations
         GROUP BY COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text),
           COALESCE(NULLIF(TRIM(team_name), ''), full_name), college, track
         ORDER BY team_name ASC`,
-      sql`SELECT team_id, round_no, criteria, total, feedback, judge_name, updated_at FROM mechnova_judging_scores ORDER BY round_no`,
-      sql`SELECT team_id, is_finalist, finalist_note FROM mechnova_judging_teams`
+      sql`SELECT team_id, round_no, criteria, total, feedback, judge_name, updated_at
+        FROM mechnova_judging_scores WHERE round_no IN (1, 2) ORDER BY round_no`,
+      sql`SELECT team_id, is_finalist, finalist_note, shortlist_status, shortlist_note, is_public
+        FROM mechnova_judging_teams`
     ]);
     return NextResponse.json({ teams, scores, statuses, rubrics: RUBRICS }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("MechNova judging GET:", error);
-    return NextResponse.json({ error: "Could not load judging data. Check database configuration and registration tables." }, { status: 503 });
+    return NextResponse.json({ error: "Could not load judging data. Check the judging migration and database configuration." }, { status: 503 });
   }
 }
 
@@ -92,13 +67,42 @@ export async function POST(request: NextRequest) {
   if (!authorised(request)) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
   try {
     const body = await request.json();
-    const sql = await database();
+    const sql = database();
+    if (typeof body.teamId !== "string" || !body.teamId.trim()) {
+      return NextResponse.json({ error: "Select a valid team." }, { status: 400 });
+    }
+    const teamId = body.teamId.trim();
+    const known = await sql`SELECT 1 FROM mechnova_registrations
+      GROUP BY COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text),
+        COALESCE(NULLIF(TRIM(team_name), ''), full_name), college, track
+      HAVING md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || MIN(id)::text) || '|' || LOWER(TRIM(college))) = ${teamId}
+      LIMIT 1`;
+    // Team IDs are deterministic hashes generated from the registration grouping.
+    if (!known.length) {
+      const valid = await sql`SELECT 1 FROM (
+        SELECT md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) AS team_id
+        FROM mechnova_registrations
+      ) grouped WHERE team_id = ${teamId} LIMIT 1`;
+      if (!valid.length) return NextResponse.json({ error: "Team not found in registrations." }, { status: 404 });
+    }
+
+    if (body.action === "shortlist") {
+      const allowed = ["Pending", "Shortlisted", "Rejected", "Needs Review"];
+      if (typeof body.status !== "string" || !allowed.includes(body.status)) {
+        return NextResponse.json({ error: "Choose a valid Round 0 review status." }, { status: 400 });
+      }
+      const note = typeof body.note === "string" ? body.note.slice(0, 2000) : "";
+      await sql`INSERT INTO mechnova_judging_teams (team_id, shortlist_status, shortlist_note)
+        VALUES (${teamId}, ${body.status}, ${note})
+        ON CONFLICT (team_id) DO UPDATE SET shortlist_status=EXCLUDED.shortlist_status,
+          shortlist_note=EXCLUDED.shortlist_note, updated_at=NOW()`;
+      return NextResponse.json({ ok: true });
+    }
+
     if (body.action === "score") {
       const round = Number(body.round);
-      if (![0, 1, 2].includes(round) || typeof body.teamId !== "string") {
-        return NextResponse.json({ error: "Invalid team or round." }, { status: 400 });
-      }
-      const rubric = RUBRICS[round as 0 | 1 | 2];
+      if (![1, 2].includes(round)) return NextResponse.json({ error: "Only Rounds 1 and 2 are scored." }, { status: 400 });
+      const rubric = RUBRICS[round as 1 | 2];
       const values = body.criteria as Record<string, unknown>;
       if (!values || typeof values !== "object") return NextResponse.json({ error: "Enter marks for every criterion." }, { status: 400 });
       let total = 0;
@@ -114,19 +118,27 @@ export async function POST(request: NextRequest) {
       const feedback = typeof body.feedback === "string" ? body.feedback.slice(0, 2000) : "";
       const judge = typeof body.judgeName === "string" ? body.judgeName.slice(0, 100) : "";
       await sql`INSERT INTO mechnova_judging_scores (team_id, round_no, criteria, total, feedback, judge_name)
-        VALUES (${body.teamId}, ${round}, ${JSON.stringify(clean)}::jsonb, ${total}, ${feedback}, ${judge})
+        VALUES (${teamId}, ${round}, ${JSON.stringify(clean)}::jsonb, ${total}, ${feedback}, ${judge})
         ON CONFLICT (team_id, round_no) DO UPDATE SET criteria=EXCLUDED.criteria, total=EXCLUDED.total,
-        feedback=EXCLUDED.feedback, judge_name=EXCLUDED.judge_name, updated_at=NOW()`;
+          feedback=EXCLUDED.feedback, judge_name=EXCLUDED.judge_name, updated_at=NOW()`;
       return NextResponse.json({ ok: true, total });
     }
+
+    if (body.action === "publish") {
+      if (typeof body.isPublic !== "boolean") return NextResponse.json({ error: "Invalid publication setting." }, { status: 400 });
+      await sql`INSERT INTO mechnova_judging_teams (team_id, is_public)
+        VALUES (${teamId}, ${body.isPublic})
+        ON CONFLICT (team_id) DO UPDATE SET is_public=EXCLUDED.is_public, updated_at=NOW()`;
+      return NextResponse.json({ ok: true, isPublic: body.isPublic });
+    }
+
     if (body.action === "finalist") {
-      if (typeof body.teamId !== "string" || typeof body.isFinalist !== "boolean") {
-        return NextResponse.json({ error: "Invalid finalist selection." }, { status: 400 });
-      }
+      if (typeof body.isFinalist !== "boolean") return NextResponse.json({ error: "Invalid finalist selection." }, { status: 400 });
       const note = typeof body.note === "string" ? body.note.slice(0, 500) : "";
       await sql`INSERT INTO mechnova_judging_teams (team_id, is_finalist, finalist_note)
-        VALUES (${body.teamId}, ${body.isFinalist}, ${note})
-        ON CONFLICT (team_id) DO UPDATE SET is_finalist=EXCLUDED.is_finalist, finalist_note=EXCLUDED.finalist_note, updated_at=NOW()`;
+        VALUES (${teamId}, ${body.isFinalist}, ${note})
+        ON CONFLICT (team_id) DO UPDATE SET is_finalist=EXCLUDED.is_finalist,
+          finalist_note=EXCLUDED.finalist_note, updated_at=NOW()`;
       return NextResponse.json({ ok: true });
     }
     return NextResponse.json({ error: "Unknown action." }, { status: 400 });
