@@ -95,6 +95,9 @@ export async function POST(request: NextRequest) {
     if (body.action === "score") {
       const round = Number(body.round);
       if (![0, 1, 2].includes(round)) return NextResponse.json({ error: "Choose a valid judging round." }, { status: 400 });
+      if (round === 0 && !hasRole(request, "admin")) {
+        return NextResponse.json({ error: "Round 0 is reviewed by administrators only." }, { status: 403 });
+      }
       if (round > 0) {
         const progression = await sql`SELECT shortlist_status FROM mechnova_judging_teams WHERE team_id = ${teamId} LIMIT 1`;
         if (progression[0]?.shortlist_status !== "Shortlisted") {
@@ -107,7 +110,9 @@ export async function POST(request: NextRequest) {
       let total = 0;
       const clean: Record<string, number> = {};
       for (const criterion of rubric) {
-        const mark = Number(values[criterion.key]);
+        const raw = values[criterion.key];
+        const blank = raw === null || raw === undefined || (typeof raw === "string" && raw.trim() === "");
+        const mark = blank ? Number.NaN : Number(raw);
         if (!Number.isFinite(mark) || mark < 0 || mark > criterion.max) {
           return NextResponse.json({ error: criterion.label + " must be between 0 and " + criterion.max + "." }, { status: 400 });
         }

@@ -39,7 +39,7 @@ export default function JudgingDashboard() {
       setTeams(data.teams||[]);setScores(data.scores||[]);setRubrics(data.rubrics||{});
       const next:Record<string,TeamStatus>={};
       ((data.statuses||[]) as TeamStatus[]).forEach(s=>{next[s.team_id]=s;});
-      setStatuses(next);setAuthenticated(true);setRole(data.role||"admin");setSelected(current=>current||data.teams?.[0]?.team_id||"");
+      setStatuses(next);setAuthenticated(true);const nextRole=data.role||"admin";setRole(nextRole);if(nextRole==="judge")setRound(r=>r===0?1:r);setSelected(current=>current||data.teams?.[0]?.team_id||"");
       setMessage("Judging data loaded.");
     }catch(e){setAuthenticated(false);setError(e instanceof Error?e.message:"Unable to connect.");}
     finally{setBusy(false);}
@@ -98,7 +98,7 @@ export default function JudgingDashboard() {
         </>:<p className="mn-judge-empty">No registered teams are in the database yet. Import the Unstop registration export after downloading it.</p>}
         <div className="mn-judge-divider"/>
         <div className="mn-judge-subhead">TECHNICAL ROUND SCORING <span>MAXIMUM 100 MARKS</span></div>
-        <div className="mn-judge-round-tabs">{[0,1,2].map(r=><button key={r} className={round===r?"active":""} onClick={()=>setRound(r)}>ROUND {r}<small>{r===0?20:r===1?30:50} MARKS</small></button>)}</div>
+        <div className="mn-judge-round-tabs">{[0,1,2].filter(r=>r!==0||role==="admin").map(r=><button key={r} className={round===r?"active":""} onClick={()=>setRound(r)}>ROUND {r}<small>{r===0?20:r===1?30:50} MARKS</small></button>)}</div>
         {currentTeam?<><div className="mn-judge-criteria">{criteria.map(c=><label key={c.key}><span>{c.label}<small>MAX {c.max} MARKS</small></span><input type="number" min="0" max={c.max} step="0.5" value={marks[c.key]??""} onChange={e=>setMarks(old=>({...old,[c.key]:e.target.value}))} placeholder="0"/><b>/ {c.max}</b></label>)}</div>
           <label className="mn-judge-field">JUDGE / EVALUATOR NAME<input value={judgeName} onChange={e=>setJudgeName(e.target.value)} placeholder="Enter evaluator name"/></label>
           <label className="mn-judge-field">FEEDBACK / NOTES<textarea value={feedback} onChange={e=>setFeedback(e.target.value)} rows={3} placeholder="Optional feedback for the team or organisers"/></label>
