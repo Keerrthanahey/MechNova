@@ -28,20 +28,20 @@ The `/register` page is the sole participant registration channel. Every partici
 
 
 - `POST /api/register` validates and stores registrations in Neon PostgreSQL.
-- `GET /api/registrations` returns the latest 500 entries only with `Authorization: Bearer <MECHNOVA_ADMIN_TOKEN>`.
+- `GET /api/registrations` returns the latest 500 entries to administrator sessions (legacy admin bearer access remains temporarily supported).
 - A repeat submission from the same email updates that participant's record instead of creating duplicates.
 
 ## Contact and backend
 - `/contact` – coordinator details and enquiry form for participant support, sponsorship, industry partnerships, mentoring, judging and in-kind support.
 - `POST /api/contact` – server-side validation, honeypot spam check and persistent enquiry storage; Resend email notification is optional.
-- `GET /api/enquiries` – protected enquiry records endpoint using the same admin bearer token.
+- `GET /api/enquiries` – protected enquiry records endpoint for administrator sessions (legacy admin bearer access remains temporarily supported).
 - `GET /api/health` – non-secret integration readiness flags.
 - `GET /api/event` – public event details and official registration URL.
 
-## Environment variables
+## Private judging access and roles\n- `/judge` accepts either the administrator or judge access key.\n- Successful sign-in creates an 8-hour, HTTP-only, SameSite=Strict signed session cookie; raw access keys are not stored in browser storage.\n- Judges can view teams and submit Round 0/1/2 scores. Only administrators can change Round 0 shortlist decisions, publish leaderboard entries or change finalist status.\n- Registration and enquiry records are administrator-only.\n\n## Environment variables
 Set these in Vercel:
 - `DATABASE_URL` – Neon PostgreSQL connection string (required for participant registration).
-- `MECHNOVA_ADMIN_TOKEN` – long random secret for private registration records endpoint.
+- `MECHNOVA_ADMIN_TOKEN` – long random administrator access key.\n- `MECHNOVA_JUDGE_TOKEN` – separate judge access key; judges can score but cannot shortlist, publish or manage finalists.\n- `MECHNOVA_JWT_SECRET` – random signing secret (at least 32 characters) for 8-hour HTTP-only sessions.
 - `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` – optional contact email delivery.
 
 Apply `db/migrations/001_mechnova_registrations.sql` to Neon before opening registration. The APIs also create their tables defensively on first submission.
