@@ -21,11 +21,11 @@ function RegistrationLink({ className, children }: { className: string; children
 }
 
 const tracks = [
-  { n: "01", title: "Machine Design & Mechanisms", short: "DESIGN", desc: "Reimagine mechanisms, machine elements and practical product design.", detail: "Motion, mechanisms, components, structures and product thinking.", icon: Cog },
-  { n: "02", title: "Thermal & Energy Systems", short: "THERMAL", desc: "Explore heat transfer, energy conversion and system efficiency.", detail: "Thermodynamics, fluid flow and energy systems.", icon: CircleDot },
-  { n: "03", title: "Sustainable Energy & Materials", short: "SUSTAINABILITY", desc: "Develop cleaner energy ideas and rethink how materials are used.", detail: "Resource efficiency, responsible materials and lower-impact solutions.", icon: Waves },
-  { n: "04", title: "Robotics & Automation", short: "ROBOTICS", desc: "Create systems that sense, decide and act in the physical world.", detail: "Mechanisms, electronics, control and intelligent automation.", icon: Bot },
-  { n: "05", title: "Automobile Innovation", short: "MOBILITY", desc: "Engineer better mobility through performance, safety and usability.", detail: "Vehicle systems, performance, safety and user experience.", icon: CarFront }
+  { n: "01", title: "Machine Design & Mechanisms", short: "DESIGN", desc: "Improve how products, components and mechanisms work.", detail: "Scope: machine elements, mechanisms, structures and product design. Deliverable: a design concept supported by calculations, drawings, CAD or a physical demonstration.", icon: Cog },
+  { n: "02", title: "Thermal & Energy Systems", short: "THERMAL", desc: "Work on heat, fluid flow, energy conversion and efficiency.", detail: "Scope: thermodynamics, heat transfer, fluid systems and energy conversion. Deliverable: a system concept with calculations, simulation, software or test evidence.", icon: CircleDot },
+  { n: "03", title: "Sustainable Energy & Materials", short: "SUSTAINABILITY", desc: "Explore cleaner energy, resource efficiency and material choices.", detail: "Scope: renewable energy, circular use of materials and lower-impact processes. Deliverable: a feasible concept supported by performance, cost or impact estimates.", icon: Waves },
+  { n: "04", title: "Robotics & Automation", short: "ROBOTICS", desc: "Develop systems that sense, control and act in the physical world.", detail: "Scope: mechanisms, sensors, control, embedded systems and automation. Deliverable: a system architecture, working software/simulation or hardware demonstration.", icon: Bot },
+  { n: "05", title: "Automobile Innovation", short: "MOBILITY", desc: "Improve vehicle performance, safety, efficiency and usability.", detail: "Scope: vehicle systems, mobility, ergonomics, safety and powertrain concepts. Deliverable: a technical concept supported by analysis, simulation, software or a prototype.", icon: CarFront }
 ];
 
 const stages = [
@@ -62,10 +62,8 @@ export default function Home() {
 
   const nav = <>
     <a href="#about" onClick={() => setMenuOpen(false)}>ABOUT</a>
-    <a href="#build" onClick={() => setMenuOpen(false)}>THE BUILD</a>
-    <a href="#tracks" onClick={() => setMenuOpen(false)}>PROBLEMS</a>
-    
-    <a href="#roadmap" onClick={() => setMenuOpen(false)}>ROADMAP</a>
+    <a href="#roadmap" onClick={() => setMenuOpen(false)}>EVENT FLOW</a>
+    <a href="#tracks" onClick={() => setMenuOpen(false)}>TRACKS</a>
     <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
     <a href="/register" onClick={() => setMenuOpen(false)}>PARTICIPANTS</a>
     <a href="/leaderboard" onClick={() => setMenuOpen(false)}>LEADERBOARD</a>
@@ -140,67 +138,32 @@ export default function Home() {
         <div><p className="mn27-overline">REAL PROBLEMS. ENGINEERING THINKING.</p><h2>IDEAS ARE<br />ONLY THE <em>START.</em></h2></div>
         <div className="mn27-about-copy">
           <h3>Engineering is what happens after the idea.</h3>
-          <p>MechNova: New Year Edition is a 14-hour hybrid mechanical, robotics and smart-systems hackathon organised by the American Society of Mechanical Engineers – VIT Chennai Student Section (ASME VITC), on 8 and 9 January 2027 at Vellore Institute of Technology, Chennai.</p>
-          <p>Teams choose one of five tracks, identify a real-world problem and develop their own solution. The event moves from PPT-only idea submission to simulation/software development and a final hardware or business-model presentation.</p>
-          <a className="mn27-textlink" href="#build">SEE HOW THE CHALLENGE WORKS <ArrowUpRight size={14} /></a>
-        </div>
-      </div>
-    </section>
-
-    <section className="mn27-build" id="build">
-      <div className="mn27-wrap">
-        <div className="mn27-section-tag"><span>02</span> THE BUILD <i /></div>
-        <div className="mn27-heading-row"><div><p className="mn27-overline">IDEA → SIMULATION & SOFTWARE → FINAL PRESENTATION</p><h2>IDEAS BECOME<br /><em>ENGINEERED OUTCOMES.</em></h2></div><p>Move through three scored rounds: a PPT-only idea submission, simulation/software development, and a final hardware demonstration or business-model presentation.</p></div>
-        <div className="mn27-stage-grid">
-          {stages.map((s, i) => <article className="mn27-stage" key={s.n}>
-            <div className="mn27-stage-top"><span>{s.n} / 03</span><span>{s.label}</span></div>
-            <div className="mn27-stage-art"><div className={"mn27-stage-shape shape-" + (i + 1)}><s.icon strokeWidth={1.2} /><b>{s.n}</b></div><span className="mn27-art-coordinate">MECHNOVA · PROCESS STUDY</span></div>
-            <h3>{s.title}</h3><p>{s.desc}</p>
-            <div className="mn27-stage-output"><small>PROCESS OUTPUT</small><b>{s.output}</b></div>
-          </article>)}
-        </div>
-        <div className="mn27-build-caption"><span>THE MECHNOVA JOURNEY</span><p>IDEA <b>→</b> SIMULATION & SOFTWARE <b>→</b> HARDWARE / BUSINESS MODEL</p></div>
-      </div>
-    </section>
-
-    <section className="mn27-proof" id="event">
-      <div className="mn27-wrap mn27-proof-layout">
-        <div className="mn27-proof-copy"><div className="mn27-section-tag"><span>03</span> EVENT / 2027 <i /></div><p className="mn27-overline">THE NEXT CHALLENGE IS HERE</p><h2>TWO DAYS.<br /><em>ONE SHARED</em><br />CHALLENGE.</h2><p>The first day supports remote or optional campus work. Shortlisted teams return for the mandatory in-person final review and live demonstration at Kamaraj Auditorium.</p></div>
-        <div className="mn27-event-board">
-          <div className="mn27-board-head"><span>MECHNOVA / EVENT SPECIFICATION</span><span>CHENNAI · 2027</span></div>
-          <div className="mn27-date"><small>JANUARY</small><strong>08<span>—</span>09</strong><b>2027</b></div>
-          <div className="mn27-event-facts">
-            <div><CalendarDays /><span><small>DATES</small><b>8—9 JANUARY 2027</b></span></div>
-            <div><Clock3 /><span><small>TIME</small><b>14 HOURS · 9 AM—4 PM BOTH DAYS</b></span></div>
-            <div><MapPin /><span><small>DAY 1 VENUE</small><b>AB3 · ROOMS 201, 301 &amp; 401</b></span></div>
-            <div><MapPin /><span><small>DAY 2 VENUE</small><b>KAMARAJ AUDITORIUM</b></span></div>
-            <div><Users /><span><small>ELIGIBILITY</small><b>ALL COLLEGES · TEAMS OF 1—5</b></span></div>
-            <div><Zap /><span><small>FORMAT</small><b>HYBRID BUILD · OFFLINE FINALE</b></span></div>
-          </div>
-          <div className="mn27-board-foot"><span>HOSTED BY ASME VIT CHENNAI STUDENT SECTION</span><span>MN / 027</span></div>
+          <p>MechNova brings students together to work on practical engineering challenges across mechanical systems, energy, materials, robotics and mobility.</p>
+          <p>There are no pre-assigned problem statements. Participants choose a domain, identify a need and shape an approach that can be explained, evaluated and developed with the tools available to them.</p>
+          <a className="mn27-textlink" href="#tracks">EXPLORE THE FIVE TRACKS <ArrowUpRight size={14} /></a>
         </div>
       </div>
     </section>
 
     <section className="mn27-roadmap" id="roadmap">
       <div className="mn27-wrap">
-        <div className="mn27-section-tag"><span>04</span> EVENT ROADMAP <i /></div>
+        <div className="mn27-section-tag"><span>02</span> EVENT FLOW & SCHEDULE <i /></div>
         <div className="mn27-heading-row">
-          <div><p className="mn27-overline">TWO DAYS · THREE ROUNDS</p><h2>KNOW THE<br /><em>JOURNEY.</em></h2></div>
-          <p>From your first presentation to the final jury review, here is how the MechNova experience progresses across 8 and 9 January.</p>
+          <div><p className="mn27-overline">08—09 JANUARY 2027 · 9 AM—4 PM</p><h2>THE EVENT<br /><em>AT A GLANCE.</em></h2></div>
+          <p>Day 1 is a hybrid working day at AB3 for teams who choose to report to campus. Day 2 is the in-person finale at Kamaraj Auditorium for shortlisted teams.</p>
         </div>
         <div className="mn27-roadmap-line">
-          <article><span className="mn27-roadmap-index">01</span><div><small>08 JAN · DAY 1</small><h3>Present the idea</h3><p>Begin with Round 0. Submit a PPT explaining your chosen problem, concept and proposed engineering direction.</p><b>ROUND 0 · 20 MARKS</b></div></article>
-          <article><span className="mn27-roadmap-index">02</span><div><small>08 JAN · END OF DAY 1</small><h3>Develop and submit</h3><p>Work on CAD, simulation, calculations or software implementation and submit your Round 1 technical work.</p><b>ROUND 1 · 30 MARKS</b></div></article>
-          <article><span className="mn27-roadmap-index">03</span><div><small>09 JAN · DAY 2 · KAMARAJ AUDITORIUM</small><h3>Show the outcome</h3><p>Present a hardware model and its demonstration, or a technically grounded business model when hardware is not feasible.</p><b>ROUND 2 · 50 MARKS</b></div></article>
-          <article><span className="mn27-roadmap-index">04</span><div><small>09 JAN · FINAL REVIEW</small><h3>Present to the jury</h3><p>Explain your engineering decisions, demonstrate the work or business case, and respond to the judges&apos; questions.</p><b>FINAL EVALUATION · 100 MARKS TOTAL</b></div></article>
+          <article><span className="mn27-roadmap-index">01</span><div><small>08 JAN · ROUND 0</small><h3>Submit your PPT</h3><p>Present the problem, your concept and the engineering reasoning behind your proposed direction. This is a presentation-only submission.</p><b>20 MARKS · SHORTLISTING ROUND</b></div></article>
+          <article><span className="mn27-roadmap-index">02</span><div><small>08 JAN · ROUND 1 · END OF DAY</small><h3>Develop the concept</h3><p>Shortlisted teams submit technical work such as calculations, CAD, simulation, software, circuit design or supporting analysis.</p><b>30 MARKS · NO PROTOTYPE REQUIRED</b></div></article>
+          <article><span className="mn27-roadmap-index">03</span><div><small>09 JAN · ROUND 2 · KAMARAJ AUDITORIUM</small><h3>Present your outcome</h3><p>Choose a hardware demonstration or a technically grounded business model. Explain feasibility, evidence and practical use to the jury.</p><b>50 MARKS · IN-PERSON FINALE</b></div></article>
+          <article><span className="mn27-roadmap-index">04</span><div><small>09 JAN · AFTER EVALUATION</small><h3>Results and recognition</h3><p>Final scores are consolidated across the three rounds. Published results will be available on the event leaderboard.</p><b>100 MARKS · COMBINED SCORE</b></div></article>
         </div>
       </div>
     </section>
 
     <section className="mn27-tracks mn27-wrap" id="tracks">
-      <div className="mn27-section-tag"><span>05</span> TECHNICAL DOMAINS <i /></div>
-      <div className="mn27-heading-row"><div><p className="mn27-overline">PICK YOUR STARTING POINT</p><h2>FIVE TRACKS.<br /><em>ONE MINDSET.</em></h2></div><p>Choose the engineering field that interests you. Bring your perspective, then follow the problem wherever it leads.</p></div>
+      <div className="mn27-section-tag"><span>03</span> TECHNICAL DOMAINS <i /></div>
+      <div className="mn27-heading-row"><div><p className="mn27-overline">PICK YOUR STARTING POINT</p><h2>FIVE TRACKS.<br /><em>ONE MINDSET.</em></h2></div><p>Each track is open-ended. Select a domain, define your own problem and choose a practical way to show your work. Full evaluation criteria are available in the judging rubrics.</p></div>
       <div className="mn27-track-list">
         {tracks.map(t => <article className="mn27-track" key={t.n} role="button" tabIndex={0} onClick={() => setSelectedTrack(t.n)} onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); setSelectedTrack(t.n); } }}><span className="mn27-track-no">{t.n}</span><div className="mn27-track-icon"><t.icon size={24} strokeWidth={1.4} /></div><div className="mn27-track-main"><h3>{t.title}</h3><p>{t.desc}</p></div><div className="mn27-track-detail"><small>{t.short}</small><p>{t.detail}</p></div><ArrowUpRight className="mn27-track-arrow" size={18} /></article>)}
       </div>
@@ -209,27 +172,23 @@ export default function Home() {
 
     <section className="mn27-register-panel" id="registration">
       <div className="mn27-wrap mn27-register-layout">
-        <div><div className="mn27-section-tag"><span>06</span> PARTICIPATION <i /></div><p className="mn27-overline">YOUR IDEA HAS A PLACE HERE</p><h2>READY TO<br /><em>GET TO WORK?</em></h2><p>Register individually on this website. Teams of 1–5 are welcome; registration is free.</p><RegistrationLink className="mn27-btn mn27-btn-dark">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink></div>
-        <div className="mn27-register-card"><div className="mn27-register-card-head"><Users /><span>PARTICIPANT INFORMATION</span></div><h3>Make your next idea count.</h3><p>Submit your own participant details here. Shortlisted teams must attend the offline finale at Kamaraj Auditorium on 9 January.</p><div className="mn27-register-state"><i className="is-live" />WEBSITE REGISTRATION REQUIRED</div><div className="mn27-register-foot"><Activity size={15} /><span><b>TEAM SIZE</b><small>1–5 MEMBERS · OPEN TO ALL COLLEGES</small></span></div></div>
+        <div><div className="mn27-section-tag"><span>04</span> PARTICIPATION <i /></div><p className="mn27-overline">YOUR IDEA HAS A PLACE HERE</p><h2>READY TO<br /><em>GET TO WORK?</em></h2><p>Complete your participant entry through the registration page. Each team member submits their own details.</p><RegistrationLink className="mn27-btn mn27-btn-dark">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink></div>
+        <div className="mn27-register-card"><div className="mn27-register-card-head"><Users /><span>BEFORE YOU SUBMIT</span></div><h3>One entry per participant.</h3><p>Team members should use the same team name and team size so the organising team can match their registrations.</p><div className="mn27-register-state"><i className="is-live" />NO REGISTRATION FEE</div><div className="mn27-register-foot"><Activity size={15} /><span><b>NEED HELP?</b><small>CONTACT THE ORGANISING TEAM</small></span></div></div>
       </div>
     </section>
 
-    <MechNovaFAQ id="faq" number="06" eyebrow="GOOD TO KNOW" intro="The practical details, in one place." items={[
-      { question: "What is MechNova?", answer: "MechNova is an engineering hackathon organised by ASME VIT Chennai Student Section on 8–9 January 2027." },
-      { question: "Are fixed problem statements provided?", answer: "No. Choose one of the five technical tracks, identify a real-world problem and define your own solution." },
-      { question: "Who can participate?", answer: "Undergraduate and postgraduate students from all colleges and universities are welcome. You can participate individually or in a team of up to five." },
-      { question: "How does shortlisting work?", answer: "Round 0 is PPT-only (20 marks), Round 1 is simulation/software (30 marks), and Round 2 is a final hardware or business-model presentation (50 marks)." },
-      { question: "Can we work remotely on Day 1?", answer: "Yes. The build phase on 8 January is hybrid. You may work remotely or optionally use the designated AB3 classrooms at VIT Chennai." },
-      { question: "Is the final day online?", answer: "No. The final review and live demonstration on 9 January at Kamaraj Auditorium are in person and compulsory for shortlisted teams." },
-      { question: "Do organisers provide equipment or software?", answer: "No. Bring the hardware, components, fabrication tools and software licences your project requires." },
-      { question: "Is accommodation available?", answer: "No. Overnight campus stay, accommodation and meals are not provided. Participants must arrange their own travel and stay." },
-      { question: "Are prizes announced?", answer: "Prize and certificate details will be shared through official event updates." },
-      { question: "Where can I ask for help?", answer: "For participant support or event-related questions, use the Contact page to reach the organising team." }
+    <MechNovaFAQ id="faq" number="05" eyebrow="GOOD TO KNOW" intro="A few details that are useful before you take part." items={[
+      { question: "Are fixed problem statements provided?", answer: "No. Choose one of the five tracks, identify a real-world problem and define your own solution." },
+      { question: "Do I need licensed software or a physical prototype?", answer: "No specific software is prescribed. Use accessible tools, calculations, open-source software, CAD or simulation where useful. A physical prototype is not required for Round 1." },
+      { question: "What should we bring for a hardware demonstration?", answer: "Teams choosing the hardware path must arrange their own components, tools and equipment. The organisers do not provide project hardware or fabrication resources." },
+      { question: "Is accommodation or food provided?", answer: "No. Overnight campus stay, accommodation and meals are not provided. Participants must arrange their own travel and stay." },
+      { question: "Are prizes announced?", answer: "Prize and certificate details will be announced through official event updates. No prize amounts are being published until they are confirmed." },
+      { question: "Where can I ask for help?", answer: "Use the Contact page for participant support, event questions and collaboration enquiries." }
     ]} />
 
     <section className="mn27-contact" id="contact">
       <div className="mn27-wrap mn27-contact-copy">
-        <div className="mn27-section-tag"><span>07</span> GET IN TOUCH <i /></div>
+        <div className="mn27-section-tag"><span>05</span> GET IN TOUCH <i /></div>
         <p className="mn27-overline">PARTICIPANT SUPPORT · PARTNERSHIPS · JUDGING</p>
         <h2>NEED A HAND?<br /><em>CONTACT THE TEAM.</em></h2>
         <p>For registration questions, event guidance or ways to support MechNova, reach the organising team through the contact page.</p>
@@ -241,7 +200,7 @@ export default function Home() {
     {selectedTrack && <div className="mn27-track-modal" role="dialog" aria-modal="true" aria-label="Track details" onClick={() => setSelectedTrack(null)}>
       <div className="mn27-track-modal-card" onClick={e => e.stopPropagation()}>
         <button className="mn27-modal-close" onClick={() => setSelectedTrack(null)} aria-label="Close track details"><X /></button>
-        {tracks.filter(t => t.n === selectedTrack).map(t => <div key={t.n}><p className="mn27-overline">MECHNOVA / TRACK {t.n}</p><t.icon size={38} strokeWidth={1.2} /><h2>{t.title}</h2><p>{t.detail}</p><RegistrationLink className="mn27-btn mn27-btn-lime">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink></div>)}
+        {tracks.filter(t => t.n === selectedTrack).map(t => <div key={t.n}><p className="mn27-overline">MECHNOVA / TRACK {t.n}</p><t.icon size={38} strokeWidth={1.2} /><h2>{t.title}</h2><p>{t.detail}</p><p>Judging focuses on engineering clarity, feasibility, evidence, practical impact and how clearly you communicate the work. Software choice alone does not determine the score.</p><a className="mn27-textlink" href="/rubrics">VIEW THE JUDGING RUBRICS <ArrowUpRight size={14}/></a><RegistrationLink className="mn27-btn mn27-btn-lime">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink></div>)
       </div>
     </div>}
 
