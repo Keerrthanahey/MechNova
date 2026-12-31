@@ -19,7 +19,7 @@ export async function GET() {
         FROM mechnova_registrations
         GROUP BY COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text),
           COALESCE(NULLIF(TRIM(team_name), ''), full_name), college, track`,
-      sql`SELECT team_id, round_no, total FROM mechnova_judging_scores WHERE round_no IN (1, 2)`,
+      sql`SELECT team_id, round_no, total FROM mechnova_judging_scores WHERE round_no IN (0, 1, 2)`,
       sql`SELECT team_id, is_finalist FROM mechnova_judging_teams WHERE is_public = TRUE`
     ]);
     const teamRows = teams as unknown as RegistrationTeam[];
@@ -28,11 +28,12 @@ export async function GET() {
     const visible = new Set(publicRows.map((item) => item.team_id));
     const result = teamRows.filter((team) => visible.has(team.team_id)).map((team) => {
       const own = scoreRows.filter((score) => score.team_id === team.team_id);
+      const r0 = own.find((score) => score.round_no === 0);
       const r1 = own.find((score) => score.round_no === 1);
       const r2 = own.find((score) => score.round_no === 2);
       return {
         teamId: team.team_id, teamName: team.team_name, college: team.college, track: team.track,
-        members: team.registered_members, round1: r1 ? Number(r1.total) : null,
+        members: team.registered_members, round0: r0 ? Number(r0.total) : null, round1: r1 ? Number(r1.total) : null,
         round2: r2 ? Number(r2.total) : null,
         total: own.reduce((sum, score) => sum + Number(score.total), 0),
         roundsCompleted: own.length,
