@@ -31,3 +31,62 @@
 .mn-board-table-wrap td,.mn-judge-table-scroll td{font-family:'Rajdhani',sans-serif!important;font-size:13px!important}
 .mn-judge-login,.mn-judge-team-list,.mn-judge-score-panel,.mn-judge-table-section{border-radius:3px}
 .mn-board-header button:focus-visible,.mn-judge-shell :is(a,button,input,select,textarea):focus-visible{outline:2px solid #38D5E6;outline-offset:3px}
+
+/* ===== Attendance desk (admin) ===== */
+.mn-att .mn-att-kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:18px 0 8px}
+.mn-att .mn-att-kpis>div{border:1px solid rgba(56,213,230,.22);background:#0C141B;padding:14px 10px;text-align:left}
+.mn-att .mn-att-kpis b{display:block;font-size:26px;color:#F4F8F9}
+.mn-att .mn-att-kpis span{font:700 9px monospace;letter-spacing:.12em;color:#8FA5AF}
+.mn-att .mn-att-note{font-size:12px;color:#8FA5AF;margin:6px 0 14px}
+.mn-att .mn-att-scan{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-items:center;border:1px solid rgba(56,213,230,.28);background:#0C141B;padding:18px;margin:14px 0}
+.mn-att .mn-att-scan>div{display:grid;gap:6px}.mn-att .mn-att-scan strong{font:800 12px monospace;letter-spacing:.1em;color:#38D5E6}.mn-att .mn-att-scan small{color:#8FA5AF;font-size:12px;line-height:1.5}
+.mn-att .mn-att-scanbtn,.mn-att .mn-att-manual button,.mn-att .mn-att-camera button,.mn-att .mn-att-actions a,.mn-att .mn-att-export,.mn-att .mn-att-filters select,.mn-att .mn-att-pager button{min-height:42px;padding:0 16px;border:1px solid rgba(56,213,230,.4);background:#38D5E6;color:#071015;font:800 11px monospace;letter-spacing:.08em;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.mn-att .mn-att-manual{display:flex;gap:10px;align-items:end;grid-column:1/-1}
+.mn-att .mn-att-manual label{flex:1;display:grid;gap:6px;font:700 10px monospace;letter-spacing:.1em;color:#8FA5AF}
+.mn-att input,.mn-att select{min-height:42px;padding:0 12px;background:#07101A;border:1px solid rgba(56,213,230,.3);color:#EAF3F5;font:14px Arial,sans-serif;width:100%}
+.mn-att .mn-att-camera{grid-column:1/-1;display:grid;gap:10px}.mn-att .mn-att-camera video{width:100%;max-width:480px;aspect-ratio:4/3;background:#000;border:1px solid rgba(56,213,230,.4)}
+.mn-att .mn-att-toolbar{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:14px 0}
+.mn-att .mn-att-tabs{display:flex;gap:6px}.mn-att .mn-att-tabs button{min-height:40px;padding:0 14px;background:#0B141B;border:1px solid rgba(56,213,230,.2);color:#8FA5AF;font:800 11px monospace;letter-spacing:.08em;cursor:pointer}
+.mn-att .mn-att-tabs button.active{border-color:#38D5E6;color:#38D5E6}
+.mn-att .mn-att-actions{display:flex;gap:10px;flex-wrap:wrap}.mn-att .mn-att-actions a{background:transparent;color:#38D5E6}
+.mn-att .mn-att-filters{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
+.mn-att .mn-att-filters label,.mn-att .mn-att-search{display:grid;gap:6px;font:700 10px monospace;letter-spacing:.1em;color:#8FA5AF}
+.mn-att .mn-att-table-wrap{overflow-x:auto;border:1px solid rgba(56,213,230,.2)}
+.mn-att .mn-att-table{width:100%;border-collapse:collapse;font-size:13px;min-width:820px}
+.mn-att .mn-att-table th{text-align:left;padding:12px;font:800 10px monospace;letter-spacing:.1em;color:#8FA5AF;border-bottom:1px solid rgba(56,213,230,.2);background:#0B141B}
+.mn-att .mn-att-table td{padding:12px;border-bottom:1px solid rgba(56,213,230,.1);vertical-align:top;color:#EAF3F5}
+.mn-att .mn-att-table td small{display:block;color:#8FA5AF;font-size:11px;margin-top:3px}
+.mn-att .mn-att-table td strong{display:block}
+.mn-att .mn-att-empty{text-align:center;color:#8FA5AF;padding:30px!important}
+.mn-att .mn-att-tag{display:inline-block;margin-top:6px;padding:2px 6px;font:700 9px monospace;letter-spacing:.1em;color:#F5B041;border:1px solid rgba(245,176,65,.5)}
+.mn-att .mn-att-pill{display:inline-block;padding:4px 9px;font:800 10px monospace;letter-spacing:.06em;border:1px solid rgba(143,165,175,.4);color:#8FA5AF;white-space:nowrap}
+.mn-att .mn-att-pill.present{color:#5DE3A0;border-color:rgba(93,227,160,.5)}
+.mn-att .mn-att-pill.late{color:#F5B041;border-color:rgba(245,176,65,.5)}
+.mn-att .mn-att-pill.absent{color:#FF7A7A;border-color:rgba(255,122,122,.5)}
+.mn-att .mn-att-pill.excused{color:#A7B8FF;border-color:rgba(167,184,255,.5)}
+.mn-att .mn-att-marks{display:flex;flex-wrap:wrap;gap:6px}
+.mn-att .mn-att-marks button{min-height:34px;padding:0 10px;background:#07101A;border:1px solid rgba(56,213,230,.3);color:#EAF3F5;font:700 10px monospace;letter-spacing:.06em;cursor:pointer}
+.mn-att .mn-att-marks button:disabled,.mn-att .mn-att-marks button.current{border-color:#38D5E6;color:#38D5E6;cursor:default}
+.mn-att .mn-att-pager{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.mn-att .mn-att-pager span{font:700 11px monospace;letter-spacing:.08em;color:#8FA5AF}
+.mn-att .mn-att-pager button:disabled{opacity:.4;cursor:not-allowed}
+.mn-att .mn-att-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:16px}
+.mn-att .mn-att-card{display:grid;justify-items:center;gap:5px;text-align:center;padding:16px;background:#fff;color:#0B1117;break-inside:avoid}
+.mn-att .mn-att-card img{width:180px;height:180px}.mn-att .mn-att-card small{color:#4b5963;font-size:11px}
+.mn-att .mn-att-qr-placeholder{width:180px;height:180px;background:#eee}
+@media(max-width:850px){
+  .mn-att .mn-att-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mn-att .mn-att-scan{grid-template-columns:1fr}
+  .mn-att .mn-att-filters{grid-template-columns:1fr}
+  .mn-att .mn-att-table{min-width:0}
+  .mn-att .mn-att-table thead{display:none}
+  .mn-att .mn-att-table tr{display:block;border-bottom:1px solid rgba(56,213,230,.2);padding:8px 0}
+  .mn-att .mn-att-table td{display:flex;justify-content:space-between;gap:12px;border:0;padding:6px 10px;text-align:right}
+  .mn-att .mn-att-table td::before{content:attr(data-label);font:700 9px monospace;letter-spacing:.1em;color:#8FA5AF;text-align:left}
+  .mn-att .mn-att-table td small{margin:0}
+}
+@media print{
+  .mn-att .mn-judge-header,.mn-att .mn-judge-title,.mn-att .mn-att-toolbar{display:none}
+  .mn-att{background:#fff!important;color:#000}
+  .mn-att .mn-att-cards{gap:8px}
+}
