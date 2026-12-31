@@ -75,26 +75,26 @@ function VioletAssembly() {
     <group ref={orbitA} rotation={[.6,.3,.2]}>
       <mesh rotation={[Math.PI/2,.25,0]}>
         <torusGeometry args={[1.52,.025,12,140]}/>
-        <meshStandardMaterial color="#c5a8ff" metalness:.75 roughness:.22 emissive="#633e9c" emissiveIntensity:.45/>
+        <meshStandardMaterial color="#c5a8ff" metalness={0.75} roughness={0.22} emissive="#633e9c" emissiveIntensity={0.45}/>
       </mesh>
       <mesh position={[1.52,0,0]}>
         <sphereGeometry args={[.105,24,24]}/>
-        <meshStandardMaterial color="#e4d6ff" metalness:.45 roughness:.15 emissive="#a98aff" emissiveIntensity:.5/>
+        <meshStandardMaterial color="#e4d6ff" metalness={0.45} roughness={0.15} emissive="#a98aff" emissiveIntensity={0.5}/>
       </mesh>
     </group>
     <group ref={orbitB} rotation={[1.2,.4,.8]}>
       <mesh rotation={[.7,Math.PI/2,.2]}>
         <torusGeometry args={[2.05,.018,10,140]}/>
-        <meshStandardMaterial color="#8d6bd0" metalness:.7 roughness:.28 emissive="#4d2b86" emissiveIntensity:.35/>
+        <meshStandardMaterial color="#8d6bd0" metalness={0.7} roughness={0.28} emissive="#4d2b86" emissiveIntensity={0.35}/>
       </mesh>
       <mesh position={[0,2.05,0]}>
         <octahedronGeometry args={[.13,0]}/>
-        <meshStandardMaterial color="#d9c7ff" metalness:.5 roughness:.2/>
+        <meshStandardMaterial color="#d9c7ff" metalness={0.5} roughness={0.2}/>
       </mesh>
     </group>
     {shards.map((s,i)=><mesh key={i} position={[Math.cos(s.angle)*s.radius,s.height,Math.sin(s.angle)*s.radius]}>
       <octahedronGeometry args={[s.size,0]}/>
-      <meshStandardMaterial color={i%2?"#a98aff":"#e2d5ff"} metalness:.55 roughness:.2 emissive="#53327f" emissiveIntensity:.22/>
+      <meshStandardMaterial color={i%2?"#a98aff":"#e2d5ff"} metalness={0.55} roughness={0.2} emissive="#53327f" emissiveIntensity={0.22}/>
     </mesh>)}
   </group>;
 }
