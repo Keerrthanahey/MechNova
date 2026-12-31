@@ -57,7 +57,7 @@ export default function RubricsPage() {
       <MobilePageMenu/>
     </header>
 
-    <section className="mn-page-hero mn-rubrics-hero">
+    <section className="mn-page-hero mn-rubrics-hero">\n      <PageExperience/>
       <div className="mn-page-eyebrow"><i/> OFFICIAL EVALUATION FRAMEWORK</div>
       <p className="mn-page-index">ASME VIT CHENNAI STUDENT SECTION · MECHNOVA 2027</p>
       <h1>JUDGING<br/><em>RUBRICS.</em></h1>
