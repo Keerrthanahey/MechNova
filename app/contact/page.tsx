@@ -20,7 +20,7 @@ export default function ContactPage() {
     <div className="mn-page-ticker">MECHNOVA 2027 <span>·</span> CONTACT THE TEAM <span>·</span> PARTNERSHIPS <span>·</span> PARTICIPANT SUPPORT</div>
     <header className="mn-page-nav">
       <Link href="/" className="mn-page-brand"><img src="/mechnova-logo.svg" alt="MechNova — ASME VIT Chennai"/></Link>
-      <nav aria-label="Main navigation"><Link href="/">HOME</Link><Link href="/register">PARTICIPANTS</Link><Link href="/rubrics">JUDGING RUBRICS</Link><Link href="/leaderboard">LEADERBOARD</Link><a href="#coordinators">COORDINATORS</a><a href="#enquiry">ENQUIRY FORM</a></nav>
+      <nav aria-label="Main navigation"><Link href="/">HOME</Link><Link href="/#tracks">TRACKS</Link><Link href="/register">PARTICIPANTS</Link><Link href="/rubrics">JUDGING RUBRICS</Link><Link href="/leaderboard">LEADERBOARD</Link><Link href="/contact">CONTACT</Link></nav>
       <Link className="mn-page-nav-cta" href="/register">REGISTER <ArrowUpRight size={15}/></Link>
       <MobilePageMenu/>
     </header>
