@@ -18,9 +18,11 @@ Official event website for **MechNova – The Engineering Hackathon (New Year Ed
 - Tracks: Machine Design & Mechanisms; Thermal & Energy Systems; Sustainable Energy & Materials; Robotics & Automation; Automobile Innovation.
 
 ## Stack
-- Next.js App Router, React and TypeScript
-- Responsive custom CSS
-- Neon PostgreSQL for participant registration
+- Next.js App Router and React 19 with TypeScript
+- Responsive custom CSS and existing Three.js / React Three Fiber hero scene
+- Neon PostgreSQL for participant, judging, enquiry and leaderboard records
+- Native Next.js route handlers for the current API (no separate FastAPI service to maintain during the event)
+- Signed HS256 session cookies with administrator and judge roles
 - Resend for contact enquiry email delivery
 
 ## Participant registration
@@ -37,6 +39,9 @@ The `/register` page is the sole participant registration channel. Every partici
 - `GET /api/enquiries` – protected enquiry records endpoint for administrator sessions (legacy admin bearer access remains temporarily supported).
 - `GET /api/health` – non-secret integration readiness flags.
 - `GET /api/event` – public event details and official registration URL.
+
+## Backend architecture decision
+Keep Neon PostgreSQL as the system of record. Registration, team grouping, judging scores and publication state are relational, and the existing production database is already connected to Vercel. Do not migrate these records to SQLite or add a second database. Keep the existing Next.js API routes for the event deadline; FastAPI can be introduced later as a separate service if a Python-specific workload justifies the additional deployment and monitoring surface.
 
 ## Private judging access and roles
 - `/judge` accepts either the administrator or judge access key.
