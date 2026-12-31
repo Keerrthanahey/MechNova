@@ -100,7 +100,13 @@ export async function POST(request: NextRequest) {
     if (body.action === "score") {
       const round = Number(body.round);
       if (![0, 1, 2].includes(round)) return NextResponse.json({ error: "Choose a valid judging round." }, { status: 400 });
-      const rubric = RUBRICS[round as 1 | 2];
+      if (round > 0) {
+        const progression = await sql`SELECT shortlist_status FROM mechnova_judging_teams WHERE team_id = ${teamId} LIMIT 1`;
+        if (progression[0]?.shortlist_status !== "Shortlisted") {
+          return NextResponse.json({ error: "Only teams shortlisted after Round 0 may be scored in Rounds 1 and 2." }, { status: 403 });
+        }
+      }
+      const rubric = RUBRICS[round as 0 | 1 | 2];
       const values = body.criteria as Record<string, unknown>;
       if (!values || typeof values !== "object") return NextResponse.json({ error: "Enter marks for every criterion." }, { status: 400 });
       let total = 0;
