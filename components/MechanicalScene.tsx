@@ -66,7 +66,7 @@ function VioletAssembly() {
   return <group ref={root}>
     <mesh ref={core}>
       <icosahedronGeometry args={[.82,2]}/>
-      <meshPhysicalMaterial color="#9b72ed" metalness:.42 roughness:.16 transmission:.18 thickness:.8 clearcoat:1 clearcoatRoughness:.12 emissive="#32165e" emissiveIntensity:.38/>
+      <meshPhysicalMaterial color="#9b72ed" metalness={0.42} roughness={0.16} transmission={0.18} thickness={0.8} clearcoat={1} clearcoatRoughness={0.12} emissive="#32165e" emissiveIntensity={0.38}/>
     </mesh>
     <mesh>
       <icosahedronGeometry args={[.98,1]}/>
