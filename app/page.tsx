@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState, type ReactNode } from "react";
-import dynamic from "next/dynamic";
 import MechNovaFAQ from "@/components/MechNovaFAQ";
 import AnimatedStat from "@/components/AnimatedStat";
 import {
@@ -13,8 +12,6 @@ import {
 import { REGISTRATION_URL } from "@/lib/site";
 import TiltCard from "@/components/TiltCard";
 import ScrollReveal from "@/components/ScrollReveal";
-
-const MechanicalScene = dynamic(() => import("../components/MechanicalScene"), { ssr: false, loading: () => <div className="mn27-mechanical-loading" aria-label="Loading mechanical assembly" /> });
 
 const asmeUrl = "https://asme-vit-chennai-student-chapter.vercel.app/";
 
@@ -121,7 +118,6 @@ export default function Home() {
 
   return <main className="mn27" id="top" data-theme="dark">
     <ScrollReveal />
-    <MechanicalScene />
     <div className="mn27-scroll-gauge" aria-hidden="true"><span style={{ height: `${scrollProgress}%` }} /></div>
     <div className="mn27-coordinate-readout" aria-hidden="true">X: {String(pointerPosition.x).padStart(3, "0")} &nbsp; Y: {String(pointerPosition.y).padStart(3, "0")}</div>
     <a className="mn27-skip" href="#registration">SKIP TO REGISTRATION <ArrowUpRight size={13} /></a>
