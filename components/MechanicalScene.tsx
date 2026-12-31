@@ -5,6 +5,7 @@ import { Float, Grid, Sparkles } from "@react-three/drei";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
+// Procedural rotor assembly keeps the landing scene self-contained. Replace this group with a useGLTF("/models/mechnova-core.glb") asset when the final approved model is ready.
 function EngineAssembly() {
   const root = useRef<THREE.Group>(null);
   const rotor = useRef<THREE.Group>(null);
