@@ -27,9 +27,9 @@ export async function GET() {
     const finalistRows = finalists as unknown as FinalistRow[];
     const result = teamRows.map((team) => {
       const own = scoreRows.filter((score) => score.team_id === team.team_id);
-      const r0 = own.find((score: any) => score.round_no === 0);
-      const r1 = own.find((score: any) => score.round_no === 1);
-      const r2 = own.find((score: any) => score.round_no === 2);
+      const r0 = own.find((score) => score.round_no === 0);
+      const r1 = own.find((score) => score.round_no === 1);
+      const r2 = own.find((score) => score.round_no === 2);
       return {
         teamId: team.team_id, teamName: team.team_name, college: team.college, track: team.track,
         members: team.registered_members, round0: r0 ? Number(r0.total) : null,
@@ -39,7 +39,7 @@ export async function GET() {
         finalist: finalistRows.some((item) => item.team_id === team.team_id)
       };
     });
-    result.sort((a: any, b: any) => b.total - a.total || a.teamName.localeCompare(b.teamName));
+    result.sort((a, b) => b.total - a.total || a.teamName.localeCompare(b.teamName));
     return NextResponse.json({ leaderboard: result }, { headers: { "Cache-Control": "no-store, max-age=0" } });
   } catch (error) {
     console.error("MechNova public leaderboard:", error);
