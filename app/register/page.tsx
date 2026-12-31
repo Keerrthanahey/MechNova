@@ -30,7 +30,7 @@ export default function RegisterPage() {
     <div className="mn-page-ticker">MECHNOVA 2027 <span>·</span> 14-HOUR HYBRID HACKATHON · 9 AM—4 PM BOTH DAYS <span>·</span> 08—09 JANUARY <span>·</span> VIT CHENNAI</div>
     <header className="mn-page-nav">
       <Link href="/" className="mn-page-brand"><img src="/mechnova-logo.svg" alt="MechNova — ASME VIT Chennai" /></Link>
-      <nav><Link href="/">HOME</Link><Link href="/contact">CONTACT</Link><a href="#eligibility">ELIGIBILITY</a><a href="#tracks">TRACKS</a><a href="#format">FORMAT</a><a href="#guidelines">GUIDELINES</a></nav>
+      <nav><Link href="/">HOME</Link><Link href="/contact">CONTACT</Link><Link href="/leaderboard">LEADERBOARD</Link><a href="#eligibility">ELIGIBILITY</a><a href="#tracks">TRACKS</a><a href="#format">FORMAT</a><a href="#guidelines">GUIDELINES</a></nav>
       <Link className="mn-page-nav-cta" href="#apply">REGISTER <ArrowUpRight size={15}/></Link>
       <MobilePageMenu/>
     </header>
