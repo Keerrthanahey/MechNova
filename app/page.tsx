@@ -259,7 +259,7 @@ export default function Home() {
       <div className="mn27-recognition-grid">
         <div>
           <p className="mn27-overline">ENGINEERING DESERVES TO BE SEEN</p>
-          <h2>BUILD IT.<br /><em>SHOW WHAT'S POSSIBLE.</em></h2>
+          <h2>BUILD IT.<br /><em>SHOW WHAT IS POSSIBLE.</em></h2>
           <p>Prize and certificate details will be announced through official MechNova updates once confirmed. We will publish verified information here rather than display unconfirmed amounts.</p>
         </div>
         <div className="mn27-partner-panel">
