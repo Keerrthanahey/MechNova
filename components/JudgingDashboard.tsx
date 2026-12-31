@@ -12,7 +12,8 @@ type ReviewStatus = "Pending" | "Shortlisted" | "Rejected" | "Needs Review";
 type TeamStatus = { team_id:string; is_finalist:boolean; shortlist_status:ReviewStatus; shortlist_note:string|null; is_public:boolean };
 
 export default function JudgingDashboard() {
-  const [token,setToken]=useState("");
+  const [accessKey,setAccessKey]=useState("");
+  const [role,setRole]=useState<"admin"|"judge"|null>(null);
   const [authenticated,setAuthenticated]=useState(false);
   const [teams,setTeams]=useState<Team[]>([]);
   const [scores,setScores]=useState<Score[]>([]);
@@ -29,22 +30,22 @@ export default function JudgingDashboard() {
   const [message,setMessage]=useState("");
   const [error,setError]=useState("");
 
-  const load=useCallback(async (authToken:string)=>{
+  const load=useCallback(async ()=>{
     setBusy(true);setError("");
     try{
-      const response=await fetch("/api/judging",{headers:{Authorization:"Bearer "+authToken},cache:"no-store"});
+      const response=await fetch("/api/judging",{cache:"no-store"});
       const data=await response.json();
-      if(!response.ok)throw new Error(data.error||"Unable to load judging data.");
+      if(!response.ok){if(response.status!==401)throw new Error(data.error||"Unable to load judging data.");setAuthenticated(false);return;}
       setTeams(data.teams||[]);setScores(data.scores||[]);setRubrics(data.rubrics||{});
       const next:Record<string,TeamStatus>={};
       ((data.statuses||[]) as TeamStatus[]).forEach(s=>{next[s.team_id]=s;});
-      setStatuses(next);setAuthenticated(true);setSelected(current=>current||data.teams?.[0]?.team_id||"");
+      setStatuses(next);setAuthenticated(true);setRole(data.role||"admin");setSelected(current=>current||data.teams?.[0]?.team_id||"");
       setMessage("Judging data loaded.");
     }catch(e){setAuthenticated(false);setError(e instanceof Error?e.message:"Unable to connect.");}
     finally{setBusy(false);}
   },[]);
 
-  useEffect(()=>{const saved=sessionStorage.getItem("mn_judge_token");if(saved){setToken(saved);void load(saved);}},[load]);
+  useEffect(()=>{void load();},[load]);
   const currentTeam=teams.find(t=>t.team_id===selected);
   const currentStatus=statuses[selected];
   const currentScore=scores.find(s=>s.team_id===selected&&s.round_no===round);
@@ -63,9 +64,9 @@ export default function JudgingDashboard() {
   async function post(payload:Record<string,unknown>,success:string){
     setBusy(true);setError("");setMessage("");
     try{
-      const response=await fetch("/api/judging",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+token},body:JSON.stringify(payload)});
+      const response=await fetch("/api/judging",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
       const data=await response.json();if(!response.ok)throw new Error(data.error||"Could not save changes.");
-      setMessage(success);await load(token);
+      setMessage(success);await load();
     }catch(e){setError(e instanceof Error?e.message:"Could not save changes.");}
     finally{setBusy(false);}
   }
@@ -75,13 +76,14 @@ export default function JudgingDashboard() {
     for(const c of criteria){const v=marks[c.key];if(v===""||!Number.isFinite(Number(v))) {setError("Enter a mark for every criterion.");return;}criteriaValues[c.key]=Number(v);}
     await post({action:"score",teamId:selected,round,criteria:criteriaValues,feedback,judgeName},"Round "+round+" marks saved.");
   }
-  function logout(){sessionStorage.removeItem("mn_judge_token");setToken("");setAuthenticated(false);setTeams([]);setScores([]);setStatuses({});}
+  async function signIn(){setBusy(true);setError("");try{const response=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accessKey})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to sign in.");setRole(data.role);setAccessKey("");await load();}catch(e){setError(e instanceof Error?e.message:"Unable to sign in.");}finally{setBusy(false);}}
+  async function logout(){try{await fetch("/api/auth/logout",{method:"POST"});}finally{setAuthenticated(false);setRole(null);setTeams([]);setScores([]);setStatuses({});setMessage("");setError("");}}
 
-  if(!authenticated)return <main className="mn-judge-shell"><section className="mn-judge-login"><div className="mn-judge-brand">MN<span>/</span>27 <small>MECHNOVA JUDGING DESK</small></div><LockKeyhole size={30}/><h1>ORGANISER<br/><em>ACCESS.</em></h1><p>Enter the private judging access token to manage PPT shortlisting, round scores and published results.</p><form onSubmit={e=>{e.preventDefault();sessionStorage.setItem("mn_judge_token",token);void load(token);}}><label>ADMIN ACCESS TOKEN</label><input type="password" value={token} onChange={e=>setToken(e.target.value)} required autoComplete="current-password"/><button disabled={busy||!token}>{busy?"VERIFYING...":"OPEN JUDGING DESK"}</button></form>{error&&<p className="mn-judge-error">{error}</p>}</section></main>;
+  if(!authenticated)return <main className="mn-judge-shell"><section className="mn-judge-login"><div className="mn-judge-brand">MN<span>/</span>27 <small>MECHNOVA JUDGING DESK</small></div><LockKeyhole size={30}/><h1>ORGANISER<br/><em>ACCESS.</em></h1><p>Enter the private judging access token to manage PPT shortlisting, round scores and published results.</p><form onSubmit={e=>{e.preventDefault();void signIn();}}><label>ADMIN OR JUDGE ACCESS KEY</label><input type="password" value={accessKey} onChange={e=>setAccessKey(e.target.value)} required autoComplete="current-password"/><button disabled={busy||!accessKey}>{busy?"VERIFYING...":"OPEN JUDGING DESK"}</button></form>{error&&<p className="mn-judge-error">{error}</p>}</section></main>;
 
   const totals=teams.map(team=>({team,r0:scores.find(s=>s.team_id===team.team_id&&s.round_no===0)?.total??null,r1:scores.find(s=>s.team_id===team.team_id&&s.round_no===1)?.total??null,r2:scores.find(s=>s.team_id===team.team_id&&s.round_no===2)?.total??null}));
   return <main className="mn-judge-shell">
-    <header className="mn-judge-header"><Link href="/" className="mn-judge-brand">MN<span>/</span>27 <small>JUDGING & RESULTS</small></Link><div><a href="/leaderboard" target="_blank" rel="noreferrer">PUBLIC LEADERBOARD ↗</a><a href="/rubrics" target="_blank" rel="noreferrer">JUDGING RUBRICS ↗</a><button onClick={()=>void load(token)} disabled={busy}><RefreshCw size={15}/> REFRESH</button><button onClick={logout}><LogOut size={15}/> LOG OUT</button></div></header>
+    <header className="mn-judge-header"><Link href="/" className="mn-judge-brand">MN<span>/</span>27 <small>JUDGING & RESULTS</small></Link><div><a href="/leaderboard" target="_blank" rel="noreferrer">PUBLIC LEADERBOARD ↗</a><a href="/rubrics" target="_blank" rel="noreferrer">JUDGING RUBRICS ↗</a><span className="mn-judge-role">{role==="admin"?"ADMINISTRATOR":"JUDGE"} ACCESS</span><button onClick={()=>void load()} disabled={busy}><RefreshCw size={15}/> REFRESH</button><button onClick={logout}><LogOut size={15}/> LOG OUT</button></div></header>
     <section className="mn-judge-title"><div><span>ASME VIT CHENNAI · PRIVATE CONSOLE</span><h1>SCORING <em>CONTROL.</em></h1><p>Review Round 0 PPTs manually, score the technical rounds and publish approved results.</p></div><div className="mn-judge-kpis"><div><b>{teams.length}</b><span>REGISTERED TEAMS</span></div><div><b>{shortlisted}</b><span>SHORTLISTED</span></div><div><b>{published}</b><span>PUBLISHED</span></div></div></section>
     {message&&<p className="mn-judge-success"><CheckCircle2 size={16}/>{message}</p>}{error&&<p className="mn-judge-error">{error}</p>}
     <section className="mn-judge-workspace">
@@ -89,9 +91,9 @@ export default function JudgingDashboard() {
       <section className="mn-judge-score-panel">
         <div className="mn-judge-subhead"><ClipboardCheck size={16}/> ROUND 0 · PPT EVALUATION <span>20 MARKS</span></div>
         {currentTeam?<><div className="mn-judge-selected"><div><small>SELECTED TEAM</small><h2>{currentTeam.team_name}</h2><p>{currentTeam.college} · {currentTeam.track}</p></div><span>{currentTeam.registered_members} MEMBERS</span></div>
-          <label className="mn-judge-field">PPT REVIEW STATUS<select value={currentStatus?.shortlist_status||"Pending"} onChange={e=>void post({action:"shortlist",teamId:selected,status:e.target.value,note:reviewNote},"Round 0 status updated.")}><option>Pending</option><option>Shortlisted</option><option>Rejected</option><option>Needs Review</option></select></label>
-          <label className="mn-judge-field">PRIVATE REVIEW NOTE<textarea value={reviewNote} onChange={e=>setReviewNote(e.target.value)} rows={3} placeholder="Internal notes for the organising team"/></label>
-          <button className="mn-judge-save" disabled={busy} onClick={()=>void post({action:"shortlist",teamId:selected,status:currentStatus?.shortlist_status||"Pending",note:reviewNote},"Round 0 review saved.")}><Save size={17}/> SAVE ROUND 0 REVIEW</button>
+          <label className="mn-judge-field">PPT REVIEW STATUS<select disabled={role!=="admin"} value={currentStatus?.shortlist_status||"Pending"} onChange={e=>void post({action:"shortlist",teamId:selected,status:e.target.value,note:reviewNote},"Round 0 status updated.")}><option>Pending</option><option>Shortlisted</option><option>Rejected</option><option>Needs Review</option></select></label>
+          <label className="mn-judge-field">PRIVATE REVIEW NOTE<textarea disabled={role!=="admin"} value={reviewNote} onChange={e=>setReviewNote(e.target.value)} rows={3} placeholder="Internal notes for the organising team"/></label>
+          <button className="mn-judge-save" disabled={busy||role!=="admin"} onClick={()=>void post({action:"shortlist",teamId:selected,status:currentStatus?.shortlist_status||"Pending",note:reviewNote},"Round 0 review saved.")}><Save size={17}/> SAVE ROUND 0 REVIEW</button>
           <p className="mn-judge-note">Evaluate the submitted PPT out of 20, then record whether the team is shortlisted to proceed. PPT submissions remain on Unstop.</p>
         </>:<p className="mn-judge-empty">No registered teams are in the database yet. Import the Unstop registration export after downloading it.</p>}
         <div className="mn-judge-divider"/>
@@ -104,6 +106,6 @@ export default function JudgingDashboard() {
         </>:null}
       </section>
     </section>
-    <section className="mn-judge-table-section"><div className="mn-judge-subhead"><Trophy size={17}/> SCORE & PUBLICATION OVERVIEW <span>ADMIN ONLY</span></div><div className="mn-judge-table-scroll"><table><thead><tr><th>TEAM</th><th>ROUND 0 /20</th><th>ROUND 1 /30</th><th>ROUND 2 /50</th><th>TOTAL /100</th><th>PUBLIC</th></tr></thead><tbody>{totals.map(row=><tr key={row.team.team_id}><td>{row.team.team_name}<small>{row.team.college}</small></td><td>{row.r0===null?"—":Number(row.r0).toFixed(1)}</td><td>{row.r1===null?"—":Number(row.r1).toFixed(1)}</td><td>{row.r2===null?"—":Number(row.r2).toFixed(1)}</td><td>{row.r0===null&&row.r1===null&&row.r2===null?"—":((Number(row.r0)||0)+(Number(row.r1)||0)+(Number(row.r2)||0)).toFixed(1)}</td><td><button className={statuses[row.team.team_id]?.is_public?"mn-finalist-on":"mn-finalist-off"} disabled={busy} onClick={()=>void post({action:"publish",teamId:row.team.team_id,isPublic:!statuses[row.team.team_id]?.is_public},row.team.team_name+(!statuses[row.team.team_id]?.is_public?" published.":" hidden from public leaderboard."))}>{statuses[row.team.team_id]?.is_public?<><Eye size={12}/> LIVE</>:<><EyeOff size={12}/> HIDDEN</>}</button></td></tr>)}</tbody></table></div></section>
+    <section className="mn-judge-table-section"><div className="mn-judge-subhead"><Trophy size={17}/> SCORE & PUBLICATION OVERVIEW <span>ADMIN ONLY</span></div><div className="mn-judge-table-scroll"><table><thead><tr><th>TEAM</th><th>ROUND 0 /20</th><th>ROUND 1 /30</th><th>ROUND 2 /50</th><th>TOTAL /100</th><th>PUBLIC</th></tr></thead><tbody>{totals.map(row=><tr key={row.team.team_id}><td>{row.team.team_name}<small>{row.team.college}</small></td><td>{row.r0===null?"—":Number(row.r0).toFixed(1)}</td><td>{row.r1===null?"—":Number(row.r1).toFixed(1)}</td><td>{row.r2===null?"—":Number(row.r2).toFixed(1)}</td><td>{row.r0===null&&row.r1===null&&row.r2===null?"—":((Number(row.r0)||0)+(Number(row.r1)||0)+(Number(row.r2)||0)).toFixed(1)}</td><td><button className={statuses[row.team.team_id]?.is_public?"mn-finalist-on":"mn-finalist-off"} disabled={busy||role!=="admin"} onClick={()=>void post({action:"publish",teamId:row.team.team_id,isPublic:!statuses[row.team.team_id]?.is_public},row.team.team_name+(!statuses[row.team.team_id]?.is_public?" published.":" hidden from public leaderboard."))}>{statuses[row.team.team_id]?.is_public?<><Eye size={12}/> LIVE</>:<><EyeOff size={12}/> HIDDEN</>}</button></td></tr>)}</tbody></table></div></section>
   </main>;
 }
