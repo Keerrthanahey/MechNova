@@ -29,7 +29,7 @@ export async function GET() {
     readiness: {
       participantRegistration: databaseConnected,
       enquiryStorage: databaseConnected,
-      privateAdminAccess: Boolean(process.env.MECHNOVA_ADMIN_TOKEN),
+      privateAdminAccess: Boolean(process.env.MECHNOVA_ADMIN_TOKEN && process.env.MECHNOVA_JWT_SECRET),\n      judgeRoleConfigured: Boolean(process.env.MECHNOVA_JUDGE_TOKEN),
       enquiryEmailNotifications: emailNotificationsConfigured
     }
   }, { headers: { "Cache-Control": "no-store" } });
