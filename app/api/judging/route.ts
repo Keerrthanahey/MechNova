@@ -62,7 +62,7 @@ function authorised(request: NextRequest) {
   return a.length === b.length && timingSafeEqual(a, b);
 }
 
-function teamSql(sql: any) {
+function teamSql(sql: ReturnType<typeof neon>) {
   return sql`SELECT
     md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) AS team_id,
     COALESCE(NULLIF(TRIM(team_name), ''), full_name) AS team_name,
