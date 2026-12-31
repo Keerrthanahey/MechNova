@@ -59,7 +59,7 @@ export default function ContactPage() {
       { question: "Where do I register as a participant?", answer: "Use the Participant Registration page. Each person submits their own entry, including every member of a team." },
       { question: "Who should I contact about Round 0 or checkpoints?", answer: "Send your question through the enquiry form above. Include your team name and the email used for registration where relevant." },
       { question: "How can an organisation support MechNova?", answer: "We welcome enquiries about sponsorship, technical resources, mentoring, judging and other forms of collaboration." },
-      { question: "Can I speak directly with a coordinator?", answer: "Yes. The student coordinators' phone numbers are listed in the Organising Team section above." },
+      { question: "Can I speak directly with a coordinator?", answer: "Yes. The student coordinators&apos; phone numbers are listed in the Organising Team section above." },
       { question: "When will I receive a response?", answer: "The organising team will review your enquiry and respond using the contact details you provide." }
     ]} />
     <footer className="mn-page-footer"><img className="mn-footer-event-logo" src="/mechnova-logo.svg" alt="MechNova event logo" /><Link href="/"><ArrowLeft size={14}/> BACK TO MECHNOVA</Link><span>ASME VIT CHENNAI STUDENT SECTION · 2027</span><Link href="/register">PARTICIPANT REGISTRATION <ArrowUpRight size={14}/></Link></footer>
