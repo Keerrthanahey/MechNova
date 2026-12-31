@@ -192,7 +192,7 @@ export default function Home() {
           <article><span className="mn27-roadmap-index">01</span><div><small>08 JAN · DAY 1</small><h3>Present the idea</h3><p>Begin with Round 0. Submit a PPT explaining your chosen problem, concept and proposed engineering direction.</p><b>ROUND 0 · 20 MARKS</b></div></article>
           <article><span className="mn27-roadmap-index">02</span><div><small>08 JAN · END OF DAY 1</small><h3>Develop and submit</h3><p>Work on CAD, simulation, calculations or software implementation and submit your Round 1 technical work.</p><b>ROUND 1 · 30 MARKS</b></div></article>
           <article><span className="mn27-roadmap-index">03</span><div><small>09 JAN · DAY 2 · KAMARAJ AUDITORIUM</small><h3>Show the outcome</h3><p>Present a hardware model and its demonstration, or a technically grounded business model when hardware is not feasible.</p><b>ROUND 2 · 50 MARKS</b></div></article>
-          <article><span className="mn27-roadmap-index">04</span><div><small>09 JAN · FINAL REVIEW</small><h3>Present to the jury</h3><p>Explain your engineering decisions, demonstrate the work or business case, and respond to the judges' questions.</p><b>FINAL EVALUATION · 100 MARKS TOTAL</b></div></article>
+          <article><span className="mn27-roadmap-index">04</span><div><small>09 JAN · FINAL REVIEW</small><h3>Present to the jury</h3><p>Explain your engineering decisions, demonstrate the work or business case, and respond to the judges&apos; questions.</p><b>FINAL EVALUATION · 100 MARKS TOTAL</b></div></article>
         </div>
       </div>
     </section>
