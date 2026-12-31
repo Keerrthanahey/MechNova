@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { neon } from "@neondatabase/serverless";
-import { hasRole, isSameOriginMutation } from "@/lib/mechnova-auth";
+import { getSessionRole, hasRole, isSameOriginMutation } from "@/lib/mechnova-auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -53,7 +53,7 @@ export async function GET(request: NextRequest) {
       sql`SELECT team_id, is_finalist, finalist_note, shortlist_status, shortlist_note, is_public
         FROM mechnova_judging_teams`
     ]);
-    return NextResponse.json({ teams, scores, statuses, rubrics: RUBRICS }, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json({ teams, scores, statuses, rubrics: RUBRICS, role: getSessionRole(request) || "admin" }, { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("MechNova judging GET:", error);
     return NextResponse.json({ error: "Could not load judging data. Check the judging migration and database configuration." }, { status: 503 });
