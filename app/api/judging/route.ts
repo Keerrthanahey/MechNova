@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { neon } from "@neondatabase/serverless";
-import { timingSafeEqual } from "node:crypto";
+import { hasRole, isSameOriginMutation } from "@/lib/mechnova-auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -45,7 +45,7 @@ function authorised(request: NextRequest) {
 }
 
 export async function GET(request: NextRequest) {
-  if (!authorised(request)) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
+  if (!hasRole(request, "judge")) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
   try {
     const sql = database();
     const [teams, scores, statuses] = await Promise.all([
@@ -84,7 +84,7 @@ export async function POST(request: NextRequest) {
     ) grouped WHERE team_id = ${teamId} LIMIT 1`;
     if (!valid.length) return NextResponse.json({ error: "Team not found in registrations." }, { status: 404 });
 
-    if (body.action === "shortlist") {
+    if (body.action === "shortlist") {\n      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to change shortlist decisions." }, { status: 403 });
       const allowed = ["Pending", "Shortlisted", "Rejected", "Needs Review"];
       if (typeof body.status !== "string" || !allowed.includes(body.status)) {
         return NextResponse.json({ error: "Choose a valid Round 0 review status." }, { status: 400 });
@@ -128,7 +128,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: true, total });
     }
 
-    if (body.action === "publish") {
+    if (body.action === "publish") {\n      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to publish results." }, { status: 403 });
       if (typeof body.isPublic !== "boolean") return NextResponse.json({ error: "Invalid publication setting." }, { status: 400 });
       await sql`INSERT INTO mechnova_judging_teams (team_id, is_public)
         VALUES (${teamId}, ${body.isPublic})
@@ -136,7 +136,7 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: true, isPublic: body.isPublic });
     }
 
-    if (body.action === "finalist") {
+    if (body.action === "finalist") {\n      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to change finalist status." }, { status: 403 });
       if (typeof body.isFinalist !== "boolean") return NextResponse.json({ error: "Invalid finalist selection." }, { status: 400 });
       const note = typeof body.note === "string" ? body.note.slice(0, 500) : "";
       await sql`INSERT INTO mechnova_judging_teams (team_id, is_finalist, finalist_note)
