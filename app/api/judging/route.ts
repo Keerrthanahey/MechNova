@@ -6,6 +6,12 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 const RUBRICS = {
+  0: [
+    { key: "problem", label: "Problem identification and understanding", max: 5 },
+    { key: "originality", label: "Originality and innovation", max: 5 },
+    { key: "concept", label: "Proposed solution and technical concept", max: 5 },
+    { key: "presentation", label: "Clarity of idea and PPT presentation", max: 5 }
+  ],
   1: [
     { key: "implementation", label: "Simulation / software implementation", max: 10 },
     { key: "accuracy", label: "Engineering analysis & technical accuracy", max: 8 },
@@ -52,7 +58,7 @@ export async function GET(request: NextRequest) {
           COALESCE(NULLIF(TRIM(team_name), ''), full_name), college, track
         ORDER BY team_name ASC`,
       sql`SELECT team_id, round_no, criteria, total, feedback, judge_name, updated_at
-        FROM mechnova_judging_scores WHERE round_no IN (1, 2) ORDER BY round_no`,
+        FROM mechnova_judging_scores WHERE round_no IN (0, 1, 2) ORDER BY round_no`,
       sql`SELECT team_id, is_finalist, finalist_note, shortlist_status, shortlist_note, is_public
         FROM mechnova_judging_teams`
     ]);
@@ -93,7 +99,7 @@ export async function POST(request: NextRequest) {
 
     if (body.action === "score") {
       const round = Number(body.round);
-      if (![1, 2].includes(round)) return NextResponse.json({ error: "Only Rounds 1 and 2 are scored." }, { status: 400 });
+      if (![0, 1, 2].includes(round)) return NextResponse.json({ error: "Choose a valid judging round." }, { status: 400 });
       const rubric = RUBRICS[round as 1 | 2];
       const values = body.criteria as Record<string, unknown>;
       if (!values || typeof values !== "object") return NextResponse.json({ error: "Enter marks for every criterion." }, { status: 400 });
