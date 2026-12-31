@@ -58,6 +58,7 @@ function Countdown() {
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [pointerPosition, setPointerPosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
     let frame = 0;
@@ -79,6 +80,30 @@ export default function Home() {
   }, []);
   const [selectedTrack, setSelectedTrack] = useState<string | null>(null);
 
+  useEffect(() => {
+    let frame = 0;
+    const onPointerMove = (event: PointerEvent) => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        setPointerPosition({ x: Math.round(event.clientX), y: Math.round(event.clientY) });
+      });
+    };
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", onPointerMove);
+    };
+  }, []);
+
+  useEffect(() => {
+    const nodes = document.querySelectorAll(".mn27-roadmap-line article");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle("is-visible", entry.isIntersecting));
+    }, { threshold: 0.35 });
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
+
   const nav = <>
     <a href="#about" onClick={() => setMenuOpen(false)}>ABOUT</a>
     <a href="#build" onClick={() => setMenuOpen(false)}>THE BUILD</a>
@@ -95,6 +120,7 @@ export default function Home() {
   return <main className="mn27" id="top" data-theme="dark">
     <MechanicalScene />
     <div className="mn27-scroll-gauge" aria-hidden="true"><span style={{ height: `${scrollProgress}%` }} /></div>
+    <div className="mn27-coordinate-readout" aria-hidden="true">X: {String(pointerPosition.x).padStart(3, "0")} &nbsp; Y: {String(pointerPosition.y).padStart(3, "0")}</div>
     <a className="mn27-skip" href="#registration">SKIP TO REGISTRATION <ArrowUpRight size={13} /></a>
     <div className="mn27-ticker">
       <div>08—09 JAN 2027 · VIT CHENNAI <b>·</b> ENGINEERING HACKATHON <b>·</b> FIVE TECHNICAL TRACKS <b>·</b> OPEN TO ALL COLLEGES <b>·</b> PARTNER ENQUIRIES OPEN <b>·</b> 08—09 JAN 2027 <b>·</b> ENGINEERING HACKATHON <b>·</b> FIVE TECHNICAL TRACKS <b>·</b> OPEN TO ALL COLLEGES <b>·</b></div>
@@ -106,6 +132,7 @@ export default function Home() {
       </a>
       <nav className="mn27-navlinks">{nav}</nav>
       <div className="mn27-navactions">
+        <span className="mn27-system-status"><i /> SYSTEM: ONLINE</span>
         <a className="mn27-chapter" href={asmeUrl} target="_blank" rel="noreferrer">ASME CHAPTER <ExternalLink size={12} /></a>
         <RegistrationLink className="mn27-register">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink>
       </div>
