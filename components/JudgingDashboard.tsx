@@ -47,7 +47,7 @@ export default function JudgingDashboard() {
 
   const currentTeam=teams.find(t=>t.team_id===selected);
   const currentScore=scores.find(s=>s.team_id===selected&&s.round_no===round);
-  const criteria=rubrics[String(round)]||[];
+  const criteria=useMemo(()=>rubrics[String(round)]||[],[rubrics,round]);
   const filtered=useMemo(()=>teams.filter(t=>(t.team_name+" "+t.college+" "+t.track).toLowerCase().includes(query.toLowerCase())),[teams,query]);
 
   useEffect(()=>{
