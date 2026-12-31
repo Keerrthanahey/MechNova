@@ -1,5 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
 
 export type MechNovaRole = "admin" | "judge";
 const COOKIE_NAME = "mn_session";
