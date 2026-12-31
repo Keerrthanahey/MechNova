@@ -72,19 +72,11 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Select a valid team." }, { status: 400 });
     }
     const teamId = body.teamId.trim();
-    const known = await sql`SELECT 1 FROM mechnova_registrations
-      GROUP BY COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text),
-        COALESCE(NULLIF(TRIM(team_name), ''), full_name), college, track
-      HAVING md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || MIN(id)::text) || '|' || LOWER(TRIM(college))) = ${teamId}
-      LIMIT 1`;
-    // Team IDs are deterministic hashes generated from the registration grouping.
-    if (!known.length) {
-      const valid = await sql`SELECT 1 FROM (
-        SELECT md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) AS team_id
-        FROM mechnova_registrations
-      ) grouped WHERE team_id = ${teamId} LIMIT 1`;
-      if (!valid.length) return NextResponse.json({ error: "Team not found in registrations." }, { status: 404 });
-    }
+    const valid = await sql`SELECT 1 FROM (
+      SELECT DISTINCT md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) AS team_id
+      FROM mechnova_registrations
+    ) grouped WHERE team_id = ${teamId} LIMIT 1`;
+    if (!valid.length) return NextResponse.json({ error: "Team not found in registrations." }, { status: 404 });
 
     if (body.action === "shortlist") {
       const allowed = ["Pending", "Shortlisted", "Rejected", "Needs Review"];
