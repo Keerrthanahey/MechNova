@@ -4,6 +4,10 @@ import { neon } from "@neondatabase/serverless";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
+type RegistrationTeam = { team_id: string; team_name: string; college: string; track: string; registered_members: number };
+type ScoreRow = { team_id: string; round_no: number; total: number | string };
+type FinalistRow = { team_id: string; is_finalist: boolean };
+
 export async function GET() {
   if (!process.env.DATABASE_URL) return NextResponse.json({ error: "Leaderboard is not available yet." }, { status: 503 });
   try {
@@ -18,8 +22,11 @@ export async function GET() {
       sql`SELECT team_id, round_no, total, updated_at FROM mechnova_judging_scores`,
       sql`SELECT team_id, is_finalist FROM mechnova_judging_teams WHERE is_finalist=TRUE`
     ]);
-    const result = teams.map((team: any) => {
-      const own = scores.filter((score: any) => score.team_id === team.team_id);
+    const teamRows = teams as unknown as RegistrationTeam[];
+    const scoreRows = scores as unknown as ScoreRow[];
+    const finalistRows = finalists as unknown as FinalistRow[];
+    const result = teamRows.map((team) => {
+      const own = scoreRows.filter((score) => score.team_id === team.team_id);
       const r0 = own.find((score: any) => score.round_no === 0);
       const r1 = own.find((score: any) => score.round_no === 1);
       const r2 = own.find((score: any) => score.round_no === 2);
@@ -27,9 +34,9 @@ export async function GET() {
         teamId: team.team_id, teamName: team.team_name, college: team.college, track: team.track,
         members: team.registered_members, round0: r0 ? Number(r0.total) : null,
         round1: r1 ? Number(r1.total) : null, round2: r2 ? Number(r2.total) : null,
-        total: own.reduce((sum: number, score: any) => sum + Number(score.total), 0),
+        total: own.reduce((sum, score) => sum + Number(score.total), 0),
         roundsCompleted: own.length,
-        finalist: finalists.some((item: any) => item.team_id === team.team_id)
+        finalist: finalistRows.some((item) => item.team_id === team.team_id)
       };
     });
     result.sort((a: any, b: any) => b.total - a.total || a.teamName.localeCompare(b.teamName));
