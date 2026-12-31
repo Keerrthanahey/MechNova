@@ -176,7 +176,7 @@ export default function Home() {
 
     <section className="mn27-register-panel" id="registration">
       <div className="mn27-wrap mn27-register-layout">
-        <div><div className="mn27-section-tag"><span>04</span> PARTICIPATION <i /></div><p className="mn27-overline">YOUR IDEA HAS A PLACE HERE</p><h2>READY TO<br /><em>GET TO WORK?</em></h2><p>Complete your participant entry through the registration page. Each team member submits their own details.</p><RegistrationLink className="mn27-btn mn27-btn-dark">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink></div>
+        <div><div className="mn27-section-tag"><span>04</span> PARTICIPATION <i /></div><p className="mn27-overline">YOUR IDEA HAS A PLACE HERE</p><h2>READY TO<br /><em>GET TO WORK?</em></h2><p>Register your team on Unstop using the button below. Each team member is registered on the Unstop listing.</p><RegistrationLink className="mn27-btn mn27-btn-dark">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink></div>
         <div className="mn27-register-card"><div className="mn27-register-card-head"><Users /><span>BEFORE YOU SUBMIT</span></div><h3>One entry per participant.</h3><p>Team members should use the same team name and team size so the organising team can match their registrations.</p><div className="mn27-register-state"><i className="is-live" />NO REGISTRATION FEE</div><div className="mn27-register-foot"><Activity size={15} /><span><b>NEED HELP?</b><small>CONTACT THE ORGANISING TEAM</small></span></div></div>
       </div>
     </section>

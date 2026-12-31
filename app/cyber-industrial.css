@@ -1,23 +1,22 @@
 /* MechNova cyber-industrial system — shared by every App Router page */
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap');
 
 :root {
-  --mn-obsidian: #07090e;
+  --mn-obsidian: #050508;
   --mn-panel: #0b1119;
   --mn-panel-2: #0e1721;
   --mn-cyan: #00f0ff;
-  --mn-orange: #ff5500;
+  --mn-orange: #ccff00;
   --mn-line: rgba(0,240,255,.18);
   --mn-text: #e8f3f7;
-  --mn-muted: #91a4ae;
-  --mn-display: 'Barlow Condensed', 'Rajdhani', sans-serif;
-  --mn-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --mn-muted: #8e95a5;
+  --mn-display: 'Space Grotesk', 'Space Grotesk', sans-serif;
+  --mn-mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 html { background: var(--mn-obsidian); scroll-behavior: auto; }
 body {
   background: var(--mn-obsidian) !important;
   color: var(--mn-text);
-  font-family: 'Rajdhani', sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   overflow-x: clip;
 }
 body::before {
@@ -100,7 +99,7 @@ body::after {
 
 /* Hero composition and telemetry. */
 .mn27-hero, .mn-page-hero {
-  background: radial-gradient(ellipse at 72% 48%,rgba(0,240,255,.09),transparent 42%),linear-gradient(180deg,#07090e 0%,#080d14 100%) !important;
+  background: radial-gradient(ellipse at 72% 48%,rgba(0,240,255,.09),transparent 42%),linear-gradient(180deg,#050508 0%,#080d14 100%) !important;
   border-bottom: 1px solid rgba(0,240,255,.16);
 }
 .mn27-hero-grid { opacity: .38; }
@@ -302,15 +301,15 @@ body::after {
   background:linear-gradient(180deg,rgba(9,15,23,.98),rgba(7,10,16,.98));
   border-top:1px solid rgba(0,240,255,.16);
   border-bottom:1px solid rgba(0,240,255,.16);
-  color:#eaf4f7;
+  color:#f4f4f6;
 }
 .mn-unified-faq-label{
   display:flex;align-items:center;gap:12px;
   color:#00f0ff;font:600 10px/1.5 'JetBrains Mono',monospace;
   letter-spacing:.1em;text-transform:uppercase;
 }
-.mn-unified-faq-label>span{color:#ff6b24}
-.mn-unified-faq-label>i{display:block;width:clamp(28px,5vw,60px);height:1px;background:linear-gradient(90deg,#00f0ff,#ff5500)}
+.mn-unified-faq-label>span{color:#ccff00}
+.mn-unified-faq-label>i{display:block;width:clamp(28px,5vw,60px);height:1px;background:linear-gradient(90deg,#00f0ff,#ccff00)}
 .mn-unified-faq-heading{
   display:flex;align-items:flex-end;justify-content:space-between;gap:36px;
   margin:42px 0 34px;
@@ -325,10 +324,10 @@ body::after {
   font:800 clamp(38px,5.2vw,68px)/.98 'Orbitron',sans-serif;
   letter-spacing:-.04em;text-wrap:balance;
 }
-.mn-unified-faq-heading h2 em{font-style:normal;color:#ff6b24!important}
+.mn-unified-faq-heading h2 em{font-style:normal;color:#ccff00!important}
 .mn-unified-faq-intro{
   max-width:360px;margin:0 0 5px;color:#a9bac3;
-  font:400 16px/1.65 'Rajdhani',sans-serif;
+  font:400 16px/1.65 'Space Grotesk',sans-serif;
 }
 .mn-unified-faq-list{
   width:100%;border:1px solid rgba(0,240,255,.2);
@@ -348,14 +347,14 @@ body::after {
 .mn-unified-faq-item summary>b{
   color:#e6f1f5;font:600 13px/1.5 'JetBrains Mono',monospace;letter-spacing:.005em;
 }
-.mn-unified-faq-item summary>svg{color:#ff6b24;transition:transform .22s ease}
+.mn-unified-faq-item summary>svg{color:#ccff00;transition:transform .22s ease}
 .mn-unified-faq-item[open] summary>svg{transform:rotate(180deg)}
 .mn-unified-faq-item[open]{background:rgba(0,240,255,.025)!important}
 .mn-unified-faq-answer{padding:0 58px 20px 84px}
 .mn-unified-faq-answer p{
   max-width:760px;margin:0;padding:2px 0 0 16px;
   border-left:1px solid rgba(0,240,255,.38);
-  color:#aebfc7;font:400 15px/1.7 'Rajdhani',sans-serif;
+  color:#aebfc7;font:400 15px/1.7 'Space Grotesk',sans-serif;
 }
 .mn-unified-faq-item summary:focus-visible{
   outline:2px solid #00f0ff;outline-offset:-3px;
@@ -377,11 +376,11 @@ body::after {
 
 /* MechNova unified visual system — restrained motion, no empty panels. */
 :root{
-  --mn-bg:#080b10;
+  --mn-bg:#050508;
   --mn-panel:#0d141c;
-  --mn-panel-soft:#101a24;
+  --mn-panel-soft:#0c1018;
   --mn-cyan:#12d9e8;
-  --mn-orange:#ff6a2a;
+  --mn-orange:#ccff00;
   --mn-ink:#edf4f6;
   --mn-muted:#9aaab3;
   --mn-border:rgba(111,190,202,.18);
@@ -400,15 +399,15 @@ body::after{opacity:.035;animation:none}
  content:none!important;display:none!important;background:none!important;
 }
 .mn27 :is(h1,h2,h3,h4),.mn-page :is(h1,h2,h3,h4){
- font-family:'Barlow Condensed','Rajdhani',sans-serif!important;
+ font-family:'Space Grotesk','Space Grotesk',sans-serif!important;
  font-weight:800!important;letter-spacing:-.025em!important;text-shadow:none!important;
 }
 .mn27 :is(p,li),.mn-page :is(p,li){
- font-family:'Rajdhani',sans-serif!important;font-size:clamp(15px,1.1vw,17px)!important;line-height:1.65!important;
+ font-family:'Space Grotesk',sans-serif!important;font-size:clamp(15px,1.1vw,17px)!important;line-height:1.65!important;
 }
 .mn27 :is(.mn27-kicker,.mn27-hero-label,.mn27-section-tag,.mn27-countdown span,.mn27-navlinks,.mn27-ticker),
 .mn-page :is(.mn-page-ticker,.mn-page-eyebrow,.mn-page-index,.mn-page-section-label,.mn-page-hero-meta,.mn-page-nav nav,.mn-page-footer){
- font-family:'IBM Plex Mono',monospace!important;
+ font-family:'JetBrains Mono',monospace!important;
 }
 .mn27-nav,.mn-page-nav{
  position:sticky!important;top:0!important;z-index:100!important;
@@ -532,7 +531,7 @@ body::after{opacity:.035;animation:none}
 /* Motion and layout refinement — consistent surfaces, purposeful interaction. */
 html{scroll-behavior:auto!important;scroll-padding-top:104px}
 .mn27,.mn-page,.mn27 :is(.mn27-about,.mn27-build,.mn27-proof,.mn27-tracks,.mn27-register-panel,.mn27-contact),.mn-page-section,.mn-unified-faq{
- background:#080b10!important;background-image:none!important;
+ background:#050508!important;background-image:none!important;
 }
 .mn27 :is(.mn27-about,.mn27-build,.mn27-proof,.mn27-tracks,.mn27-register-panel,.mn27-contact)::after,
 .mn-page-section::after,.mn-unified-faq::after{content:none!important;display:none!important}
@@ -556,7 +555,7 @@ html{scroll-behavior:auto!important;scroll-padding-top:104px}
 .mn27-hero-visual{min-height:460px}
 .mn27-hero-visual canvas{display:block}
 .mn27-hero-model{min-width:0}
-.mn27-hero{background:#080b10!important}
+.mn27-hero{background:#050508!important}
 .mn27-nav,.mn-page-nav{
  background:rgba(8,11,16,.68)!important;
  -webkit-backdrop-filter:blur(12px) saturate(140%)!important;
@@ -593,7 +592,7 @@ html{scroll-behavior:auto!important;scroll-padding-top:104px}
 .mn-page-visual-layer canvas,.mn-page-particle-field{background:transparent!important}
 .mn-page-cursor-dot{width:6px!important;height:6px!important;filter:drop-shadow(0 0 5px rgba(255,106,42,.65))}
 .mn-page-cursor-ring{width:32px!important;height:32px!important;border-color:rgba(18,217,232,.8)!important;box-shadow:0 0 14px rgba(18,217,232,.08)!important}
-.mn-page-cursor-ring.is-hover{width:44px!important;height:44px!important;border-color:#ff6a2a!important;box-shadow:0 0 18px rgba(255,106,42,.14)!important}
+.mn-page-cursor-ring.is-hover{width:44px!important;height:44px!important;border-color:#ccff00!important;box-shadow:0 0 18px rgba(255,106,42,.14)!important}
 .mn-page-cursor-ring.is-press{width:24px!important;height:24px!important}
 .mn-page-scroll-progress{background:#12d9e8!important}
 .mn27-brand img,.mn-page-brand img{filter:none!important}
