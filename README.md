@@ -26,12 +26,12 @@ Official event website for **MechNova – The Engineering Hackathon (New Year Ed
 - Resend for contact enquiry email delivery
 
 ## Participant registration
-The `/register` page is the sole participant registration channel. Every participant, including every team member, must submit an individual MechNova website form.
+The `/register` page accepts individual website registrations. Existing Unstop registrations are separate and are not automatically synchronized into Neon. Do not ask participants who have already registered on Unstop to register again; import the organiser's Unstop export before judging.
 
 
 - `POST /api/register` validates and stores registrations in Neon PostgreSQL.
 - `GET /api/registrations` returns the latest 500 entries to administrator sessions (legacy admin bearer access remains temporarily supported).
-- A repeat submission from the same email updates that participant's record instead of creating duplicates.
+- A repeat website submission from the same email updates that participant's record instead of creating duplicates. The current Neon registration table is empty until the Unstop export is imported.
 
 ## Contact and backend
 - `/contact` – coordinator details and enquiry form for participant support, sponsorship, industry partnerships, mentoring, judging and in-kind support.
