@@ -1,11 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { neon } from "@neondatabase/serverless";\nimport { hasRole } from "@/lib/mechnova-auth";
+import { neon } from "@neondatabase/serverless";
+import { hasRole } from "@/lib/mechnova-auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 export async function GET(request:NextRequest) {
-  if(!hasRole(request,"admin")) return NextResponse.json({error:"Unauthorised"},{status:401});\n  if(!process.env.DATABASE_URL) return NextResponse.json({error:"Database is not configured"},{status:503});
+  if(!hasRole(request,"admin")) return NextResponse.json({error:"Unauthorised"},{status:401});
+  if(!process.env.DATABASE_URL) return NextResponse.json({error:"Database is not configured"},{status:503});
   try {
     const sql=neon(process.env.DATABASE_URL);
     const rows=await sql`SELECT id,name,email,organisation,phone,enquiry_type,message,created_at FROM mechnova_enquiries ORDER BY created_at DESC LIMIT 500`;
