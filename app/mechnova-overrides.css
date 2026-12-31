@@ -686,3 +686,15 @@ body::after{opacity:.012!important}
 .mn-board-empty{border-color:var(--mn-border)!important}
 @media(max-width:760px){.mn27-hero{padding-top:42px!important}.mn27-hero-visual{min-height:290px!important}.mn-page-hero{padding-top:92px!important}.mn-page-footer{gap:12px!important}}
 @media(prefers-reduced-motion:reduce){body::before,body::after{animation:none!important}.mn27 *, .mn-page *, .mn-board-shell *, .mn-judge-shell *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* Subtle engineering-spectrum separators: visual continuity without heavy section bands. */
+.mn27>section:not(:last-child),.mn-page>section:not(:last-child){position:relative}
+.mn27>section:not(:last-child)::after,.mn-page>section:not(:last-child)::after{
+ content:"";position:absolute;z-index:3;left:7%;right:7%;bottom:0;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(0,217,245,.48) 32%,rgba(170,187,196,.34) 58%,rgba(255,106,42,.38) 78%,transparent);
+ opacity:.58;pointer-events:none;
+}
+@media(max-width:640px){
+ .mn27>section:not(:last-child)::after,.mn-page>section:not(:last-child)::after{left:5%;right:5%;opacity:.38}
+}
