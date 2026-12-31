@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import MobilePageMenu from "@/components/MobilePageMenu";
+import PageExperience from "@/components/PageExperience";
 
 export const metadata = {
   title: "Judging Rubrics | MechNova 2027",
@@ -50,7 +51,7 @@ export default function RubricsPage() {
     <header className="mn-page-nav">
       <Link href="/" className="mn-page-brand"><img src="/mechnova-logo.svg" alt="MechNova — ASME VIT Chennai" /></Link>
       <nav aria-label="Main navigation">
-        <Link href="/">HOME</Link><Link href="/register">PARTICIPANTS</Link><Link href="/leaderboard">LEADERBOARD</Link><Link href="/contact">CONTACT</Link>
+        <Link href="/">HOME</Link><Link href="/#tracks">TRACKS</Link><Link href="/register">PARTICIPANTS</Link><Link href="/leaderboard">LEADERBOARD</Link><Link href="/contact">CONTACT</Link>
       </nav>
       <Link className="mn-page-nav-cta" href="/register#apply">REGISTER <ArrowUpRight size={15}/></Link>
       <MobilePageMenu/>
