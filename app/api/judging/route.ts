@@ -34,15 +34,6 @@ function database() {
   return neon(process.env.DATABASE_URL);
 }
 
-function authorised(request: NextRequest) {
-  const expected = process.env.MECHNOVA_ADMIN_TOKEN || "";
-  const header = request.headers.get("authorization") || "";
-  const supplied = header.toLowerCase().startsWith("bearer ") ? header.slice(7).trim() : "";
-  if (!expected || !supplied) return false;
-  const a = Buffer.from(expected);
-  const b = Buffer.from(supplied);
-  return a.length === b.length && timingSafeEqual(a, b);
-}
 
 export async function GET(request: NextRequest) {
   if (!hasRole(request, "judge")) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
@@ -70,7 +61,8 @@ export async function GET(request: NextRequest) {
 }
 
 export async function POST(request: NextRequest) {
-  if (!authorised(request)) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
+  if (!isSameOriginMutation(request)) return NextResponse.json({ error: "Invalid request origin." }, { status: 403 });
+  if (!hasRole(request, "judge")) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
   try {
     const body = await request.json();
     const sql = database();
@@ -84,7 +76,8 @@ export async function POST(request: NextRequest) {
     ) grouped WHERE team_id = ${teamId} LIMIT 1`;
     if (!valid.length) return NextResponse.json({ error: "Team not found in registrations." }, { status: 404 });
 
-    if (body.action === "shortlist") {\n      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to change shortlist decisions." }, { status: 403 });
+    if (body.action === "shortlist") {
+      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to change shortlist decisions." }, { status: 403 });
       const allowed = ["Pending", "Shortlisted", "Rejected", "Needs Review"];
       if (typeof body.status !== "string" || !allowed.includes(body.status)) {
         return NextResponse.json({ error: "Choose a valid Round 0 review status." }, { status: 400 });
@@ -128,7 +121,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: true, total });
     }
 
-    if (body.action === "publish") {\n      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to publish results." }, { status: 403 });
+    if (body.action === "publish") {
+      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to publish results." }, { status: 403 });\n      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to publish results." }, { status: 403 });
       if (typeof body.isPublic !== "boolean") return NextResponse.json({ error: "Invalid publication setting." }, { status: 400 });
       await sql`INSERT INTO mechnova_judging_teams (team_id, is_public)
         VALUES (${teamId}, ${body.isPublic})
@@ -136,7 +130,8 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: true, isPublic: body.isPublic });
     }
 
-    if (body.action === "finalist") {\n      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to change finalist status." }, { status: 403 });
+    if (body.action === "finalist") {
+      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to change finalist status." }, { status: 403 });\n      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to change finalist status." }, { status: 403 });
       if (typeof body.isFinalist !== "boolean") return NextResponse.json({ error: "Invalid finalist selection." }, { status: 400 });
       const note = typeof body.note === "string" ? body.note.slice(0, 500) : "";
       await sql`INSERT INTO mechnova_judging_teams (team_id, is_finalist, finalist_note)
