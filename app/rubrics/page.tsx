@@ -1,14 +1,15 @@
 import Link from "next/link";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 
 export const metadata = {
   title: "Judging Rubrics | MechNova 2027",
-  description: "Official 100-mark judging framework for MechNova 2027.",
+  description: "Official evaluation criteria and scoring framework for all three MechNova 2027 rounds.",
 };
 
 const rounds = [
   {
-    number: "00", title: "Idea · PPT evaluation", marks: 20, timing: "PPT submission",
-    intro: "Submit a PowerPoint explaining the engineering problem and your proposed solution. No prototype, CAD model or simulation is required in this round.",
+    number: "00", title: "Idea · PPT evaluation", marks: 20, timing: "PPT submission · Shortlisting",
+    intro: "The opening review is based on the submitted presentation. No prototype, CAD model or simulation is expected at this stage.",
     criteria: [
       ["Problem identification and understanding", 5, "A clear definition of the engineering problem and its context."],
       ["Originality and innovation", 5, "How original the idea is compared with existing solutions."],
@@ -17,7 +18,7 @@ const rounds = [
     ]
   },
   {
-    number: "01", title: "Simulation and software", marks: 30, timing: "Due end of Day 1 · 8 January",
+    number: "01", title: "Simulation and software", marks: 30, timing: "Day 1 · Submission at end of day",
     intro: "Shortlisted teams develop their concept through CAD, simulation, software, circuit design or engineering analysis. A physical prototype is not compulsory.",
     criteria: [
       ["Quality of simulation or software implementation", 10, "Correct setup, working code or clear CAD implementation."],
@@ -28,7 +29,7 @@ const rounds = [
     ]
   },
   {
-    number: "02", title: "Build or business model", marks: 50, timing: "Final evaluation · Day 2 · 9 January",
+    number: "02", title: "Build or business model", marks: 50, timing: "Day 2 · Final evaluation",
     intro: "Choose the path that suits your idea. Path A presents a working hardware model; Path B presents a technically grounded business model. Hardware is not compulsory.",
     criteria: [
       ["Final solution development and completeness", 10, "Working model (Path A) or complete plan (Path B)."],
@@ -37,57 +38,68 @@ const rounds = [
       ["Testing, validation or market feasibility", 8, "Test results (A) or market and cost evidence (B)."],
       ["Innovation and practical application", 7, "Originality and potential for real-world use."],
       ["Final presentation and jury interaction", 5, "Clear presentation and responses to judges' questions."]
-    ]
+    ],
+    paths: true
   }
 ];
 
 export default function RubricsPage() {
-  return <main style={{minHeight:"100vh",background:"#090d12",color:"#edf3f5",fontFamily:"Arial,sans-serif",padding:"32px 6vw 70px"}}>
-    <header style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:20,flexWrap:"wrap",borderBottom:"1px solid #29343d",paddingBottom:22}}>
-      <Link href="/" style={{color:"#eaf4f6",textDecoration:"none",fontWeight:800,letterSpacing:2}}>MN<span style={{color:"#00d8e8"}}>/</span>27 · MECHNOVA</Link>
-      <nav style={{display:"flex",gap:20,flexWrap:"wrap",fontSize:12,letterSpacing:1}}>
-        <Link href="/" style={{color:"#b9c8ce"}}>HOME</Link><Link href="/leaderboard" style={{color:"#b9c8ce"}}>LEADERBOARD</Link><Link href="/judge" style={{color:"#b9c8ce"}}>JUDGES&apos; DESK</Link>
+  return <main className="mn-page mn-rubrics-page">
+    <div className="mn-page-ticker">MECHNOVA 2027 <span>·</span> OFFICIAL JUDGING FRAMEWORK <span>·</span> ASME VIT CHENNAI</div>
+    <header className="mn-page-nav">
+      <Link href="/" className="mn-page-brand"><img src="/mechnova-logo.svg" alt="MechNova — ASME VIT Chennai" /></Link>
+      <nav aria-label="Main navigation">
+        <Link href="/">HOME</Link><Link href="/register">PARTICIPANTS</Link><Link href="/leaderboard">LEADERBOARD</Link><Link href="/contact">CONTACT</Link>
       </nav>
+      <Link className="mn-page-nav-cta" href="/register#apply">REGISTER <ArrowUpRight size={15}/></Link>
     </header>
-    <section style={{maxWidth:980,margin:"64px auto 44px"}}>
-      <p style={{color:"#00d8e8",letterSpacing:3,fontSize:12,fontWeight:700}}>ASME VIT CHENNAI STUDENT SECTION · OFFICIAL EVALUATION FRAMEWORK</p>
-      <h1 style={{fontSize:"clamp(38px,7vw,76px)",lineHeight:1.02,margin:"18px 0"}}>JUDGING <span style={{color:"#00d8e8"}}>RUBRICS.</span></h1>
-      <p style={{fontSize:18,lineHeight:1.7,color:"#b9c8ce",maxWidth:760}}>All three rounds carry a combined score of 100 marks. Judges evaluate the quality of engineering thinking, evidence and execution—not the number of tools used.</p>
-      <div style={{display:"flex",gap:12,flexWrap:"wrap",marginTop:30}}>
-        {rounds.map(r=><div key={r.number} style={{border:"1px solid #33424b",padding:"18px 22px",minWidth:150,flex:1}}><small style={{color:"#9aabb3"}}>ROUND {r.number}</small><div style={{fontSize:32,fontWeight:800,margin:"6px 0"}}>{r.marks}</div><small style={{color:"#b9c8ce"}}>MARKS</small></div>)}
-        <div style={{border:"1px solid #00d8e8",padding:"18px 22px",minWidth:150,flex:1}}><small style={{color:"#00d8e8"}}>GRAND TOTAL</small><div style={{fontSize:32,fontWeight:800,margin:"6px 0"}}>100</div><small style={{color:"#b9c8ce"}}>MARKS</small></div>
-      </div>
+
+    <section className="mn-page-hero mn-rubrics-hero">
+      <div className="mn-page-eyebrow"><i/> OFFICIAL EVALUATION FRAMEWORK</div>
+      <p className="mn-page-index">ASME VIT CHENNAI STUDENT SECTION · MECHNOVA 2027</p>
+      <h1>JUDGING<br/><em>RUBRICS.</em></h1>
+      <p className="mn-page-lead">A transparent 100-mark framework for evaluating the idea, technical development and final outcome. Judges assess engineering quality, reasoning and evidence—not the number of tools used.</p>
+      <div className="mn-page-hero-meta"><span>03 EVALUATION ROUNDS</span><span>100 TOTAL MARKS</span><span>CRITERIA PUBLISHED</span></div>
     </section>
-    <section style={{maxWidth:980,margin:"0 auto"}}>
-      {rounds.map(r=><article key={r.number} style={{borderTop:"1px solid #33424b",padding:"34px 0"}}>
-        <div style={{display:"flex",justifyContent:"space-between",gap:20,flexWrap:"wrap",alignItems:"start"}}>
-          <div><small style={{color:"#00d8e8",letterSpacing:2}}>ROUND {r.number}</small><h2 style={{fontSize:30,margin:"8px 0"}}>{r.title}</h2><p style={{color:"#9aabb3",fontSize:13}}>{r.timing}</p></div>
-          <strong style={{fontSize:28}}>{r.marks} <small style={{fontSize:12,color:"#9aabb3"}}>MARKS</small></strong>
+
+    <section className="mn-rubric-summary" aria-label="Marks by round">
+      {rounds.map(r=><article key={r.number}><span>ROUND {r.number}</span><strong>{r.marks}</strong><small>MARKS</small></article>)}
+      <article className="mn-rubric-total"><span>OVERALL</span><strong>100</strong><small>MARKS</small></article>
+    </section>
+
+    <section className="mn-page-section mn-rubric-rounds">
+      <div className="mn-page-section-label"><span>01</span> SCORING BREAKDOWN <i/></div>
+      <div className="mn-page-section-heading"><div><p className="mn-page-overline">WHAT COUNTS AT EACH STAGE</p><h2>THE MARKS,<br/><em>MADE CLEAR.</em></h2></div><p>Each round has its own purpose and mark allocation. Only teams shortlisted after Round 0 proceed to the later rounds.</p></div>
+      {rounds.map(r=><article className="mn-rubric-round" key={r.number}>
+        <div className="mn-rubric-round-head">
+          <div><span>ROUND {r.number}</span><h3>{r.title}</h3><p>{r.timing}</p></div>
+          <strong>{r.marks}<small> / MARKS</small></strong>
         </div>
-        <p style={{color:"#c0cdd2",lineHeight:1.7,maxWidth:800}}>{r.intro}</p>
-        {r.number==="02"&&<div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(240px,1fr))",gap:14,margin:"22px 0"}}>
-          <div style={{background:"#111a20",padding:18,border:"1px solid #293b43"}}><b style={{color:"#00d8e8"}}>PATH A · HARDWARE MODEL</b><p style={{color:"#b9c8ce",lineHeight:1.6}}>Working model, component integration, live demonstration, tests, observations and results.</p></div>
-          <div style={{background:"#111a20",padding:18,border:"1px solid #293b43"}}><b style={{color:"#00d8e8"}}>PATH B · BUSINESS MODEL</b><p style={{color:"#b9c8ce",lineHeight:1.6}}>Problem and market, target customers, product or service, revenue model, costs, feasibility and roadmap.</p></div>
+        <p className="mn-rubric-intro">{r.intro}</p>
+        {r.paths&&<div className="mn-rubric-paths">
+          <div><span>PATH A</span><h4>Hardware model</h4><p>Working model, component integration, live demonstration, tests, observations and results.</p></div>
+          <div><span>PATH B</span><h4>Business model</h4><p>Problem and market, target customers, product or service, revenue model, costs, feasibility and roadmap.</p></div>
         </div>}
-        <div style={{overflowX:"auto",marginTop:20}}>
-          <table style={{width:"100%",borderCollapse:"collapse",textAlign:"left",minWidth:620}}>
-            <thead><tr style={{color:"#00d8e8",fontSize:12,letterSpacing:1}}><th style={{padding:"12px 10px",borderBottom:"1px solid #40505a"}}>CRITERION</th><th style={{padding:"12px 10px",borderBottom:"1px solid #40505a",width:90}}>MARKS</th><th style={{padding:"12px 10px",borderBottom:"1px solid #40505a"}}>WHAT JUDGES LOOK FOR</th></tr></thead>
-            <tbody>{r.criteria.map(([label,marks,detail])=><tr key={String(label)}><td style={{padding:"15px 10px",borderBottom:"1px solid #26343b",fontWeight:700}}>{label}</td><td style={{padding:"15px 10px",borderBottom:"1px solid #26343b"}}>{marks}</td><td style={{padding:"15px 10px",borderBottom:"1px solid #26343b",color:"#b9c8ce",lineHeight:1.5}}>{detail}</td></tr>)}</tbody>
-            <tfoot><tr><td style={{padding:"15px 10px",fontWeight:800}}>TOTAL</td><td style={{padding:"15px 10px",fontWeight:800}}>{r.marks}</td><td/></tr></tfoot>
-          </table>
-        </div>
+        <div className="mn-rubric-table-wrap"><table className="mn-rubric-table">
+          <thead><tr><th>CRITERION</th><th>MARKS</th><th>WHAT JUDGES LOOK FOR</th></tr></thead>
+          <tbody>{r.criteria.map(([label,marks,detail])=><tr key={String(label)}><td>{label}</td><td>{marks}</td><td>{detail}</td></tr>)}</tbody>
+          <tfoot><tr><td>ROUND TOTAL</td><td>{r.marks}</td><td/></tr></tfoot>
+        </table></div>
       </article>)}
     </section>
-    <section style={{maxWidth:980,margin:"28px auto",padding:"26px",background:"#111a20",border:"1px solid #33424b"}}>
-      <h2 style={{marginTop:0}}>How judges apply the framework</h2>
-      <ul style={{color:"#c0cdd2",lineHeight:1.9,paddingLeft:22}}>
-        <li>Only teams shortlisted after Round 0 proceed to Round 1 and Round 2.</li>
-        <li>Round 1 requires no physical prototype; CAD, simulation, software and engineering analysis are valid submissions.</li>
-        <li>Round 2 uses one common rubric for both hardware and business-model paths. Business-model teams are assessed on market, cost and commercial feasibility—not penalised for not having hardware.</li>
-        <li>Judges assess engineering quality, reasoning, evidence and relevance to the selected track.</li>
-        <li>Use the full mark range for each criterion and record concise evidence-based feedback.</li>
-      </ul>
+
+    <section className="mn-page-section mn-rubric-guidance">
+      <div className="mn-page-section-label"><span>02</span> EVALUATION GUIDANCE <i/></div>
+      <div className="mn-page-section-heading"><div><p className="mn-page-overline">A FAIR, EVIDENCE-LED REVIEW</p><h2>HOW JUDGES<br/><em>ASSESS THE WORK.</em></h2></div></div>
+      <div className="mn-rubric-guidance-grid">
+        <article><span>01</span><h3>Shortlisting comes first</h3><p>Only teams shortlisted after Round 0 can be scored in Round 1 and Round 2.</p></article>
+        <article><span>02</span><h3>Evidence over tool choice</h3><p>CAD, simulation, calculations, software and test evidence are assessed for their quality and relevance.</p></article>
+        <article><span>03</span><h3>Two valid final paths</h3><p>Hardware and business-model teams are assessed against the same outcomes, with evidence appropriate to the chosen path.</p></article>
+        <article><span>04</span><h3>Record clear feedback</h3><p>Judges should use the available mark range and record concise, evidence-based comments.</p></article>
+      </div>
+      <div className="mn-rubric-cta"><div><h3>Need the participant details?</h3><p>Registration and event instructions are available on the participant page.</p></div><Link className="mn-page-primary" href="/register">PARTICIPANT INFORMATION <ArrowUpRight size={15}/></Link></div>
     </section>
-    <footer style={{maxWidth:980,margin:"48px auto 0",borderTop:"1px solid #29343d",paddingTop:20,color:"#899ba4",fontSize:12,letterSpacing:1}}>MECHNOVA 2027 · ASME VIT CHENNAI STUDENT SECTION</footer>
+
+    <footer className="mn-page-footer"><img className="mn-footer-event-logo" src="/mechnova-logo.svg" alt="MechNova event logo" /><Link href="/"><ArrowLeft size={14}/> BACK TO MECHNOVA</Link><span>ASME VIT CHENNAI STUDENT SECTION · 2027</span><Link href="/contact">CONTACT THE TEAM <ArrowUpRight size={14}/></Link></footer>
   </main>;
 }
