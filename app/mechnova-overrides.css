@@ -1158,3 +1158,122 @@ main {background:transparent;}
 @media(prefers-reduced-motion:reduce) {
   .mn27-hero-centered>.mn-page-visual-layer {display:none!important;}
 }
+
+
+/* SINGLE PALETTE ENFORCEMENT — violet/lavender only, across public and admin routes */
+:root {
+  color-scheme:dark;
+  --mn-accent:#a98aff;--mn-accent-bright:#c5a8ff;--mn-accent-soft:rgba(169,138,255,.16);
+  --mn-surface:#211a39;--mn-surface-deep:#100d1d;--mn-stroke:rgba(197,168,255,.18);
+}
+html,body {background:#100d1d!important;color:#f8f5ff!important;}
+body {background:radial-gradient(ellipse at 50% -18%,rgba(119,83,193,.19),transparent 48%),#100d1d!important;}
+.mn27,.mn-page,.mn-board-shell,.mn-judge-shell,.mn-att {
+  color:#f8f5ff!important;
+  background-color:#100d1d!important;
+  background-image:radial-gradient(ellipse at 50% -15%,rgba(119,83,193,.17),transparent 48%)!important;
+}
+.mn27 :is(.mn27-about,.mn27-roadmap,.mn27-tracks,.mn27-register-panel,.mn27-contact),
+.mn-page :is(.mn-page-section,.mn-page-section-alt),
+.mn-board-shell :is(.mn-board-finalists,.mn-board-rankings),
+.mn-judge-shell :is(.mn-judge-team-list,.mn-judge-score-panel,.mn-judge-table-section),
+.mn-att :is(.mn-att-scan,.mn-att-table-wrap,.mn-att-card) {
+  background-color:rgba(33,26,57,.88)!important;
+  background-image:linear-gradient(145deg,rgba(39,30,66,.78),rgba(20,16,37,.9))!important;
+  border-color:rgba(197,168,255,.16)!important;
+}
+.mn27 :is(.mn27-track,.mn27-stage,.mn27-roadmap-line article,.mn27-register-card,.mn27-partner-panel),
+.mn-page :is(article,.mn-rubric-round,.mn-rubric-summary article,.mn-rubric-paths>div,.mn-contact-faculty,.mn-contact-form),
+.mn-board-shell :is(article,.mn-board-table-wrap),
+.mn-judge-shell :is(article,.mn-judge-login,.mn-judge-table-section),
+.mn-att :is(.mn-att-kpis>div,.mn-att-table-wrap) {
+  color:#f8f5ff!important;
+  background:rgba(39,30,66,.58)!important;
+  border:1px solid rgba(197,168,255,.18)!important;
+  border-radius:15px!important;
+  box-shadow:0 14px 38px rgba(5,3,14,.14)!important;
+  backdrop-filter:blur(15px)!important;
+}
+.mn27 :is(h1,h2,h3,h4,strong),.mn-page :is(h1,h2,h3,h4,strong),
+.mn-board-shell :is(h1,h2,h3,h4,strong),.mn-judge-shell :is(h1,h2,h3,h4,strong),
+.mn-att :is(h1,h2,h3,h4,strong) {color:#f8f5ff;}
+.mn27 :is(em,.mn27-overline,.mn27-section-tag,.mn27-track-no,.mn27-roadmap-index,.mn27-textlink),
+.mn-page :is(em,.mn-page-eyebrow,.mn-page-overline,.mn-page-section-label>span),
+.mn-board-shell :is(em,.mn-board-section-title),
+.mn-judge-shell :is(em,.mn-judge-subhead,.mn-judge-title>div>span),
+.mn-att :is(em,.mn-att-scan strong) {color:#c5a8ff!important;}
+.mn27 :is(p,.mn27-track p,.mn27-stage p),.mn-page :is(p,.mn-page-lead),
+.mn-board-shell p,.mn-judge-shell p,.mn-att .mn-att-note {color:#bdb4cf!important;}
+.mn27 :is(a,button),.mn-page :is(a,button),.mn-board-shell :is(a,button),
+.mn-judge-shell :is(a,button),.mn-att :is(a,button) {accent-color:#a98aff;}
+.mn27 :is(.mn27-btn-lime,.mn27-register,.mn27-centered-primary,.mn27-btn),
+.mn-page :is(.mn-page-primary,.mn-page-nav-cta,.mn-contact-form button),
+.mn-board-shell button,.mn-judge-shell button,.mn-att :is(button,.mn-att-export) {
+  background:#8757ed!important;border-color:rgba(197,168,255,.42)!important;color:#fff!important;
+  box-shadow:0 8px 24px rgba(112,67,221,.17)!important;
+}
+.mn27 :is(.mn27-centered-secondary,.mn27-mobile a),
+.mn-page .mn-page-secondary {
+  background:rgba(43,33,71,.68)!important;border-color:rgba(197,168,255,.24)!important;color:#f8f5ff!important;
+}
+.mn27 :is(.mn27-nav,.mn27-mobile),.mn-page :is(.mn-page-nav,.mn-page-mobile-nav),
+.mn-board-header,.mn-judge-header {
+  background:rgba(23,17,42,.86)!important;
+  border-color:rgba(197,168,255,.18)!important;
+  backdrop-filter:blur(22px) saturate(145%)!important;
+}
+.mn27-ticker,.mn-page-ticker {
+  background:linear-gradient(90deg,#6e4ab6,#956de9,#6e4ab6)!important;
+  color:#fff!important;
+}
+.mn27-ticker b,.mn-page-ticker span {color:rgba(255,255,255,.5)!important;}
+.mn27 :is(.mn27-section-tag i,.mn27-track-icon,.mn27-roadmap-line article b),
+.mn-page :is(.mn-page-section-label i,.mn-page-eyebrow i) {color:#c5a8ff!important;background-color:rgba(169,138,255,.7)!important;}
+.mn27 .mn27-roadmap-line article b {background:none!important;color:#c5a8ff!important;}
+.mn27 .mn27-roadmap-index {border-color:rgba(197,168,255,.5)!important;color:#c5a8ff!important;box-shadow:0 0 18px rgba(169,138,255,.12)!important;}
+.mn27 .mn27-track:hover,.mn27 .mn27-stage:hover,.mn-page article:hover {
+  border-color:rgba(197,168,255,.5)!important;box-shadow:0 14px 36px rgba(105,72,171,.16)!important;
+}
+.mn27 .mn27-register-panel {background:linear-gradient(125deg,#3a2867,#21173e)!important;}
+.mn27 .mn27-footer,.mn-page-footer,.mn-board-footer {background:#0d0a19!important;border-color:rgba(197,168,255,.16)!important;}
+.mn27 .mn27-footer a,.mn-page-footer a,.mn-board-footer span {color:#c5a8ff!important;}
+.mn27 :is(.mn27-scroll-gauge span),.mn-page-scroll-progress {background:#a98aff!important;box-shadow:0 0 12px rgba(169,138,255,.5)!important;}
+.mn-page-cursor-dot {background:#c5a8ff!important;filter:drop-shadow(0 0 6px rgba(169,138,255,.55))!important;}
+.mn-page-cursor-ring {border-color:rgba(197,168,255,.78)!important;box-shadow:0 0 14px rgba(169,138,255,.12)!important;}
+.mn-page-cursor-ring.is-hover {border-color:#c5a8ff!important;box-shadow:0 0 18px rgba(169,138,255,.2)!important;}
+.mn-page-cursor-ring.is-press {border-color:#8757ed!important;}
+.mn-page :is(input,textarea,select),.mn-judge-shell :is(input,textarea,select),
+.mn-att :is(input,textarea,select) {
+  background:rgba(14,10,27,.88)!important;color:#f8f5ff!important;
+  border:1px solid rgba(197,168,255,.22)!important;border-radius:9px!important;
+}
+.mn-page :is(input,textarea,select):focus,.mn-judge-shell :is(input,textarea,select):focus,
+.mn-att :is(input,textarea,select):focus {outline:0!important;border-color:#a98aff!important;box-shadow:0 0 0 3px rgba(169,138,255,.13)!important;}
+.mn-board-table-wrap th,.mn-att-table th,.mn-judge-table-scroll th {
+  background:rgba(135,87,237,.2)!important;color:#e9e0ff!important;border-color:rgba(197,168,255,.18)!important;
+}
+.mn-board-table-wrap td,.mn-att-table td,.mn-judge-table-scroll td {
+  color:#eee8fa!important;border-color:rgba(197,168,255,.12)!important;
+}
+.mn-att .mn-att-pill,.mn-att .mn-att-tag,.mn-att .mn-att-pill.present,
+.mn-att .mn-att-pill.late,.mn-att .mn-att-pill.absent,.mn-att .mn-att-pill.excused {
+  color:#d7c4ff!important;border-color:rgba(197,168,255,.42)!important;background:rgba(135,87,237,.12)!important;
+}
+.mn-att .mn-att-marks button,.mn-att .mn-att-tabs button {
+  background:rgba(30,22,51,.88)!important;border-color:rgba(197,168,255,.24)!important;color:#e9e0ff!important;
+}
+.mn-att .mn-att-marks button.current,.mn-att .mn-att-tabs button.active {
+  color:#fff!important;border-color:#a98aff!important;background:rgba(135,87,237,.24)!important;
+}
+/* Remove the duplicate, non-essential event-facts strip and the unconfirmed recognition placeholder. */
+.mn27-stats,.mn27-recognition {display:none!important;}
+/* Keep the event flow focused on the three scored rounds; no separate results card. */
+.mn27-roadmap-line article:nth-child(n+4) {display:none!important;}
+@media(max-width:760px) {
+ .mn27-nav,.mn-page-nav {min-height:64px!important;height:64px!important;}
+ .mn27-hero-centered {padding-top:38px!important;}
+ .mn27-roadmap-line {grid-template-columns:1fr!important;}
+}
+@media(prefers-reduced-motion:reduce) {
+ .mn27 *, .mn-page *, .mn-board-shell *, .mn-judge-shell *, .mn-att * {scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important;}
+}
