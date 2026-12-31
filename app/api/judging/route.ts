@@ -122,7 +122,8 @@ export async function POST(request: NextRequest) {
     }
 
     if (body.action === "publish") {
-      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to publish results." }, { status: 403 });\n      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to publish results." }, { status: 403 });
+      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to publish results." }, { status: 403 });
+      if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to publish results." }, { status: 403 });
       if (typeof body.isPublic !== "boolean") return NextResponse.json({ error: "Invalid publication setting." }, { status: 400 });
       await sql`INSERT INTO mechnova_judging_teams (team_id, is_public)
         VALUES (${teamId}, ${body.isPublic})
