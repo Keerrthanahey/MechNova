@@ -3,7 +3,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import MechNovaFAQ from "@/components/MechNovaFAQ";
-import ParticleField from "@/components/ParticleField";
 import AnimatedStat from "@/components/AnimatedStat";
 import {
   ArrowDown, ArrowDownRight, ArrowUpRight, Activity, CalendarDays,
@@ -62,11 +61,57 @@ function Countdown() {
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [selectedTrack, setSelectedTrack] = useState<string | null>(null);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [pointerPosition, setPointerPosition] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    let frame = 0;
+    const updateProgress = () => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        setScrollProgress(maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0);
+      });
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, []);
+
+  useEffect(() => {
+    let frame = 0;
+    const onPointerMove = (event: PointerEvent) => {
+      window.cancelAnimationFrame(frame);
+      frame = window.requestAnimationFrame(() => {
+        setPointerPosition({ x: Math.round(event.clientX), y: Math.round(event.clientY) });
+      });
+    };
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", onPointerMove);
+    };
+  }, []);
+
+  useEffect(() => {
+    const nodes = document.querySelectorAll(".mn27-roadmap-line article");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => entry.target.classList.toggle("is-visible", entry.isIntersecting));
+    }, { threshold: 0.35 });
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
 
   const nav = <>
     <a href="#about" onClick={() => setMenuOpen(false)}>ABOUT</a>
     <a href="#roadmap" onClick={() => setMenuOpen(false)}>EVENT FLOW</a>
     <a href="#tracks" onClick={() => setMenuOpen(false)}>TRACKS</a>
+    <a href="#prizes" onClick={() => setMenuOpen(false)}>RECOGNITION</a>
     <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
     <a href={REGISTRATION_URL} onClick={() => setMenuOpen(false)}>PARTICIPANTS</a>
     <a href="/leaderboard" onClick={() => setMenuOpen(false)}>LEADERBOARD</a>
@@ -76,6 +121,9 @@ export default function Home() {
 
   return <main className="mn27" id="top" data-theme="dark">
     <ScrollReveal />
+    <MechanicalScene />
+    <div className="mn27-scroll-gauge" aria-hidden="true"><span style={{ height: `${scrollProgress}%` }} /></div>
+    <div className="mn27-coordinate-readout" aria-hidden="true">X: {String(pointerPosition.x).padStart(3, "0")} &nbsp; Y: {String(pointerPosition.y).padStart(3, "0")}</div>
     <a className="mn27-skip" href="#registration">SKIP TO REGISTRATION <ArrowUpRight size={13} /></a>
     <div className="mn27-ticker">
       <div>08—09 JAN 2027 · VIT CHENNAI <b>·</b> ENGINEERING HACKATHON <b>·</b> FIVE TECHNICAL TRACKS <b>·</b> OPEN TO ALL COLLEGES <b>·</b> PARTNER ENQUIRIES OPEN <b>·</b> 08—09 JAN 2027 <b>·</b> ENGINEERING HACKATHON <b>·</b> FIVE TECHNICAL TRACKS <b>·</b> OPEN TO ALL COLLEGES <b>·</b></div>
@@ -87,6 +135,7 @@ export default function Home() {
       </a>
       <nav className="mn27-navlinks">{nav}</nav>
       <div className="mn27-navactions">
+        <span className="mn27-system-status"><i /> SYSTEM: ONLINE</span>
         <a className="mn27-chapter" href={asmeUrl} target="_blank" rel="noreferrer">ASME CHAPTER <ExternalLink size={12} /></a>
         <RegistrationLink className="mn27-register">PARTICIPANT REGISTRATION <ArrowUpRight size={15} /></RegistrationLink>
       </div>
@@ -117,8 +166,6 @@ export default function Home() {
         <div className="mn27-hero-model-head"><span><i /> MECHANICAL SYSTEM STUDY</span><span>MN / TURBINE-01 · 3D</span></div>
         <div className="mn27-hero-visual mn27-hero-animation-only">
           <div className="mn27-hero-visual-grid" />
-          <ParticleField />
-          <MechanicalScene />
           <div className="mn27-hero-visual-copy"><small>MECHANICAL SYSTEMS / 2027</small><strong>DESIGN.<br/><em>ASSEMBLE.</em><br/>MAKE IT MOVE.</strong><span>INTERACTIVE 3D ASSEMBLY · MOVE POINTER / SCROLL</span></div>
           <div className="mn27-hero-visual-index"><span>01</span><span>12 TURBINE BLADES</span><span>360° STUDY</span></div>
           <div className="mn27-hero-visual-rule"><span>FIG. 01 — MECHNOVA ENGINEERING STUDY</span><span>SCROLL TO DISASSEMBLE ↓</span></div>
@@ -173,6 +220,23 @@ export default function Home() {
       </div>
     </section>
 
+
+
+    <section className="mn27-recognition mn27-wrap" id="prizes">
+      <div className="mn27-section-tag"><span>06</span> RECOGNITION & PARTNERS <i /></div>
+      <div className="mn27-recognition-grid">
+        <div>
+          <p className="mn27-overline">ENGINEERING DESERVES TO BE SEEN</p>
+          <h2>BUILD IT.<br /><em>SHOW WHAT'S POSSIBLE.</em></h2>
+          <p>Prize and certificate details will be announced through official MechNova updates once confirmed. We will publish verified information here rather than display unconfirmed amounts.</p>
+        </div>
+        <div className="mn27-partner-panel">
+          <div className="mn27-partner-panel-head"><span>MECHNOVA / PARTNER NETWORK</span><span>2027</span></div>
+          <div className="mn27-partner-placeholder"><span className="mn27-partner-cross">+</span><b>INDUSTRY PARTNERS</b><small>PARTNER ANNOUNCEMENTS WILL APPEAR HERE</small></div>
+          <a className="mn27-textlink" href="/contact">SPONSORSHIP & PARTNERSHIP ENQUIRIES <ArrowUpRight size={14} /></a>
+        </div>
+      </div>
+    </section>
 
     <section className="mn27-register-panel" id="registration">
       <div className="mn27-wrap mn27-register-layout">
