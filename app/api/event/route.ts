@@ -22,34 +22,9 @@ export function GET() {
     ],
     problemStatements: "No fixed problem statements. Open innovation within one chosen track; teams define their own problem and solution.",
     rounds: [
-      {
-        number: 0,
-        title: "Online PPT/PDF shortlisting",
-        mandatory: true,
-        platform: "Email instructions",
-        details: "Submit chosen track, identified problem, concept and proposed methodology. Only shortlisted teams advance."
-      },
-      {
-        number: 1,
-        title: "Hybrid build phase",
-        date: "2027-01-08",
-        details: "Remote participation permitted. Optional campus reporting at AB3 classrooms 201, 301 and 401, VIT Chennai."
-      },
-      {
-        number: 2,
-        title: "GitHub checkpoint submissions",
-        platform: "Email instructions",
-        details: "Maintain a public GitHub repository and submit its link at scheduled checkpoints. Exact timings and judging criteria will be emailed to shortlisted teams."
-      },
-      {
-        number: 3,
-        title: "Final review and live demonstration",
-        date: "2027-01-09",
-        mandatory: true,
-        mode: "Strictly offline",
-        venue: "Kamaraj Auditorium, VIT Chennai",
-        absencePolicy: "Shortlisted teams absent from the in-person final evaluation are disqualified."
-      }
+      { number: 0, title: "Idea submission", marks: 20, date: "2027-01-08", details: "PPT-only submission. Rubric: problem identification and understanding (5), originality and innovation (5), proposed solution and technical concept (5), clarity of idea and PPT presentation (5)." },
+      { number: 1, title: "Simulation & software development", marks: 30, date: "2027-01-08", deadline: "End of Day 1", details: "Submit CAD, simulation, calculations or software implementation. Rubric: implementation (10), engineering analysis and accuracy (8), design development and functionality (5), interpretation and validation (4), documentation (3)." },
+      { number: 2, title: "Final build & presentation", marks: 50, date: "2027-01-09", venue: "Kamaraj Auditorium, VIT Chennai", details: "Present a hardware model and demonstration, or a technically grounded business model if hardware is not feasible. Rubric: solution completeness (10), technical feasibility (10), demo/business model quality (10), testing/market feasibility (8), innovation and application (7), presentation and jury interaction (5)." }
     ],
     campusHours: { start: "09:00", end: "16:00", timezone: "Asia/Kolkata", note: "Scheduled on-campus hours; campus overnight stay is prohibited." },
     venues: {
