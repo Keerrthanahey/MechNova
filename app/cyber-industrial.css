@@ -4,8 +4,8 @@
   --mn-obsidian: #050508;
   --mn-panel: #0b1119;
   --mn-panel-2: #0e1721;
-  --mn-cyan: #00f0ff;
-  --mn-orange: #ccff00;
+  --mn-cyan: #a98aff;
+  --mn-orange: #c5a8ff;
   --mn-line: rgba(0,240,255,.18);
   --mn-text: #e8f3f7;
   --mn-muted: #8e95a5;
@@ -76,7 +76,7 @@ body::after {
 .mn27-navlinks a:hover, .mn-page-nav nav a:hover { color: var(--mn-cyan) !important; text-shadow: 0 0 12px rgba(0,240,255,.5); }
 .mn27-register, .mn-page-nav-cta, .mn27-btn-lime, .mn-page-primary {
   color: #071016 !important;
-  background: linear-gradient(110deg,#ff6a1a,var(--mn-orange)) !important;
+  background: linear-gradient(110deg,#b58cff,var(--mn-orange)) !important;
   border: 1px solid rgba(255,157,91,.7) !important;
   box-shadow: 0 0 24px rgba(255,85,0,.2),inset 0 1px rgba(255,255,255,.25) !important;
   font-family: var(--mn-mono) !important;
@@ -251,7 +251,7 @@ body::after {
 }
 .mn-page :is(.mn-registration-submit,.mn-contact-submit button) {
   color: #071016 !important;
-  background: linear-gradient(110deg,#ff6a1a,var(--mn-orange)) !important;
+  background: linear-gradient(110deg,#b58cff,var(--mn-orange)) !important;
   border: 1px solid rgba(255,157,91,.7) !important;
   box-shadow: 0 0 22px rgba(255,85,0,.18),inset 0 1px rgba(255,255,255,.2) !important;
   font-family: var(--mn-mono) !important;
@@ -274,8 +274,8 @@ body::after {
 .mn27-faq-item > p { color: #aebfc7 !important; line-height: 1.75; }
 .mn-page :is(.mn-registration-feedback,.mn-contact-feedback) { font-family: var(--mn-mono); line-height: 1.6; }
 .mn-page :is(.mn-registration-feedback.is-error,.mn-contact-feedback.is-error) {
-  color: #ff9b85 !important;
-  border-left: 2px solid #ff704f;
+  color: #c5a8ff !important;
+  border-left: 2px solid #b58cff;
   padding-left: 12px;
 }
 .mn-page :is(.mn-registration-success) {
@@ -305,18 +305,18 @@ body::after {
 }
 .mn-unified-faq-label{
   display:flex;align-items:center;gap:12px;
-  color:#00f0ff;font:600 10px/1.5 'JetBrains Mono',monospace;
+  color:#a98aff;font:600 10px/1.5 'JetBrains Mono',monospace;
   letter-spacing:.1em;text-transform:uppercase;
 }
-.mn-unified-faq-label>span{color:#ccff00}
-.mn-unified-faq-label>i{display:block;width:clamp(28px,5vw,60px);height:1px;background:linear-gradient(90deg,#00f0ff,#ccff00)}
+.mn-unified-faq-label>span{color:#c5a8ff}
+.mn-unified-faq-label>i{display:block;width:clamp(28px,5vw,60px);height:1px;background:linear-gradient(90deg,#a98aff,#c5a8ff)}
 .mn-unified-faq-heading{
   display:flex;align-items:flex-end;justify-content:space-between;gap:36px;
   margin:42px 0 34px;
 }
 .mn-unified-faq-heading>div{min-width:0}
 .mn-unified-faq-heading>div>p{
-  margin:0 0 12px;color:#00f0ff;
+  margin:0 0 12px;color:#a98aff;
   font:600 10px/1.5 'JetBrains Mono',monospace;letter-spacing:.12em;
 }
 .mn-unified-faq-heading h2{
@@ -324,7 +324,7 @@ body::after {
   font:800 clamp(38px,5.2vw,68px)/.98 'Orbitron',sans-serif;
   letter-spacing:-.04em;text-wrap:balance;
 }
-.mn-unified-faq-heading h2 em{font-style:normal;color:#ccff00!important}
+.mn-unified-faq-heading h2 em{font-style:normal;color:#c5a8ff!important}
 .mn-unified-faq-intro{
   max-width:360px;margin:0 0 5px;color:#a9bac3;
   font:400 16px/1.65 'Space Grotesk',sans-serif;
@@ -342,12 +342,12 @@ body::after {
 .mn-unified-faq-item summary::-webkit-details-marker{display:none}
 .mn-unified-faq-item summary::marker{content:""}
 .mn-unified-faq-item summary>span{
-  color:#00f0ff;font:600 11px 'JetBrains Mono',monospace;
+  color:#a98aff;font:600 11px 'JetBrains Mono',monospace;
 }
 .mn-unified-faq-item summary>b{
   color:#e6f1f5;font:600 13px/1.5 'JetBrains Mono',monospace;letter-spacing:.005em;
 }
-.mn-unified-faq-item summary>svg{color:#ccff00;transition:transform .22s ease}
+.mn-unified-faq-item summary>svg{color:#c5a8ff;transition:transform .22s ease}
 .mn-unified-faq-item[open] summary>svg{transform:rotate(180deg)}
 .mn-unified-faq-item[open]{background:rgba(0,240,255,.025)!important}
 .mn-unified-faq-answer{padding:0 58px 20px 84px}
@@ -357,7 +357,7 @@ body::after {
   color:#aebfc7;font:400 15px/1.7 'Space Grotesk',sans-serif;
 }
 .mn-unified-faq-item summary:focus-visible{
-  outline:2px solid #00f0ff;outline-offset:-3px;
+  outline:2px solid #a98aff;outline-offset:-3px;
 }
 @media(max-width:760px){
   .mn-unified-faq{padding:66px 6vw}
@@ -379,8 +379,8 @@ body::after {
   --mn-bg:#050508;
   --mn-panel:#0d141c;
   --mn-panel-soft:#0c1018;
-  --mn-cyan:#12d9e8;
-  --mn-orange:#ccff00;
+  --mn-cyan:#a98aff;
+  --mn-orange:#c5a8ff;
   --mn-ink:#edf4f6;
   --mn-muted:#9aaab3;
   --mn-border:rgba(111,190,202,.18);
@@ -535,7 +535,7 @@ html{scroll-behavior:auto!important;scroll-padding-top:104px}
 }
 .mn27 :is(.mn27-about,.mn27-build,.mn27-proof,.mn27-tracks,.mn27-register-panel,.mn27-contact)::after,
 .mn-page-section::after,.mn-unified-faq::after{content:none!important;display:none!important}
-.mn27-section-tag i,.mn-page-section-label i,.mn-unified-faq-label>i{background:#12d9e8!important}
+.mn27-section-tag i,.mn-page-section-label i,.mn-unified-faq-label>i{background:#a98aff!important}
 .mn27-about::before,.mn27-about::after,.mn27-about-grid::before,.mn27-about-grid::after,
 .mn27-about-grid>div::before,.mn27-about-grid>div::after,
 .mn27-hero-editorial::before,.mn27-hero-editorial::after,
@@ -592,9 +592,9 @@ html{scroll-behavior:auto!important;scroll-padding-top:104px}
 .mn-page-visual-layer canvas,.mn-page-particle-field{background:transparent!important}
 .mn-page-cursor-dot{width:6px!important;height:6px!important;filter:drop-shadow(0 0 5px rgba(255,106,42,.65))}
 .mn-page-cursor-ring{width:32px!important;height:32px!important;border-color:rgba(18,217,232,.8)!important;box-shadow:0 0 14px rgba(18,217,232,.08)!important}
-.mn-page-cursor-ring.is-hover{width:44px!important;height:44px!important;border-color:#ccff00!important;box-shadow:0 0 18px rgba(255,106,42,.14)!important}
+.mn-page-cursor-ring.is-hover{width:44px!important;height:44px!important;border-color:#c5a8ff!important;box-shadow:0 0 18px rgba(255,106,42,.14)!important}
 .mn-page-cursor-ring.is-press{width:24px!important;height:24px!important}
-.mn-page-scroll-progress{background:#12d9e8!important}
+.mn-page-scroll-progress{background:#a98aff!important}
 .mn27-brand img,.mn-page-brand img{filter:none!important}
 @media(max-width:760px){
  .mn27-about-grid{width:88vw!important;grid-template-columns:1fr!important;gap:28px!important}
