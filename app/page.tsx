@@ -69,6 +69,7 @@ export default function Home() {
     <a href="#faq" onClick={() => setMenuOpen(false)}>FAQ</a>
     <a href="/register" onClick={() => setMenuOpen(false)}>PARTICIPANTS</a>
     <a href="/leaderboard" onClick={() => setMenuOpen(false)}>LEADERBOARD</a>
+    <a href="/rubrics" onClick={() => setMenuOpen(false)}>JUDGING RUBRICS</a>
     <a href="/contact" onClick={() => setMenuOpen(false)}>CONTACT</a>
   </>;
 
