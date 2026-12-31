@@ -521,3 +521,48 @@ body{background:var(--mn-bg)!important;color:var(--mn-text)!important}
  .mn27-roadmap-line article>div{min-height:0;padding:15px}
  .mn-faq-search-wrap{margin-left:0;width:100%}
 }
+
+
+/* Public judging rubric page — uses the same shell, typography and spacing as participant/contact pages. */
+.mn-rubrics-page .mn-rubrics-hero{min-height:520px}
+.mn-rubrics-page .mn-page-hero h1{max-width:900px}
+.mn-rubrics-page .mn-page-hero-meta{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:30px}
+.mn-rubric-summary{width:min(1120px,88vw);margin:-1px auto 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid rgba(56,213,230,.18);background:#101923}
+.mn-rubric-summary article{display:flex;flex-direction:column;gap:4px;padding:22px 24px;border-right:1px solid rgba(160,190,202,.14)}
+.mn-rubric-summary article:last-child{border-right:0}
+.mn-rubric-summary article>span,.mn-rubric-summary article>small{font:700 9px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#9BAAB2}
+.mn-rubric-summary article>strong{font:800 42px/.95 'Barlow Condensed',sans-serif;color:#F1F6F7}
+.mn-rubric-summary .mn-rubric-total>span,.mn-rubric-summary .mn-rubric-total>strong{color:#38D5E6}
+.mn-rubric-rounds{padding-top:clamp(48px,6vw,76px)}
+.mn-rubric-round{margin:0 0 22px;padding:clamp(20px,3vw,34px);border:1px solid rgba(160,190,202,.17);background:linear-gradient(145deg,rgba(21,31,41,.94),rgba(13,21,29,.98));box-shadow:0 16px 42px rgba(0,0,0,.16)}
+.mn-rubric-round-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:1px solid rgba(160,190,202,.15)}
+.mn-rubric-round-head>div>span,.mn-rubric-paths>div>span{font:700 9px 'IBM Plex Mono',monospace;letter-spacing:.12em;color:#38D5E6}
+.mn-rubric-round-head h3{margin:7px 0 3px;font-size:clamp(25px,3vw,36px);color:#F1F6F7}
+.mn-rubric-round-head p{margin:0;color:#9BAAB2;font-size:12px}
+.mn-rubric-round-head>strong{white-space:nowrap;font:800 38px/.95 'Barlow Condensed',sans-serif;color:#38D5E6}
+.mn-rubric-round-head>strong small{font:700 9px 'IBM Plex Mono',monospace;color:#9BAAB2}
+.mn-rubric-intro{max-width:850px;margin:18px 0;color:#B9C8CF;font-size:15px;line-height:1.7}
+.mn-rubric-paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:20px 0}
+.mn-rubric-paths>div{padding:18px;border:1px solid rgba(56,213,230,.2);background:rgba(8,16,23,.55)}
+.mn-rubric-paths h4{margin:7px 0;color:#F1F6F7;font-size:22px}
+.mn-rubric-paths p{margin:0;color:#A7B6BE;font-size:13px;line-height:1.65}
+.mn-rubric-table-wrap{width:100%;overflow-x:auto;margin-top:18px}
+.mn-rubric-table{width:100%;min-width:620px;border-collapse:collapse;text-align:left}
+.mn-rubric-table th{padding:13px 12px;border-bottom:1px solid rgba(56,213,230,.3);font:700 9px 'IBM Plex Mono',monospace;letter-spacing:.1em;color:#38D5E6}
+.mn-rubric-table td{padding:14px 12px;border-bottom:1px solid rgba(160,190,202,.12);font-size:13px;line-height:1.55;color:#B9C8CF}
+.mn-rubric-table td:first-child{width:34%;font-weight:700;color:#EAF2F4}
+.mn-rubric-table td:nth-child(2){width:80px;color:#38D5E6;font-weight:800;font-variant-numeric:tabular-nums}
+.mn-rubric-table tfoot td{border-bottom:0;border-top:1px solid rgba(56,213,230,.28);font-weight:800;color:#F1F6F7}
+.mn-rubric-guidance{background:#101923;border-block:1px solid rgba(160,190,202,.12)}
+.mn-rubric-guidance-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+.mn-rubric-guidance-grid article{padding:20px;border:1px solid rgba(160,190,202,.16);background:#0B1117}
+.mn-rubric-guidance-grid article>span{font:700 10px 'IBM Plex Mono',monospace;color:#FF873A}
+.mn-rubric-guidance-grid h3{margin:12px 0 8px;font-size:21px;color:#F1F6F7}
+.mn-rubric-guidance-grid p{margin:0;color:#A7B6BE;font-size:13px;line-height:1.65}
+.mn-rubric-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:28px;padding:22px;border:1px solid rgba(56,213,230,.2);background:rgba(11,17,23,.72)}
+.mn-rubric-cta h3{margin:0 0 5px;font-size:22px}
+.mn-rubric-cta p{margin:0;color:#A7B6BE;font-size:13px}
+.mn-rubric-cta .mn-page-primary{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;white-space:nowrap}
+.mn-mobile-menu nav a{display:flex;align-items:center;justify-content:space-between}
+@media(max-width:850px){.mn-rubric-summary{width:90vw}.mn-rubric-guidance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.mn-rubric-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.mn-rubric-summary article:nth-child(2){border-right:0}.mn-rubric-summary article:nth-child(-n+2){border-bottom:1px solid rgba(160,190,202,.14)}.mn-rubric-round{padding:17px}.mn-rubric-round-head{gap:10px}.mn-rubric-round-head>strong{font-size:31px}.mn-rubric-paths,.mn-rubric-guidance-grid{grid-template-columns:1fr}.mn-rubric-cta{align-items:stretch;flex-direction:column}.mn-rubric-cta .mn-page-primary{width:100%}}
