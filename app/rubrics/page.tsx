@@ -46,7 +46,7 @@ export default function RubricsPage() {
     <header style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:20,flexWrap:"wrap",borderBottom:"1px solid #29343d",paddingBottom:22}}>
       <Link href="/" style={{color:"#eaf4f6",textDecoration:"none",fontWeight:800,letterSpacing:2}}>MN<span style={{color:"#00d8e8"}}>/</span>27 · MECHNOVA</Link>
       <nav style={{display:"flex",gap:20,flexWrap:"wrap",fontSize:12,letterSpacing:1}}>
-        <Link href="/" style={{color:"#b9c8ce"}}>HOME</Link><Link href="/leaderboard" style={{color:"#b9c8ce"}}>LEADERBOARD</Link><Link href="/judge" style={{color:"#b9c8ce"}}>JUDGES' DESK</Link>
+        <Link href="/" style={{color:"#b9c8ce"}}>HOME</Link><Link href="/leaderboard" style={{color:"#b9c8ce"}}>LEADERBOARD</Link><Link href="/judge" style={{color:"#b9c8ce"}}>JUDGES&apos; DESK</Link>
       </nav>
     </header>
     <section style={{maxWidth:980,margin:"64px auto 44px"}}>
