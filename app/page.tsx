@@ -181,7 +181,7 @@ export default function Home() {
       <div className="mn27-wrap">
         <div className="mn27-section-tag"><span>02</span> EVENT FLOW & SCHEDULE <i /></div>
         <div className="mn27-heading-row">
-          <div><p className="mn27-overline">08—09 JANUARY 2027 · 9 AM—4 PM</p><h2>THE EVENT<br /><em>AT A GLANCE.</em></h2></div>
+          <div><p className="mn27-overline">08—09 JANUARY 2027 · 9 AM—4 PM</p><h2>THREE ROUNDS.<br /><em>ONE OUTCOME.</em></h2></div>
           <p>Day 1 is a hybrid working day at AB3 for teams who choose to report to campus. Day 2 is the in-person finale at Kamaraj Auditorium for shortlisted teams.</p>
         </div>
         <div className="mn27-roadmap-line">
