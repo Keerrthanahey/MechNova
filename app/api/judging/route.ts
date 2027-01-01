@@ -87,7 +87,7 @@ export async function POST(request: NextRequest) {
     if (raw.length > 20000) return NextResponse.json({ error: "The judging request is too large." }, { status: 413 });
     const body = JSON.parse(raw) as Record<string, unknown>;
     const sql = database();
-    if (body.action !== "addTeam" && (typeof body.teamId !== "string" || !body.teamId.trim())) return NextResponse.json({ error: "Select a valid team." }, { status: 400 });
+    if (body.action !== "addTeam" && body.action !== "publishTrack" && (typeof body.teamId !== "string" || !body.teamId.trim())) return NextResponse.json({ error: "Select a valid team." }, { status: 400 });
     const teamId = typeof body.teamId === "string" ? body.teamId.trim() : "";
     const identity = getSessionIdentity(request);
     const admin = identity?.role === "admin" || hasRole(request, "admin");
