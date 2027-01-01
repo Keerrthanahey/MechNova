@@ -1460,3 +1460,105 @@ body{background-color:#05050a!important}
   animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important
  }
 }
+
+
+/* GLOBAL MOTION + GLASS SYSTEM — consistent across every route */
+:root{
+  --mn-canvas:#05050a;
+  --mn-glass:rgba(13,20,33,.68);
+  --mn-glass-deep:rgba(8,13,24,.82);
+  --mn-glass-edge:rgba(0,240,255,.2);
+  --mn-glass-highlight:rgba(255,255,255,.055);
+  --mn-cyan:#00f0ff;
+  --mn-lime:#ccff00;
+}
+html,body{background:var(--mn-canvas)!important}
+body{background-color:var(--mn-canvas)!important}
+.mn27,.mn-page,.mn-board-shell,.mn-judge-shell,.mn-att{
+  background:transparent!important;background-color:transparent!important;
+}
+/* All page sections share one canvas; hierarchy comes from spacing and glass surfaces. */
+.mn27 section,.mn-page section,
+.mn27-about,.mn27-roadmap,.mn27-tracks,.mn27-register-panel,.mn27-contact,
+.mn-page-section,.mn-page-section-alt,.mn-rubric-summary,.mn-rubric-rounds,.mn-rubric-guidance{
+  background:transparent!important;background-color:transparent!important;background-image:none!important;
+}
+/* Sticky glass navigation deepens its blur and tint after the first scroll. */
+.mn27-nav,.mn-page-nav,.mn-board-header,.mn-judge-header{
+  position:sticky!important;top:0!important;z-index:100!important;
+  background:rgba(7,11,20,.64)!important;
+  border-bottom:1px solid rgba(0,240,255,.18)!important;
+  backdrop-filter:blur(14px) saturate(145%)!important;
+  -webkit-backdrop-filter:blur(14px) saturate(145%)!important;
+  transition:background .28s ease,backdrop-filter .28s ease,box-shadow .28s ease,border-color .28s ease!important;
+}
+.mn27-nav.is-scrolled,.mn-page-nav.is-scrolled,.mn-board-header.is-scrolled,.mn-judge-header.is-scrolled{
+  background:rgba(5,8,16,.88)!important;
+  border-bottom-color:rgba(0,240,255,.34)!important;
+  backdrop-filter:blur(26px) saturate(175%)!important;
+  -webkit-backdrop-filter:blur(26px) saturate(175%)!important;
+  box-shadow:0 12px 34px rgba(0,0,0,.28),0 1px 0 rgba(0,240,255,.05)!important;
+}
+/* A single glass material for cards, forms, tables and dashboard surfaces. */
+.mn27 :is(.mn27-track,.mn27-stage,.mn27-event-board,.mn27-console,.mn27-register-card,.mn27-reasons article,.mn27-roadmap-line article),
+.mn-page :is(article,.mn-registration-form,.mn-contact-form,.mn-contact-faculty,.mn-rubric-round,.mn-rubric-paths>div,.mn-rubric-summary article,.mn-rubric-cta),
+.mn-board-shell :is(article,.mn-board-card,.mn-board-table-wrap,.mn-board-final-grid article),
+.mn-judge-shell :is(article,.mn-judge-login,.mn-judge-team-list,.mn-judge-score-panel,.mn-judge-table-section),
+.mn-att :is(.mn-att-card,.mn-att-kpis>div,.mn-att-table-wrap,.mn-att-scan){
+  background:linear-gradient(145deg,rgba(18,27,44,.74),rgba(8,13,24,.78))!important;
+  border:1px solid var(--mn-glass-edge)!important;
+  box-shadow:inset 0 1px 0 var(--mn-glass-highlight),0 18px 48px rgba(0,0,0,.24)!important;
+  backdrop-filter:blur(18px) saturate(145%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(145%)!important;
+}
+.mn27 :is(.mn27-track,.mn27-stage,.mn27-roadmap-line article),
+.mn-page :is(article,.mn-registration-form,.mn-contact-form,.mn-rubric-round),
+.mn-board-shell :is(article,.mn-board-table-wrap),
+.mn-judge-shell :is(article,.mn-judge-login,.mn-judge-team-list,.mn-judge-score-panel),
+.mn-att :is(.mn-att-card,.mn-att-table-wrap){
+  border-radius:12px!important;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s ease,box-shadow .28s ease!important;
+}
+@media(hover:hover) and (pointer:fine){
+ .mn27 :is(.mn27-track,.mn27-stage,.mn27-roadmap-line article):hover,
+ .mn-page :is(.mn-page-track-grid article,.mn-event-rounds article,.mn-event-tool-grid article,.mn-contact-coordinator-grid article,.mn-rubric-round):hover,
+ .mn-board-shell :is(article,.mn-board-card):hover,
+ .mn-att .mn-att-card:hover{
+  border-color:rgba(0,240,255,.52)!important;
+  box-shadow:0 20px 52px rgba(0,0,0,.32),0 0 26px rgba(0,240,255,.075)!important;
+  transform:translateY(-4px);
+ }
+}
+/* Factual event counters: same glass material, not a new section colour. */
+.mn27-metrics{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;
+  margin:clamp(34px,5vw,62px) 0 8px;
+}
+.mn27-metrics article{
+  min-width:0;padding:22px 20px 18px;
+  display:flex;flex-direction:column;gap:8px;
+  background:linear-gradient(145deg,rgba(18,27,44,.74),rgba(8,13,24,.78))!important;
+  border:1px solid var(--mn-glass-edge)!important;border-radius:12px;
+  box-shadow:inset 0 1px 0 var(--mn-glass-highlight),0 18px 48px rgba(0,0,0,.2)!important;
+  backdrop-filter:blur(18px) saturate(145%)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(145%)!important;
+}
+.mn27-metrics strong{font:700 clamp(34px,4vw,52px)/1 'JetBrains Mono',monospace!important;color:var(--mn-lime)!important;letter-spacing:-.06em}
+.mn27-metrics article>span{font:700 11px/1.35 'JetBrains Mono',monospace;color:var(--mn-cyan);letter-spacing:.08em}
+.mn27-metrics small{font:500 10px/1.4 'JetBrains Mono',monospace;color:#91a2b4;letter-spacing:.045em}
+.mn-reveal{will-change:opacity,transform}
+.mn27-particle-field{pointer-events:none!important}
+@media(max-width:760px){
+ .mn27-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:28px}
+ .mn27-metrics article{padding:17px 14px}
+ .mn27-metrics strong{font-size:34px!important}
+ .mn27-nav,.mn-page-nav{top:0!important}
+}
+@media(prefers-reduced-transparency:reduce){
+ .mn27-metrics article,.mn27 :is(.mn27-track,.mn27-stage,.mn27-roadmap-line article),
+ .mn-page :is(article,.mn-registration-form,.mn-contact-form,.mn-rubric-round),
+ .mn-board-shell :is(article,.mn-board-table-wrap),.mn-judge-shell :is(article,.mn-judge-login),
+ .mn-att :is(.mn-att-card,.mn-att-table-wrap){
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(10,16,28,.96)!important;
+ }
+}
