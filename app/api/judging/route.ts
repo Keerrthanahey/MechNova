@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { neon } from "@neondatabase/serverless";
-import { getSessionIdentity, hasRole, isSameOriginMutation } from "@/lib/mechnova-auth";
+import { getJudgeTrack, getSessionIdentity, hasRole, isSameOriginMutation } from "@/lib/mechnova-auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -69,7 +69,7 @@ export async function GET(request: NextRequest) {
         : sql`SELECT team_id, FALSE AS is_finalist, NULL::text AS finalist_note, shortlist_status,
             NULL::text AS shortlist_note, FALSE AS is_public FROM mechnova_judging_teams`
     ]);
-    const assignedTrack = admin ? null : JUDGE_TRACKS[judgeId] || null;
+    const assignedTrack = admin ? null : getJudgeTrack(judgeId);
     const visibleTeams = admin ? teams : teams.filter((team: { track?: string }) => String(team.track || "").trim() === assignedTrack);
     return NextResponse.json({ teams: visibleTeams, scores, statuses, rubrics: RUBRICS, role: admin ? "admin" : "judge", assignedTrack },
       { headers: { "Cache-Control": "no-store" } });
@@ -91,7 +91,7 @@ export async function POST(request: NextRequest) {
     const teamId = typeof body.teamId === "string" ? body.teamId.trim() : "";
     const identity = getSessionIdentity(request);
     const admin = identity?.role === "admin" || hasRole(request, "admin");
-    const judgeTrack = identity?.judgeId ? JUDGE_TRACKS[identity.judgeId] : undefined;
+    const judgeTrack = identity?.judgeId ? getJudgeTrack(identity.judgeId) : undefined;
     if (!admin && !judgeTrack) return NextResponse.json({ error: "Your account has no track assignment. Contact the administrator." }, { status: 403 });
     const valid = await sql`SELECT track FROM (
       SELECT DISTINCT md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) AS team_id, track
