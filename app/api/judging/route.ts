@@ -100,6 +100,51 @@ export async function POST(request: NextRequest) {
     if (!valid.length) return NextResponse.json({ error: "Team not found in registrations." }, { status: 404 });
     if (!admin && String(valid[0].track || "").trim() !== judgeTrack) return NextResponse.json({ error: "This team is outside your assigned track." }, { status: 403 });
 
+    if (body.action === "addTeam") {
+      const teamName = typeof body.teamName === "string" ? body.teamName.trim().slice(0,160) : "";
+      const college = typeof body.college === "string" ? body.college.trim().slice(0,240) : "";
+      const track = typeof body.track === "string" ? body.track.trim() : "";
+      const leaderName = typeof body.leaderName === "string" ? body.leaderName.trim().slice(0,160) : "";
+      const email = typeof body.email === "string" ? body.email.trim().toLowerCase().slice(0,240) : "";
+      const phone = typeof body.phone === "string" ? body.phone.trim().slice(0,40) : "";
+      const year = typeof body.year === "string" ? body.year.trim().slice(0,80) : "";
+      const teamSize = Math.max(1, Math.min(10, Number(body.teamSize) || 1));
+      const members = typeof body.members === "string" ? body.members.slice(0,2000) : "";
+      if (!teamName || !college || !TRACK_OPTIONS.includes(track) || !leaderName || !email || !phone || !year) return NextResponse.json({ error: "Complete all required team details and choose a valid track." }, { status: 400 });
+      if (!admin && track !== judgeTrack) return NextResponse.json({ error: "You can only add teams to your assigned track." }, { status: 403 });
+      const duplicate = await sql`SELECT id FROM mechnova_registrations WHERE LOWER(TRIM(team_name))=LOWER(TRIM(${teamName})) AND LOWER(TRIM(college))=LOWER(TRIM(${college})) LIMIT 1`;
+      if (duplicate.length) return NextResponse.json({ error: "A team with this name and college already exists. Select it from the team list instead." }, { status: 409 });
+      await sql`INSERT INTO mechnova_registrations (full_name,email,phone,college,year_of_study,participation_type,team_name,team_size,track,team_members) VALUES (${leaderName},${email},${phone},${college},${year},$tag$College Students$tag$,${teamName},${teamSize},${track},${members})`;
+      return NextResponse.json({ ok: true });
+    }
+    if (body.action === "updateTeam") {
+      const teamName = typeof body.teamName === "string" ? body.teamName.trim().slice(0,160) : "";
+      const college = typeof body.college === "string" ? body.college.trim().slice(0,240) : "";
+      const track = typeof body.track === "string" ? body.track.trim() : "";
+      if (!teamName || !college || !TRACK_OPTIONS.includes(track)) return NextResponse.json({ error: "Enter a team name, college and valid track." }, { status: 400 });
+      if (!admin && track !== judgeTrack) return NextResponse.json({ error: "You can only edit teams in your assigned track." }, { status: 403 });
+      if (!valid.length || (!admin && String(valid[0].track || "").trim() !== judgeTrack)) return NextResponse.json({ error: "Team not found in your track." }, { status: 404 });
+      const duplicate = await sql`SELECT id FROM mechnova_registrations WHERE LOWER(TRIM(team_name))=LOWER(TRIM(${teamName})) AND LOWER(TRIM(college))=LOWER(TRIM(${college})) AND md5(COALESCE(NULLIF(LOWER(TRIM(team_name)),$e$e$),$i$individual:$i$ || id::text) || $p$|$p$ || LOWER(TRIM(college))) <> ${teamId} LIMIT 1`;
+      if (duplicate.length) return NextResponse.json({ error: "Another team with this name and college already exists. Resolve the duplicate first." }, { status: 409 });
+      await sql`UPDATE mechnova_registrations SET team_name=${teamName},college=${college},track=${track},updated_at=NOW() WHERE md5(COALESCE(NULLIF(LOWER(TRIM(team_name)),$e$e$),$i$individual:$i$ || id::text) || $p$|$p$ || LOWER(TRIM(college)))=${teamId}`;
+      const nextId = (await sql`SELECT md5(LOWER(TRIM(${teamName})) || $p$|$p$ || LOWER(TRIM(${college}))) AS team_id`)[0].team_id;
+      await sql`UPDATE mechnova_judging_scores SET team_id=${nextId} WHERE team_id=${teamId}`;
+      await sql`UPDATE mechnova_judging_teams SET team_id=${nextId},updated_at=NOW() WHERE team_id=${teamId}`;
+      return NextResponse.json({ ok: true });
+    }
+    if (body.action === "deleteTeam") {
+      if (!valid.length || (!admin && String(valid[0].track || "").trim() !== judgeTrack)) return NextResponse.json({ error: "Team not found in your track." }, { status: 404 });
+      const rows = await sql`SELECT id FROM mechnova_registrations WHERE md5(COALESCE(NULLIF(LOWER(TRIM(team_name)),$e$e$),$i$individual:$i$ || id::text) || $p$|$p$ || LOWER(TRIM(college)))=${teamId}`;
+      await sql`DELETE FROM mechnova_registrations WHERE id = ANY(${rows.map((r: {id:number})=>Number(r.id))}::bigint[])`;
+      await sql`DELETE FROM mechnova_judging_scores WHERE team_id=${teamId}`;
+      await sql`DELETE FROM mechnova_judging_teams WHERE team_id=${teamId}`;
+      return NextResponse.json({ ok: true });
+    }
+    if (body.action === "cleanDuplicates") {
+      if (!valid.length || (!admin && String(valid[0].track || "").trim() !== judgeTrack)) return NextResponse.json({ error: "Team not found in your track." }, { status: 404 });
+      const removed = await sql`WITH duplicates AS (SELECT id, ROW_NUMBER() OVER (PARTITION BY LOWER(TRIM(COALESCE(team_name,$e$e$))), LOWER(TRIM(college)), LOWER(TRIM(email)) ORDER BY id) AS rn FROM mechnova_registrations WHERE md5(COALESCE(NULLIF(LOWER(TRIM(team_name)),$e$e$),$i$individual:$i$ || id::text) || $p$|$p$ || LOWER(TRIM(college)))=${teamId}) DELETE FROM mechnova_registrations r USING duplicates d WHERE r.id=d.id AND d.rn>1 RETURNING r.id`;
+      return NextResponse.json({ ok: true, removed: removed.length });
+    }
     if (body.action === "assignTrack") {
       if (!admin) return NextResponse.json({ error: "Administrator access is required to assign tracks." }, { status: 403 });
       if (typeof body.track !== "string" || !TRACK_OPTIONS.includes(body.track)) {
