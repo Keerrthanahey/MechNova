@@ -104,36 +104,36 @@ function CyberMechanicalCore() {
     </mesh>
     <mesh ref={inner}>
       <octahedronGeometry args={[0.58, 1]} />
-      <meshBasicMaterial color="#ccff00" wireframe transparent opacity={0.72} />
+      <meshBasicMaterial color="#c8b2ff" wireframe transparent opacity={0.72} />
     </mesh>
     <mesh>
       <icosahedronGeometry args={[1.02, 1]} />
-      <meshBasicMaterial color="#00f0ff" wireframe transparent opacity={0.28} />
+      <meshBasicMaterial color="#a78bfa" wireframe transparent opacity={0.28} />
     </mesh>
     <group ref={ringA} rotation={[0.6, 0.3, 0.2]}>
       <mesh rotation={[Math.PI / 2, 0.25, 0]}>
         <torusGeometry args={[1.48, 0.018, 10, 140]} />
-        <meshStandardMaterial color="#00f0ff" metalness={0.8} roughness={0.18} emissive="#00aebb" emissiveIntensity={0.75} />
+        <meshStandardMaterial color="#a78bfa" metalness={0.8} roughness={0.18} emissive="#7660c4" emissiveIntensity={0.75} />
       </mesh>
       <mesh position={[1.48, 0, 0]}>
         <octahedronGeometry args={[0.1, 0]} />
-        <meshStandardMaterial color="#ccff00" emissive="#ccff00" emissiveIntensity={0.7} />
+        <meshStandardMaterial color="#c8b2ff" emissive="#c8b2ff" emissiveIntensity={0.7} />
       </mesh>
     </group>
     <group ref={ringB} rotation={[1.2, 0.4, 0.8]}>
       <mesh rotation={[0.7, Math.PI / 2, 0.2]}>
         <torusGeometry args={[2.02, 0.012, 8, 140]} />
-        <meshStandardMaterial color="#00d8e8" metalness={0.8} roughness={0.2} emissive="#007f91" emissiveIntensity={0.55} />
+        <meshStandardMaterial color="#b7a0f5" metalness={0.8} roughness={0.2} emissive="#59428e" emissiveIntensity={0.55} />
       </mesh>
     </group>
     {shards.map((s, i) => <mesh key={i} position={[Math.cos(s.angle) * s.radius, s.y, Math.sin(s.angle) * s.radius]}>
       <octahedronGeometry args={[s.size, 0]} />
-      <meshStandardMaterial color={i % 3 === 0 ? "#ccff00" : "#00f0ff"} metalness={0.7} roughness={0.2} emissive={i % 3 === 0 ? "#557000" : "#005b68"} emissiveIntensity={0.45} />
+      <meshStandardMaterial color={i % 3 === 0 ? "#c8b2ff" : "#a78bfa"} metalness={0.7} roughness={0.2} emissive={i % 3 === 0 ? "#7660c4" : "#59428e"} emissiveIntensity={0.45} />
     </mesh>)}
     <group ref={tunnel} visible={false}>
       {Array.from({ length: 9 }, (_, i) => <mesh key={i} position={[0, 0, -i * 0.32]} rotation={[0, 0, (i % 2) * 0.12]}>
         <torusGeometry args={[2.8 + i * 0.08, 0.009, 4, 64]} />
-        <meshBasicMaterial color={i % 2 ? "#00f0ff" : "#ccff00"} transparent opacity={0.16 + i * 0.012} />
+        <meshBasicMaterial color={i % 2 ? "#a78bfa" : "#c8b2ff"} transparent opacity={0.16 + i * 0.012} />
       </mesh>)}
     </group>
   </group>;
@@ -142,11 +142,11 @@ function CyberMechanicalCore() {
 function SceneContents() {
   return <>
     <ambientLight intensity={0.85} />
-    <pointLight position={[3, 4, 5]} intensity={2.2} color="#00f0ff" />
-    <pointLight position={[-4, -2, 2]} intensity={1.5} color="#ccff00" />
-    <pointLight position={[2, 1, -3]} intensity={0.7} color="#00a9bd" />
+    <pointLight position={[3, 4, 5]} intensity={2.2} color="#a78bfa" />
+    <pointLight position={[-4, -2, 2]} intensity={1.5} color="#c8b2ff" />
+    <pointLight position={[2, 1, -3]} intensity={0.7} color="#7660c4" />
     <CyberMechanicalCore />
-    <Sparkles count={42} scale={7} size={1.05} speed={0.1} color="#00f0ff" />
+    <Sparkles count={42} scale={7} size={1.05} speed={0.1} color="#a78bfa" />
   </>;
 }
 
