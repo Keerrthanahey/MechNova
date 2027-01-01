@@ -15,18 +15,13 @@ export async function POST(request: NextRequest) {
     const accessKey = typeof body.accessKey === "string" ? body.accessKey : "";
     if (!accessKey || accessKey.length > 512) return NextResponse.json({ error: "Enter your access key." }, { status: 400 });
     if (!process.env.MECHNOVA_JWT_SECRET) return NextResponse.json({ error: "Secure sessions are not configured. Contact the administrator." }, { status: 503 });
-
-    const role = authenticateAccessKey(accessKey);
-    if (!role) return NextResponse.json({ error: "The access key is not valid." }, { status: 401 });
-
-    const session = createSession(role);
-    const response = NextResponse.json({ ok: true, role, expiresIn: session.maxAge }, { headers: { "Cache-Control": "no-store" } });
+    const identity = authenticateAccessKey(accessKey);
+    if (!identity) return NextResponse.json({ error: "The access key is not valid. Ask the administrator for your individual judge key." }, { status: 401 });
+    const session = createSession(identity);
+    const response = NextResponse.json({ ok: true, role: identity.role, expiresIn: session.maxAge }, { headers: { "Cache-Control": "no-store" } });
     response.cookies.set(sessionCookie, session.token, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
-      path: "/",
-      maxAge: session.maxAge
+      httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict",
+      path: "/", maxAge: session.maxAge
     });
     return response;
   } catch (error) {
