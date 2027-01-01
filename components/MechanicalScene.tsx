@@ -1,129 +1,169 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { Float, Sparkles } from "@react-three/drei";
+import { Sparkles } from "@react-three/drei";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
-function VioletAssembly() {
+function CyberMechanicalCore() {
   const root = useRef<THREE.Group>(null);
-  const orbitA = useRef<THREE.Group>(null);
-  const orbitB = useRef<THREE.Group>(null);
   const core = useRef<THREE.Mesh>(null);
-  const progress = useRef(0);
+  const inner = useRef<THREE.Mesh>(null);
+  const ringA = useRef<THREE.Group>(null);
+  const ringB = useRef<THREE.Group>(null);
+  const tunnel = useRef<THREE.Group>(null);
+  const scroll = useRef(0);
   const eased = useRef(0);
-  const pointer = useRef({x:0,y:0});
+  const pointer = useRef({ x: 0, y: 0 });
   const reduced = useRef(false);
-  const shards = useMemo(() => Array.from({length:18},(_,i)=>({
-    angle:(i/18)*Math.PI*2,
-    radius:2.1+(i%3)*.34,
-    size:.045+(i%4)*.018,
-    height:Math.sin(i*1.7)*.62
-  })),[]);
-
-  useEffect(()=>{
-    const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
-    reduced.current=motion.matches;
-    const onMotion=(e:MediaQueryListEvent)=>{reduced.current=e.matches;};
-    const onScroll=()=>{
-      const max=Math.max(1,document.documentElement.scrollHeight-window.innerHeight);
-      progress.current=THREE.MathUtils.clamp(window.scrollY/max,0,1);
+  const shards = useMemo(() => Array.from({ length: 28 }, (_, i) => {
+    const a = (i / 28) * Math.PI * 2;
+    const band = i % 4;
+    return {
+      angle: a,
+      radius: 1.55 + band * 0.28,
+      y: Math.sin(i * 1.31) * 0.8,
+      size: 0.055 + (i % 3) * 0.025,
+      phase: i * 0.47,
     };
-    const onPointer=(e:PointerEvent)=>{
-      pointer.current.x=(e.clientX/window.innerWidth)*2-1;
-      pointer.current.y=(e.clientY/window.innerHeight)*2-1;
+  }), []);
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    reduced.current = motion.matches;
+    const onMotion = (e: MediaQueryListEvent) => { reduced.current = e.matches; };
+    const onScroll = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scroll.current = THREE.MathUtils.clamp(window.scrollY / max, 0, 1);
+    };
+    const onPointer = (e: PointerEvent) => {
+      pointer.current.x = (e.clientX / window.innerWidth) * 2 - 1;
+      pointer.current.y = (e.clientY / window.innerHeight) * 2 - 1;
     };
     onScroll();
-    motion.addEventListener?.("change",onMotion);
-    window.addEventListener("scroll",onScroll,{passive:true});
-    window.addEventListener("pointermove",onPointer,{passive:true});
-    return ()=>{
-      motion.removeEventListener?.("change",onMotion);
-      window.removeEventListener("scroll",onScroll);
-      window.removeEventListener("pointermove",onPointer);
+    motion.addEventListener?.("change", onMotion);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("pointermove", onPointer, { passive: true });
+    return () => {
+      motion.removeEventListener?.("change", onMotion);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("pointermove", onPointer);
     };
-  },[]);
+  }, []);
 
-  useFrame((state,delta)=>{
-    if(!root.current||!orbitA.current||!orbitB.current||!core.current)return;
-    eased.current=THREE.MathUtils.damp(eased.current,progress.current,2.1,delta);
-    const p=eased.current;
-    const {x,y}=pointer.current;
-    root.current.rotation.y=THREE.MathUtils.damp(root.current.rotation.y,x*.18+p*.72,2.2,delta);
-    root.current.rotation.x=THREE.MathUtils.damp(root.current.rotation.x,-.12+y*.12+p*.18,2.2,delta);
-    root.current.position.y=THREE.MathUtils.damp(root.current.position.y,Math.sin(p*Math.PI*2)*.18,2,delta);
-    orbitA.current.rotation.z+=delta*(reduced.current?0:.10+p*.22);
-    orbitB.current.rotation.x+=delta*(reduced.current?0:.08+p*.14);
-    core.current.rotation.y+=delta*(reduced.current?0:.12);
-    core.current.rotation.x+=delta*(reduced.current?0:.07);
-    const pulse=1+Math.sin(state.clock.elapsedTime*.7)*.035;
-    core.current.scale.setScalar(pulse);
-    state.camera.position.x=THREE.MathUtils.damp(state.camera.position.x,x*.28,2,delta);
-    state.camera.position.y=THREE.MathUtils.damp(state.camera.position.y,-y*.2,2,delta);
-    state.camera.lookAt(0,0,0);
+  useFrame((state, delta) => {
+    if (!root.current || !core.current || !inner.current || !ringA.current || !ringB.current || !tunnel.current) return;
+    eased.current = THREE.MathUtils.damp(eased.current, scroll.current, 2.2, delta);
+    const p = eased.current;
+    const { x, y } = pointer.current;
+    const deconstruct = THREE.MathUtils.smoothstep(p, 0.2, 0.5) * (1 - THREE.MathUtils.smoothstep(p, 0.78, 0.96));
+    const tunnelPhase = THREE.MathUtils.smoothstep(p, 0.48, 0.78);
+    const reassemble = THREE.MathUtils.smoothstep(p, 0.78, 0.98);
+
+    root.current.rotation.y = THREE.MathUtils.damp(root.current.rotation.y, x * 0.16 + p * 0.8, 2.4, delta);
+    root.current.rotation.x = THREE.MathUtils.damp(root.current.rotation.x, -0.12 + y * 0.12 + p * 0.2, 2.4, delta);
+    root.current.position.y = THREE.MathUtils.damp(root.current.position.y, Math.sin(p * Math.PI * 2) * 0.16, 2, delta);
+
+    const spin = reduced.current ? 0 : delta;
+    ringA.current.rotation.set(0.6 + p * 0.7, 0.2, ringA.current.rotation.z + spin * (0.13 + p * 0.2));
+    ringB.current.rotation.set(ringB.current.rotation.x + spin * 0.08, 0.8 + p * 0.4, ringB.current.rotation.z - spin * 0.11);
+    core.current.rotation.y += spin * 0.12;
+    inner.current.rotation.x -= spin * 0.15;
+
+    const compactScale = 1 + deconstruct * 0.12;
+    core.current.scale.setScalar(compactScale * (1 - deconstruct * 0.35 + reassemble * 0.35));
+    inner.current.scale.setScalar(1 + Math.sin(state.clock.elapsedTime * 0.8) * (reduced.current ? 0 : 0.035));
+
+    root.current.children.forEach((child, index) => {
+      if (index < 5) return;
+      const shard = shards[index - 5];
+      if (!shard) return;
+      const mesh = child as THREE.Mesh;
+      const spread = deconstruct * (1 - reassemble);
+      const radius = shard.radius + spread * (1.8 + (index % 3) * 0.35);
+      const target = new THREE.Vector3(Math.cos(shard.angle + p * 0.5) * radius, shard.y + Math.sin(state.clock.elapsedTime * 0.35 + shard.phase) * 0.08, Math.sin(shard.angle + p * 0.5) * radius);
+      mesh.position.lerp(target, 1 - Math.exp(-delta * 2.5));
+      mesh.rotation.x += spin * 0.16;
+      mesh.rotation.y -= spin * 0.12;
+      mesh.scale.setScalar(1 + deconstruct * 0.2);
+    });
+
+    tunnel.current.visible = tunnelPhase > 0.02;
+    tunnel.current.scale.setScalar(0.7 + tunnelPhase * 1.65);
+    tunnel.current.rotation.z = p * 1.3;
+    state.camera.position.x = THREE.MathUtils.damp(state.camera.position.x, x * 0.24, 2, delta);
+    state.camera.position.y = THREE.MathUtils.damp(state.camera.position.y, -y * 0.16 + tunnelPhase * 0.25, 2, delta);
+    state.camera.position.z = THREE.MathUtils.damp(state.camera.position.z, 7.3 - tunnelPhase * 1.1 + reassemble * 0.45, 2, delta);
+    state.camera.lookAt(0, 0, 0);
   });
 
   return <group ref={root}>
     <mesh ref={core}>
-      <icosahedronGeometry args={[.82,2]}/>
-      <meshPhysicalMaterial color="#9b72ed" metalness={0.42} roughness={0.16} transmission={0.18} thickness={0.8} clearcoat={1} clearcoatRoughness={0.12} emissive="#32165e" emissiveIntensity={0.38}/>
+      <icosahedronGeometry args={[0.82, 2]} />
+      <meshPhysicalMaterial color="#102c36" metalness={0.72} roughness={0.2} transmission={0.12} thickness={0.7} clearcoat={1} emissive="#00a9b8" emissiveIntensity={0.65} />
+    </mesh>
+    <mesh ref={inner}>
+      <octahedronGeometry args={[0.58, 1]} />
+      <meshBasicMaterial color="#ccff00" wireframe transparent opacity={0.72} />
     </mesh>
     <mesh>
-      <icosahedronGeometry args={[.98,1]}/>
-      <meshBasicMaterial color="#d9c7ff" wireframe transparent opacity={.2}/>
+      <icosahedronGeometry args={[1.02, 1]} />
+      <meshBasicMaterial color="#00f0ff" wireframe transparent opacity={0.28} />
     </mesh>
-    <group ref={orbitA} rotation={[.6,.3,.2]}>
-      <mesh rotation={[Math.PI/2,.25,0]}>
-        <torusGeometry args={[1.52,.025,12,140]}/>
-        <meshStandardMaterial color="#c5a8ff" metalness={0.75} roughness={0.22} emissive="#633e9c" emissiveIntensity={0.45}/>
+    <group ref={ringA} rotation={[0.6, 0.3, 0.2]}>
+      <mesh rotation={[Math.PI / 2, 0.25, 0]}>
+        <torusGeometry args={[1.48, 0.018, 10, 140]} />
+        <meshStandardMaterial color="#00f0ff" metalness={0.8} roughness={0.18} emissive="#00aebb" emissiveIntensity={0.75} />
       </mesh>
-      <mesh position={[1.52,0,0]}>
-        <sphereGeometry args={[.105,24,24]}/>
-        <meshStandardMaterial color="#e4d6ff" metalness={0.45} roughness={0.15} emissive="#a98aff" emissiveIntensity={0.5}/>
-      </mesh>
-    </group>
-    <group ref={orbitB} rotation={[1.2,.4,.8]}>
-      <mesh rotation={[.7,Math.PI/2,.2]}>
-        <torusGeometry args={[2.05,.018,10,140]}/>
-        <meshStandardMaterial color="#8d6bd0" metalness={0.7} roughness={0.28} emissive="#4d2b86" emissiveIntensity={0.35}/>
-      </mesh>
-      <mesh position={[0,2.05,0]}>
-        <octahedronGeometry args={[.13,0]}/>
-        <meshStandardMaterial color="#d9c7ff" metalness={0.5} roughness={0.2}/>
+      <mesh position={[1.48, 0, 0]}>
+        <octahedronGeometry args={[0.1, 0]} />
+        <meshStandardMaterial color="#ccff00" emissive="#ccff00" emissiveIntensity={0.7} />
       </mesh>
     </group>
-    {shards.map((s,i)=><mesh key={i} position={[Math.cos(s.angle)*s.radius,s.height,Math.sin(s.angle)*s.radius]}>
-      <octahedronGeometry args={[s.size,0]}/>
-      <meshStandardMaterial color={i%2?"#a98aff":"#e2d5ff"} metalness={0.55} roughness={0.2} emissive="#53327f" emissiveIntensity={0.22}/>
+    <group ref={ringB} rotation={[1.2, 0.4, 0.8]}>
+      <mesh rotation={[0.7, Math.PI / 2, 0.2]}>
+        <torusGeometry args={[2.02, 0.012, 8, 140]} />
+        <meshStandardMaterial color="#00d8e8" metalness={0.8} roughness={0.2} emissive="#007f91" emissiveIntensity={0.55} />
+      </mesh>
+    </group>
+    {shards.map((s, i) => <mesh key={i} position={[Math.cos(s.angle) * s.radius, s.y, Math.sin(s.angle) * s.radius]}>
+      <octahedronGeometry args={[s.size, 0]} />
+      <meshStandardMaterial color={i % 3 === 0 ? "#ccff00" : "#00f0ff"} metalness={0.7} roughness={0.2} emissive={i % 3 === 0 ? "#557000" : "#005b68"} emissiveIntensity={0.45} />
     </mesh>)}
+    <group ref={tunnel} visible={false}>
+      {Array.from({ length: 9 }, (_, i) => <mesh key={i} position={[0, 0, -i * 0.32]} rotation={[0, 0, (i % 2) * 0.12]}>
+        <torusGeometry args={[2.8 + i * 0.08, 0.009, 4, 64]} />
+        <meshBasicMaterial color={i % 2 ? "#00f0ff" : "#ccff00"} transparent opacity={0.16 + i * 0.012} />
+      </mesh>)}
+    </group>
   </group>;
 }
 
-function SceneContents(){
+function SceneContents() {
   return <>
-    <ambientLight intensity={1.15}/>
-    <pointLight position={[3,4,5]} intensity={2.1} color="#d9c7ff"/>
-    <pointLight position={[-4,-2,2]} intensity={1.6} color="#9566ec"/>
-    <pointLight position={[2,1,-3]} intensity={.8} color="#6241a2"/>
-    <Float speed={.55} rotationIntensity={.035} floatIntensity={.08}><VioletAssembly/></Float>
-    <Sparkles count={54} scale={7} size={1.15} speed={.12} color="#c5a8ff"/>
+    <ambientLight intensity={0.85} />
+    <pointLight position={[3, 4, 5]} intensity={2.2} color="#00f0ff" />
+    <pointLight position={[-4, -2, 2]} intensity={1.5} color="#ccff00" />
+    <pointLight position={[2, 1, -3]} intensity={0.7} color="#00a9bd" />
+    <CyberMechanicalCore />
+    <Sparkles count={42} scale={7} size={1.05} speed={0.1} color="#00f0ff" />
   </>;
 }
 
-export default function MechanicalScene(){
-  const [liteMode,setLiteMode]=useState(false);
-  useEffect(()=>{
-    const mobile=window.matchMedia("(max-width: 760px)");
-    const reduced=window.matchMedia("(prefers-reduced-motion: reduce)");
-    const update=()=>setLiteMode(mobile.matches||reduced.matches);
+export default function MechanicalScene() {
+  const [liteMode, setLiteMode] = useState(false);
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 760px)");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () => setLiteMode(mobile.matches || reduced.matches);
     update();
-    mobile.addEventListener?.("change",update);
-    reduced.addEventListener?.("change",update);
-    return ()=>{
-      mobile.removeEventListener?.("change",update);
-      reduced.removeEventListener?.("change",update);
+    mobile.addEventListener?.("change", update);
+    reduced.addEventListener?.("change", update);
+    return () => {
+      mobile.removeEventListener?.("change", update);
+      reduced.removeEventListener?.("change", update);
     };
-  },[]);
-  if(liteMode)return <div className="mn27-scene-layer mn27-scene-lite" aria-hidden="true"><div className="mn27-scene-lite-ring"/><div className="mn27-scene-lite-core">MN</div><div className="mn27-scene-lite-grid"/></div>;
-  return <div className="mn27-scene-layer" aria-hidden="true"><Canvas camera={{position:[0,0,7.4],fov:38}} dpr={[1,1.2]} gl={{alpha:true,antialias:false,powerPreference:"low-power"}}><SceneContents/></Canvas></div>;
+  }, []);
+  if (liteMode) return <div className="mn27-scene-layer mn27-scene-lite" aria-hidden="true"><div className="mn27-scene-lite-ring" /><div className="mn27-scene-lite-core">MN</div><div className="mn27-scene-lite-grid" /></div>;
+  return <div className="mn27-scene-layer" aria-hidden="true"><Canvas camera={{ position: [0, 0, 7.3], fov: 38 }} dpr={[1, 1.2]} gl={{ alpha: true, antialias: false, powerPreference: "low-power" }}><SceneContents /></Canvas></div>;
 }
