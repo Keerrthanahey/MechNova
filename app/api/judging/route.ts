@@ -192,7 +192,8 @@ export async function POST(request: NextRequest) {
       }
       const judgeId = admin ? "admin" : identity!.judgeId!;
       const judgeName = admin ? "Administrator" : judgeId;
-      const feedback = typeof body.feedback === "string" ? body.feedback.slice(0, 2000) : "";
+      const feedback = typeof body.feedback === "string" ? body.feedback.trim().slice(0, 2000) : "";
+      if (feedback.length < 5) return NextResponse.json({ error: "Judge remarks are required (minimum 5 characters) for every round score." }, { status: 400 });
       await sql`INSERT INTO mechnova_judging_scores (team_id, round_no, criteria, total, feedback, judge_name, judge_id)
         VALUES (${teamId}, ${round}, ${JSON.stringify(clean)}::jsonb, ${total}, ${feedback}, ${judgeName}, ${judgeId})
         ON CONFLICT (team_id, round_no, judge_id) DO UPDATE SET criteria=EXCLUDED.criteria, total=EXCLUDED.total,
