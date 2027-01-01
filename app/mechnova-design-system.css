@@ -40,7 +40,6 @@ body::after{display:none!important}
   color:var(--mn-ink)!important;font-family:var(--mn-font)!important;
 }
 .mn27::before,.mn-page::before{display:none!important}
-.mn27>*,.mn-page>*,.mn-board-shell>*,.mn-judge-shell>*,.mn-att>*{position:relative;z-index:1}
 
 /* One canvas for the entire experience. Sections are separated by rhythm,
    not by coloured bands or arbitrary gradients. */
