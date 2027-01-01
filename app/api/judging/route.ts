@@ -201,6 +201,29 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ ok: true, total });
     }
 
+    if (body.action === "publishTrack") {
+      if (admin || !identity?.judgeId || !judgeTrack) return NextResponse.json({ error: "Track judge access is required." }, { status: 403 });
+      const teamRows = await sql`SELECT md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) AS team_id
+        FROM mechnova_registrations
+        WHERE TRIM(track) = ${judgeTrack}
+        GROUP BY COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text), COALESCE(NULLIF(TRIM(team_name), ''), full_name), college`;
+      if (!teamRows.length) return NextResponse.json({ error: "There are no registered teams in your track yet." }, { status: 404 });
+      const ids = teamRows.map((row: { team_id: string }) => row.team_id);
+      const progress = await sql`SELECT t.team_id, jt.shortlist_status,
+          COUNT(DISTINCT s.round_no)::int AS completed_rounds
+        FROM UNNEST(${ids}::text[]) AS t(team_id)
+        LEFT JOIN mechnova_judging_teams jt ON jt.team_id = t.team_id
+        LEFT JOIN mechnova_judging_scores s ON s.team_id = t.team_id AND s.round_no IN (0,1,2)
+        GROUP BY t.team_id, jt.shortlist_status`;
+      const shortlistedRows = progress.filter((row: { shortlist_status: string | null }) => row.shortlist_status === "Shortlisted");
+      const incomplete = shortlistedRows.filter((row: { completed_rounds: number }) => Number(row.completed_rounds) !== 3);
+      if (!shortlistedRows.length) return NextResponse.json({ error: "No teams have been shortlisted yet. Round 0 results will be imported on 7 January before publishing." }, { status: 409 });
+      if (incomplete.length) return NextResponse.json({ error: `${incomplete.length} shortlisted team(s) still have incomplete Round 0, Round 1 or Round 2 scores. Save all marks before publishing this track.` }, { status: 409 });
+      await sql`UPDATE mechnova_judging_teams SET is_public = TRUE, updated_at = NOW()
+        WHERE team_id = ANY(${shortlistedRows.map((row: { team_id: string }) => row.team_id)}::text[])`;
+      return NextResponse.json({ ok: true, published: shortlistedRows.length, track: judgeTrack });
+    }
+
     if (body.action === "publish") {
       if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to publish results." }, { status: 403 });
       if (typeof body.isPublic !== "boolean") return NextResponse.json({ error: "Invalid publication setting." }, { status: 400 });
