@@ -175,7 +175,7 @@ export async function POST(request: NextRequest) {
       if (round > 0 && progression[0]?.shortlist_status !== "Shortlisted") {
         return NextResponse.json({ error: "Only teams shortlisted after Round 0 may be scored in Rounds 1 and 2." }, { status: 403 });
       }
-      const rubric = RUBRICS[round as 1 | 2];
+      const rubric = RUBRICS[round as 0 | 1 | 2];
       const values = body.criteria as Record<string, unknown>;
       if (!values || typeof values !== "object") return NextResponse.json({ error: "Enter marks for every criterion." }, { status: 400 });
       let total = 0;
