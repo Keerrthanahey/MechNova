@@ -311,3 +311,8 @@ body::after{display:none!important}
 .mn27-metrics small{font:500 9px/1.5 var(--mn-mono)!important;color:#9690a2!important;letter-spacing:.04em!important}
 @media(max-width:760px){.mn27-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.mn27-metrics article{padding:17px 14px!important}}
 @media(max-width:360px){.mn27-metrics{grid-template-columns:1fr!important}}
+
+/* The reference keeps the top frame quiet: remove duplicate ticker strips
+   and live pointer coordinates, retain only the slim scroll progress line. */
+.mn27-ticker,.mn-page-ticker,.mn27-coordinate-readout{display:none!important}
+.mn27-nav,.mn-page-nav{top:0!important}
