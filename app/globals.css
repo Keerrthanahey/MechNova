@@ -2895,3 +2895,9 @@ body { overflow-x: clip; }
 
 /* Judge scoring: make the score total and written assessment prominent. */
 .mn-judge-score-total{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:18px 0 12px;padding:16px 18px;border:1px solid var(--mn-line,rgba(255,255,255,.14));background:rgba(0,240,255,.045);border-radius:12px}.mn-judge-score-total>span{font-size:11px;letter-spacing:.12em;font-weight:700}.mn-judge-score-total>strong{font-size:26px;font-variant-numeric:tabular-nums}.mn-judge-score-total>strong small{font-size:13px;opacity:.65}.mn-judge-required{margin-left:8px;color:#ff805f;font-size:10px;letter-spacing:.08em}.mn-judge-field>small{display:block;margin-top:6px;opacity:.65;font-size:11px}
+
+
+.mn-judge-stage-notice{margin:18px 0;padding:18px 20px;border:1px solid rgba(0,240,255,.22);border-left:3px solid #00b9c7;background:rgba(0,180,190,.055);border-radius:10px;color:inherit}
+.mn-judge-stage-notice>b{display:block;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.mn-judge-stage-notice>p{margin:8px 0;color:var(--mn-muted,#9aa4b2);font-size:13px;line-height:1.65}
+.mn-judge-stage-notice>small{display:block;color:var(--mn-muted,#9aa4b2);font-size:11px;line-height:1.5}
