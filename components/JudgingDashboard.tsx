@@ -15,6 +15,7 @@ export default function JudgingDashboard() {
   const [accessKey,setAccessKey]=useState("");
   const [role,setRole]=useState<"admin"|"judge"|null>(null);
   const [assignedTrack,setAssignedTrack]=useState<string|null>(null);
+  const [selectedTrack,setSelectedTrack]=useState("Pending track selection");
   const [authenticated,setAuthenticated]=useState(false);
   const [teams,setTeams]=useState<Team[]>([]);
   const [scores,setScores]=useState<Score[]>([]);
@@ -60,6 +61,7 @@ export default function JudgingDashboard() {
     setMarks(next);setFeedback(currentScore?.feedback||"");
   },[selected,round,scores,rubrics,criteria,currentScore?.criteria,currentScore?.feedback]);
   useEffect(()=>{setReviewNote(currentStatus?.shortlist_note||"");},[selected,currentStatus?.shortlist_note]);
+  useEffect(()=>{setSelectedTrack(currentTeam?.track||"Pending track selection");},[selected,currentTeam?.track]);
 
   async function post(payload:Record<string,unknown>,success:string){
     setBusy(true);setError("");setMessage("");
@@ -92,7 +94,7 @@ export default function JudgingDashboard() {
       <section className="mn-judge-score-panel">
         {role==="admin"&&<><div className="mn-judge-subhead"><ClipboardCheck size={16}/> ROUND 0 · PPT SHORTLIST <span>ADMIN CONTROL</span></div>
         {currentTeam?<><div className="mn-judge-selected"><div><small>SELECTED TEAM</small><h2>{currentTeam.team_name}</h2><p>{currentTeam.college} · {currentTeam.track}</p></div><span>{currentTeam.registered_members} MEMBERS</span></div>
-          {role==="admin"?<><label className="mn-judge-field">PPT REVIEW STATUS<select value={currentStatus?.shortlist_status||"Pending"} onChange={e=>void post({action:"shortlist",teamId:selected,status:e.target.value,note:reviewNote},"Round 0 status updated.")}><option>Pending</option><option>Shortlisted</option><option>Rejected</option><option>Needs Review</option></select></label>
+          {role==="admin"?<><label className="mn-judge-field">ASSIGN TEAM TRACK<select value={selectedTrack} onChange={e=>setSelectedTrack(e.target.value)}><option value="Pending track selection">Pending track selection</option><option>Machine Design &amp; Mechanism</option><option>Thermal &amp; Energy Systems</option><option>Sustainable Energy and Materials</option><option>Robotics &amp; Automation</option><option>Automobile Innovation</option></select></label><button className="mn-judge-save" disabled={busy||selectedTrack==="Pending track selection"} onClick={()=>void post({action:"assignTrack",teamId:selected,track:selectedTrack},"Team track assigned.")}><Save size={17}/> SAVE TEAM TRACK</button><label className="mn-judge-field">PPT REVIEW STATUS<select value={currentStatus?.shortlist_status||"Pending"} onChange={e=>void post({action:"shortlist",teamId:selected,status:e.target.value,note:reviewNote},"Round 0 status updated.")}><option>Pending</option><option>Shortlisted</option><option>Rejected</option><option>Needs Review</option></select></label>
           <label className="mn-judge-field">PRIVATE REVIEW NOTE<textarea value={reviewNote} onChange={e=>setReviewNote(e.target.value)} rows={3} placeholder="Internal notes for the organising team"/></label>
           <button className="mn-judge-save" disabled={busy} onClick={()=>void post({action:"shortlist",teamId:selected,status:currentStatus?.shortlist_status||"Pending",note:reviewNote},"Round 0 review saved.")}><Save size={17}/> SAVE SHORTLIST DECISION</button></>:<p className="mn-judge-note">Round 0 PPT shortlisting is handled by the organising team. Only shortlisted teams can be scored in the technical rounds.</p>}
         </>:<p className="mn-judge-empty">No registered teams are in the database yet. Import the Unstop registration export after downloading it.</p>}
