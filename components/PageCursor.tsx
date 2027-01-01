@@ -63,8 +63,8 @@ export default function PageCursor() {
         const rect=activeTilt.getBoundingClientRect();
         const px=(x-rect.left)/rect.width;
         const py=(y-rect.top)/rect.height;
-        const rx=(.5-py)*3.2;
-        const ry=(px-.5)*3.2;
+        const rx=(.5-py)*1.8;
+        const ry=(px-.5)*1.8;
         activeTilt.style.transform=`perspective(900px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-2px)`;
       }
     };
