@@ -12,6 +12,7 @@ import { REGISTRATION_URL } from "@/lib/site";
 import TiltCard from "@/components/TiltCard";
 import ScrollReveal from "@/components/ScrollReveal";
 import PageExperience from "@/components/PageExperience";
+import EventMetrics from "@/components/EventMetrics";
 
 const asmeUrl = "https://asme-vit-chennai-student-chapter.vercel.app/";
 
@@ -175,6 +176,7 @@ export default function Home() {
           <a className="mn27-textlink" href="#tracks">EXPLORE THE FIVE TRACKS <ArrowUpRight size={14} /></a>
         </div>
       </div>
+      <EventMetrics />
     </section>
 
     <section className="mn27-roadmap" id="roadmap">
