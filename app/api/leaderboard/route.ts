@@ -15,7 +15,7 @@ export async function GET() {
     const [teams, scores, published] = await Promise.all([
       sql`SELECT md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) AS team_id,
         COALESCE(NULLIF(TRIM(team_name), ''), full_name) AS team_name, college, track,
-        COUNT(*)::int AS registered_members, MAX(team_size)::int AS declared_team_size
+        COUNT(*)::int AS registered_members
         FROM mechnova_registrations
         GROUP BY COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text),
           COALESCE(NULLIF(TRIM(team_name), ''), full_name), college, track`,
@@ -28,15 +28,17 @@ export async function GET() {
     const visible = new Set(publicRows.map((item) => item.team_id));
     const result = teamRows.filter((team) => visible.has(team.team_id)).map((team) => {
       const own = scoreRows.filter((score) => score.team_id === team.team_id);
-      const r0 = own.find((score) => score.round_no === 0);
-      const r1 = own.find((score) => score.round_no === 1);
-      const r2 = own.find((score) => score.round_no === 2);
+      const mean = (round: number) => {
+        const entries = own.filter((score) => score.round_no === round);
+        return entries.length ? entries.reduce((sum, score) => sum + Number(score.total), 0) / entries.length : null;
+      };
+      const round0 = mean(0), round1 = mean(1), round2 = mean(2);
+      const available = [round0, round1, round2].filter((value): value is number => value !== null);
       return {
         teamId: team.team_id, teamName: team.team_name, college: team.college, track: team.track,
-        members: team.registered_members, round0: r0 ? Number(r0.total) : null, round1: r1 ? Number(r1.total) : null,
-        round2: r2 ? Number(r2.total) : null,
-        total: own.reduce((sum, score) => sum + Number(score.total), 0),
-        roundsCompleted: own.length,
+        members: team.registered_members, round0, round1, round2,
+        total: available.reduce((sum, value) => sum + value, 0),
+        roundsCompleted: available.length,
         finalist: publicRows.some((item) => item.team_id === team.team_id && item.is_finalist)
       };
     });
