@@ -53,10 +53,10 @@ export async function GET(request: NextRequest) {
     const [teams, scores, statuses] = await Promise.all([
       sql`SELECT md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) AS team_id,
         COALESCE(NULLIF(TRIM(team_name), ''), full_name) AS team_name,
-        college, track, COUNT(*)::int AS registered_members, MAX(team_size)::int AS declared_team_size
+        college, MAX(track) AS track, COUNT(*)::int AS registered_members, MAX(team_size)::int AS declared_team_size
         FROM mechnova_registrations
         GROUP BY COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text),
-          COALESCE(NULLIF(TRIM(team_name), ''), full_name), college, track
+          COALESCE(NULLIF(TRIM(team_name), ''), full_name), college
         ORDER BY team_name ASC`,
       admin
         ? sql`SELECT team_id, round_no, criteria, total, feedback, judge_name, judge_id, updated_at
