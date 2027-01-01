@@ -22,7 +22,7 @@ export default function JudgingDashboard() {
   const [statuses,setStatuses]=useState<Record<string,TeamStatus>>({});
   const [rubrics,setRubrics]=useState<Rubrics>({});
   const [selected,setSelected]=useState("");
-  const [round,setRound]=useState(1);
+  const [round,setRound]=useState(0);
   const [marks,setMarks]=useState<Record<string,string>>({});
   const [feedback,setFeedback]=useState("");
   const [reviewNote,setReviewNote]=useState("");
@@ -43,7 +43,7 @@ export default function JudgingDashboard() {
       setTeams(data.teams||[]);setScores(data.scores||[]);setRubrics(data.rubrics||{});setAssignedTrack(data.assignedTrack||null);
       const next:Record<string,TeamStatus>={};
       ((data.statuses||[]) as TeamStatus[]).forEach(s=>{next[s.team_id]=s;});
-      setStatuses(next);setAuthenticated(true);const nextRole=data.role||"admin";setRole(nextRole);if(nextRole==="judge")setRound(1);setSelected(current=>nextRole==="judge"?(data.teams?.[0]?.team_id||""):(data.teams?.some((t:Team)=>t.team_id===current)?current:(data.teams?.[0]?.team_id||"")));
+      setStatuses(next);setAuthenticated(true);const nextRole=data.role||"admin";setRole(nextRole);if(nextRole==="judge")setRound(0);setSelected(current=>nextRole==="judge"?(data.teams?.[0]?.team_id||""):(data.teams?.some((t:Team)=>t.team_id===current)?current:(data.teams?.[0]?.team_id||"")));
       setMessage("Judging data loaded.");
     }catch(e){setAuthenticated(false);setError(e instanceof Error?e.message:"Unable to connect.");}
     finally{setBusy(false);}
@@ -109,8 +109,8 @@ export default function JudgingDashboard() {
         </>:<p className="mn-judge-empty">No registered teams are in the database yet. Import the Unstop registration export after downloading it.</p>}
         </>}
         <div className="mn-judge-divider"/>
-        <div className="mn-judge-subhead">TECHNICAL ROUND SCORING <span>ROUND 1: 30 · ROUND 2: 50</span></div>
-        <div className="mn-judge-round-tabs">{[1,2].map(r=><button key={r} className={round===r?"active":""} onClick={()=>setRound(r)}>ROUND {r}<small>{r===1?30:50} MARKS</small></button>)}</div>
+        <div className="mn-judge-subhead">ROUND-WISE SCORING <span>ROUND 0: 20 · ROUND 1: 30 · ROUND 2: 50</span></div>
+        <div className="mn-judge-round-tabs">{[0,1,2].map(r=><button key={r} className={round===r?"active":""} onClick={()=>setRound(r)}>ROUND {r}<small>{r===0?20:r===1?30:50} MARKS</small></button>)}</div>
         {currentTeam?<><div className="mn-judge-criteria">{criteria.map(c=><label key={c.key}><span>{c.label}<small>MAX {c.max} MARKS</small></span><input type="number" min="0" max={c.max} step="0.5" value={marks[c.key]??""} onChange={e=>setMarks(old=>({...old,[c.key]:e.target.value}))} placeholder="0"/><b>/ {c.max}</b></label>)}</div>
           <label className="mn-judge-field">FEEDBACK / NOTES<textarea value={feedback} onChange={e=>setFeedback(e.target.value)} rows={3} placeholder="Optional feedback for the team or organisers"/></label>
           <button className="mn-judge-save" onClick={()=>void saveScore()} disabled={busy||criteria.some(c=>marks[c.key]===""||!Number.isFinite(Number(marks[c.key]))||Number(marks[c.key])<0||Number(marks[c.key])>c.max)}><Save size={17}/>{busy?"SAVING...":"SAVE ROUND "+round+" MARKS"}</button>
