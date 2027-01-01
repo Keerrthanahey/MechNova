@@ -3,6 +3,7 @@ import "./globals.css";
 import "./cyber-industrial.css";
 import "./judging.css";
 import "./mechnova-overrides.css";
+import "./mechnova-design-system.css";
 import SmoothScroll from "@/components/SmoothScroll";
 import PageCursor from "@/components/PageCursor";
 import PageMotion from "@/components/PageMotion";
