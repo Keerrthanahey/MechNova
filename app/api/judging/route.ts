@@ -62,7 +62,7 @@ export async function GET(request: NextRequest) {
         ? sql`SELECT team_id, round_no, criteria, total, feedback, judge_name, judge_id, updated_at
             FROM mechnova_judging_scores WHERE round_no IN (0, 1, 2) ORDER BY round_no, judge_id`
         : sql`SELECT team_id, round_no, criteria, total, feedback, judge_name, judge_id, updated_at
-            FROM mechnova_judging_scores WHERE round_no IN (1, 2) AND judge_id = ${judgeId} ORDER BY round_no`,
+            FROM mechnova_judging_scores WHERE round_no IN (0, 1, 2) AND judge_id = ${judgeId} ORDER BY round_no`,
       admin
         ? sql`SELECT team_id, is_finalist, finalist_note, shortlist_status, shortlist_note, is_public
             FROM mechnova_judging_teams`
@@ -169,10 +169,10 @@ export async function POST(request: NextRequest) {
 
     if (body.action === "score") {
       const round = Number(body.round);
-      if (![1, 2].includes(round)) return NextResponse.json({ error: "Only Rounds 1 and 2 can be scored here. Round 0 is managed from the organising team's Excel shortlist." }, { status: 400 });
+      if (![0, 1, 2].includes(round)) return NextResponse.json({ error: "Choose Round 0, 1 or 2." }, { status: 400 });
       if (!admin && !identity?.judgeId) return NextResponse.json({ error: "Your individual judge identity is missing. Sign in again." }, { status: 401 });
-      const progression = await sql`SELECT shortlist_status FROM mechnova_judging_teams WHERE team_id = ${teamId} LIMIT 1`;
-      if (progression[0]?.shortlist_status !== "Shortlisted") {
+      const progression = round === 0 ? [] : await sql`SELECT shortlist_status FROM mechnova_judging_teams WHERE team_id = ${teamId} LIMIT 1`;
+      if (round > 0 && progression[0]?.shortlist_status !== "Shortlisted") {
         return NextResponse.json({ error: "Only teams shortlisted after Round 0 may be scored in Rounds 1 and 2." }, { status: 403 });
       }
       const rubric = RUBRICS[round as 1 | 2];
