@@ -93,7 +93,7 @@ export async function POST(request: NextRequest) {
     const judgeTrack = identity?.judgeId ? JUDGE_TRACKS[identity.judgeId] : undefined;
     if (!admin && !judgeTrack) return NextResponse.json({ error: "Your account has no track assignment. Contact the administrator." }, { status: 403 });
     const valid = await sql`SELECT track FROM (
-      SELECT DISTINCT md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) AS team_id
+      SELECT DISTINCT md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) AS team_id, track
       FROM mechnova_registrations
     ) grouped WHERE team_id = ${teamId} LIMIT 1`;
     if (!valid.length) return NextResponse.json({ error: "Team not found in registrations." }, { status: 404 });
