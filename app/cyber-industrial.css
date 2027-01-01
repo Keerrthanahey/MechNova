@@ -722,3 +722,24 @@ body::after { opacity:.025 !important; }
   body::before { animation:none !important; }
   .mn27 *, .mn-page * { scroll-behavior:auto !important; }
 }
+
+/* Persistent 3D layer: the mechanical core follows the full page scroll. */
+.mn-page-visual-layer {
+  position:fixed !important;
+  inset:0 !important;
+  width:100vw !important;
+  height:100vh !important;
+  z-index:0 !important;
+  opacity:.3 !important;
+  pointer-events:none !important;
+  overflow:hidden !important;
+}
+.mn27-hero,.mn27-about,.mn27-roadmap,.mn27-tracks,.mn27-register-panel,.mn-unified-faq,.mn27-contact,.mn27-footer {
+  position:relative !important;
+  z-index:1 !important;
+}
+.mn27-hero { isolation:isolate; }
+.mn27-centered-content,.mn27-centered-bottom,.mn27-nav,.mn27-ticker { position:relative; z-index:2; }
+@media(max-width:760px) {
+  .mn-page-visual-layer { opacity:.12 !important; }
+}
