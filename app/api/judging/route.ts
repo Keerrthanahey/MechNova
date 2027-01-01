@@ -135,7 +135,7 @@ export async function POST(request: NextRequest) {
     if (body.action === "deleteTeam") {
       if (!valid.length || (!admin && String(valid[0].track || "").trim() !== judgeTrack)) return NextResponse.json({ error: "Team not found in your track." }, { status: 404 });
       const rows = await sql`SELECT id FROM mechnova_registrations WHERE md5(COALESCE(NULLIF(LOWER(TRIM(team_name)),''),$i$individual:$i$ || id::text) || $p$|$p$ || LOWER(TRIM(college)))=${teamId}`;
-      await sql`DELETE FROM mechnova_registrations WHERE id = ANY(${rows.map((r: {id:number})=>Number(r.id))}::bigint[])`;
+      await sql`DELETE FROM mechnova_registrations WHERE id = ANY(${rows.map(r=>Number(r.id))}::bigint[])`;
       await sql`DELETE FROM mechnova_judging_scores WHERE team_id=${teamId}`;
       await sql`DELETE FROM mechnova_judging_teams WHERE team_id=${teamId}`;
       return NextResponse.json({ ok: true });
