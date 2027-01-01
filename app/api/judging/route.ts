@@ -169,10 +169,10 @@ export async function POST(request: NextRequest) {
 
     if (body.action === "score") {
       const round = Number(body.round);
-      if (![0, 1, 2].includes(round)) return NextResponse.json({ error: "Choose Round 0, 1 or 2." }, { status: 400 });
+      if (![1, 2].includes(round)) return NextResponse.json({ error: "Round 0 is organiser-managed and imported from the official Excel sheet. Judges can score only Rounds 1 and 2." }, { status: 403 });
       if (!admin && !identity?.judgeId) return NextResponse.json({ error: "Your individual judge identity is missing. Sign in again." }, { status: 401 });
-      const progression = round === 0 ? [] : await sql`SELECT shortlist_status FROM mechnova_judging_teams WHERE team_id = ${teamId} LIMIT 1`;
-      if (round > 0 && progression[0]?.shortlist_status !== "Shortlisted") {
+      const progression = await sql`SELECT shortlist_status FROM mechnova_judging_teams WHERE team_id = ${teamId} LIMIT 1`;
+      if (progression[0]?.shortlist_status !== "Shortlisted") {
         return NextResponse.json({ error: "Only teams shortlisted after Round 0 may be scored in Rounds 1 and 2." }, { status: 403 });
       }
       const rubric = RUBRICS[round as 0 | 1 | 2];
@@ -193,7 +193,7 @@ export async function POST(request: NextRequest) {
       const judgeId = admin ? "admin" : identity!.judgeId!;
       const judgeName = admin ? "Administrator" : judgeId;
       const feedback = typeof body.feedback === "string" ? body.feedback.trim().slice(0, 2000) : "";
-      if (feedback.length < 5) return NextResponse.json({ error: "Judge remarks are required (minimum 5 characters) for every round score." }, { status: 400 });
+      if (feedback.length < 5) return NextResponse.json({ error: "Judge remarks are required (minimum 5 characters) for every Round 1 and Round 2 score." }, { status: 400 });
       await sql`INSERT INTO mechnova_judging_scores (team_id, round_no, criteria, total, feedback, judge_name, judge_id)
         VALUES (${teamId}, ${round}, ${JSON.stringify(clean)}::jsonb, ${total}, ${feedback}, ${judgeName}, ${judgeId})
         ON CONFLICT (team_id, round_no, judge_id) DO UPDATE SET criteria=EXCLUDED.criteria, total=EXCLUDED.total,
