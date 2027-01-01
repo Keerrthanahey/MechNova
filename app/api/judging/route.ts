@@ -97,8 +97,8 @@ export async function POST(request: NextRequest) {
       SELECT DISTINCT md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) AS team_id, track
       FROM mechnova_registrations
     ) grouped WHERE team_id = ${teamId} LIMIT 1`;
-    if (!valid.length) return NextResponse.json({ error: "Team not found in registrations." }, { status: 404 });
-    if (!admin && String(valid[0].track || "").trim() !== judgeTrack) return NextResponse.json({ error: "This team is outside your assigned track." }, { status: 403 });
+    if (body.action !== "addTeam" && !valid.length) return NextResponse.json({ error: "Team not found in registrations." }, { status: 404 });
+    if (body.action !== "addTeam" && !admin && String(valid[0].track || "").trim() !== judgeTrack) return NextResponse.json({ error: "This team is outside your assigned track." }, { status: 403 });
 
     if (body.action === "addTeam") {
       const teamName = typeof body.teamName === "string" ? body.teamName.trim().slice(0,160) : "";
