@@ -33,8 +33,8 @@ export default function PageMotion() {
         element.classList.add("is-visible");
         const control = animate(
           element,
-          { opacity: [0, 1], y: [26, 0] },
-          { duration: 0.72, ease: [0.22, 1, 0.36, 1] }
+          { opacity: [0, 1], y: [16, 0], scale: [0.985, 1] },
+          { duration: 0.56, delay: Number(element.dataset.revealDelay || 0) * 0.045, ease: [0.22, 1, 0.36, 1] }
         );
         controls.push(control);
         observer.unobserve(element);
@@ -43,7 +43,7 @@ export default function PageMotion() {
 
     candidates.forEach((element, index) => {
       element.classList.add("mn-reveal");
-      element.dataset.revealDelay = String(index % 4);
+      element.dataset.revealDelay = String(index % 3);
       observer.observe(element);
     });
 
