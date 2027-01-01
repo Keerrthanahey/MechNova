@@ -14,6 +14,7 @@ type TeamStatus = { team_id:string; is_finalist:boolean; shortlist_status:Review
 export default function JudgingDashboard() {
   const [accessKey,setAccessKey]=useState("");
   const [role,setRole]=useState<"admin"|"judge"|null>(null);
+  const [assignedTrack,setAssignedTrack]=useState<string|null>(null);
   const [authenticated,setAuthenticated]=useState(false);
   const [teams,setTeams]=useState<Team[]>([]);
   const [scores,setScores]=useState<Score[]>([]);
@@ -35,10 +36,10 @@ export default function JudgingDashboard() {
       const response=await fetch("/api/judging",{cache:"no-store"});
       const data=await response.json();
       if(!response.ok){if(response.status!==401)throw new Error(data.error||"Unable to load judging data.");setAuthenticated(false);return;}
-      setTeams(data.teams||[]);setScores(data.scores||[]);setRubrics(data.rubrics||{});
+      setTeams(data.teams||[]);setScores(data.scores||[]);setRubrics(data.rubrics||{});setAssignedTrack(data.assignedTrack||null);
       const next:Record<string,TeamStatus>={};
       ((data.statuses||[]) as TeamStatus[]).forEach(s=>{next[s.team_id]=s;});
-      setStatuses(next);setAuthenticated(true);const nextRole=data.role||"admin";setRole(nextRole);if(nextRole==="judge")setRound(1);setSelected(current=>current||data.teams?.[0]?.team_id||"");
+      setStatuses(next);setAuthenticated(true);const nextRole=data.role||"admin";setRole(nextRole);if(nextRole==="judge")setRound(1);setSelected(current=>nextRole==="judge"?(data.teams?.[0]?.team_id||""):(data.teams?.some((t:Team)=>t.team_id===current)?current:(data.teams?.[0]?.team_id||"")));
       setMessage("Judging data loaded.");
     }catch(e){setAuthenticated(false);setError(e instanceof Error?e.message:"Unable to connect.");}
     finally{setBusy(false);}
@@ -76,7 +77,7 @@ export default function JudgingDashboard() {
     await post({action:"score",teamId:selected,round,criteria:criteriaValues,feedback},"Round "+round+" marks saved.");
   }
   async function signIn(){setBusy(true);setError("");try{const response=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accessKey})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to sign in.");setRole(data.role);setAccessKey("");await load();}catch(e){setError(e instanceof Error?e.message:"Unable to sign in.");}finally{setBusy(false);}}
-  async function logout(){try{await fetch("/api/auth/logout",{method:"POST"});}finally{setAuthenticated(false);setRole(null);setTeams([]);setScores([]);setStatuses({});setMessage("");setError("");}}
+  async function logout(){try{await fetch("/api/auth/logout",{method:"POST"});}finally{setAuthenticated(false);setRole(null);setAssignedTrack(null);setTeams([]);setScores([]);setStatuses({});setMessage("");setError("");}}
 
   if(!authenticated)return <main className="mn-judge-shell"><section className="mn-judge-login"><div className="mn-judge-brand">MN<span>/</span>27 <small>MECHNOVA JUDGING DESK</small></div><LockKeyhole size={30}/><h1>JUDGING<br/><em>ACCESS.</em></h1><p>Sign in with your administrator or judge access key. Permissions depend on your assigned role.</p><form onSubmit={e=>{e.preventDefault();void signIn();}}><label>ADMIN OR JUDGE ACCESS KEY</label><input type="password" value={accessKey} onChange={e=>setAccessKey(e.target.value)} required autoComplete="current-password"/><button disabled={busy||!accessKey}>{busy?"VERIFYING...":"OPEN JUDGING DESK"}</button></form>{error&&<p className="mn-judge-error">{error}</p>}</section></main>;
 
@@ -84,17 +85,18 @@ export default function JudgingDashboard() {
   const totals=teams.map(team=>({team,r0:average(team.team_id,0),r1:average(team.team_id,1),r2:average(team.team_id,2)}));
   return <main className="mn-judge-shell">
     <header className="mn-judge-header"><Link href="/" className="mn-judge-brand">MN<span>/</span>27 <small>JUDGING & RESULTS</small></Link><div>{role==="admin"&&<a href="/attendance">ATTENDANCE</a>}<a href="/leaderboard" target="_blank" rel="noreferrer">PUBLIC LEADERBOARD ↗</a><a href="/rubrics" target="_blank" rel="noreferrer">JUDGING RUBRICS ↗</a><span className="mn-judge-role">{role==="admin"?"ADMINISTRATOR":"JUDGE"} ACCESS</span><button onClick={()=>void load()} disabled={busy}><RefreshCw size={15}/> REFRESH</button><button onClick={logout}><LogOut size={15}/> LOG OUT</button></div></header>
-    <section className="mn-judge-title"><div><span>ASME VIT CHENNAI · PRIVATE CONSOLE</span><h1>SCORING <em>CONTROL.</em></h1><p>Round 0 shortlist is managed by organisers. Judges score shortlisted teams in Rounds 1 and 2.</p></div><div className="mn-judge-kpis"><div><b>{teams.length}</b><span>REGISTERED TEAMS</span></div><div><b>{shortlisted}</b><span>SHORTLISTED</span></div><div><b>{published}</b><span>PUBLISHED</span></div></div></section>
+    <section className="mn-judge-title"><div><span>ASME VIT CHENNAI · PRIVATE CONSOLE</span><h1>SCORING <em>CONTROL.</em></h1><p>{role==="judge"?(assignedTrack?`Your assigned track: ${assignedTrack}. Evaluate every shortlisted team in this track for Rounds 1 and 2.`:"Your track assignment is not configured. Contact the administrator."):"Round 0 shortlist is managed by organisers. Review all tracks and manage technical scoring and publication."}</p></div><div className="mn-judge-kpis"><div><b>{teams.length}</b><span>REGISTERED TEAMS</span></div><div><b>{shortlisted}</b><span>SHORTLISTED</span></div><div><b>{published}</b><span>PUBLISHED</span></div></div></section>
     {message&&<p className="mn-judge-success"><CheckCircle2 size={16}/>{message}</p>}{error&&<p className="mn-judge-error">{error}</p>}
     <section className="mn-judge-workspace">
       <aside className="mn-judge-team-list"><div className="mn-judge-subhead"><Users size={17}/> TEAMS <span>{filtered.length}</span></div><label className="mn-judge-search"><Search size={15}/><input placeholder="Search team, college, track" value={query} onChange={e=>setQuery(e.target.value)}/></label>{filtered.map(team=><button key={team.team_id} className={selected===team.team_id?"active":""} onClick={()=>setSelected(team.team_id)}><b>{team.team_name}</b><small>{team.college}</small><span>{team.track}</span><i>{statuses[team.team_id]?.shortlist_status||"Pending"}</i>{statuses[team.team_id]?.is_public&&<i>PUBLIC</i>}</button>)}</aside>
       <section className="mn-judge-score-panel">
-        <div className="mn-judge-subhead"><ClipboardCheck size={16}/> ROUND 0 · PPT SHORTLIST <span>ADMIN CONTROL</span></div>
+        {role==="admin"&&<><div className="mn-judge-subhead"><ClipboardCheck size={16}/> ROUND 0 · PPT SHORTLIST <span>ADMIN CONTROL</span></div>
         {currentTeam?<><div className="mn-judge-selected"><div><small>SELECTED TEAM</small><h2>{currentTeam.team_name}</h2><p>{currentTeam.college} · {currentTeam.track}</p></div><span>{currentTeam.registered_members} MEMBERS</span></div>
           {role==="admin"?<><label className="mn-judge-field">PPT REVIEW STATUS<select value={currentStatus?.shortlist_status||"Pending"} onChange={e=>void post({action:"shortlist",teamId:selected,status:e.target.value,note:reviewNote},"Round 0 status updated.")}><option>Pending</option><option>Shortlisted</option><option>Rejected</option><option>Needs Review</option></select></label>
           <label className="mn-judge-field">PRIVATE REVIEW NOTE<textarea value={reviewNote} onChange={e=>setReviewNote(e.target.value)} rows={3} placeholder="Internal notes for the organising team"/></label>
           <button className="mn-judge-save" disabled={busy} onClick={()=>void post({action:"shortlist",teamId:selected,status:currentStatus?.shortlist_status||"Pending",note:reviewNote},"Round 0 review saved.")}><Save size={17}/> SAVE SHORTLIST DECISION</button></>:<p className="mn-judge-note">Round 0 PPT shortlisting is handled by the organising team. Only shortlisted teams can be scored in the technical rounds.</p>}
         </>:<p className="mn-judge-empty">No registered teams are in the database yet. Import the Unstop registration export after downloading it.</p>}
+        </>}
         <div className="mn-judge-divider"/>
         <div className="mn-judge-subhead">TECHNICAL ROUND SCORING <span>ROUND 1: 30 · ROUND 2: 50</span></div>
         <div className="mn-judge-round-tabs">{[1,2].map(r=><button key={r} className={round===r?"active":""} onClick={()=>setRound(r)}>ROUND {r}<small>{r===1?30:50} MARKS</small></button>)}</div>
