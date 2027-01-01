@@ -29,14 +29,13 @@ const RUBRICS = {
   ]
 } as const;
 
-const JUDGE_TRACKS: Record<string, string> = {
-  "track-01": "Machine Design & Mechanism",
-  "track-02": "Thermal & Energy Systems",
-  "track-03": "Sustainable Energy and Materials",
-  "track-04": "Robotics & Automation",
-  "track-05": "Automobile Innovation"
-};
-const TRACK_OPTIONS = Object.values(JUDGE_TRACKS);
+const TRACK_OPTIONS = [
+  "Machine Design & Mechanism",
+  "Thermal & Energy Systems",
+  "Sustainable Energy and Materials",
+  "Robotics & Automation",
+  "Automobile Innovation"
+];
 
 function database() {
   if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not configured");
