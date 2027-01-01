@@ -90,7 +90,7 @@ export default function JudgingDashboard() {
     for(const c of criteria){const v=marks[c.key];if(v===""||!Number.isFinite(Number(v))) {setError("Enter a mark for every criterion.");return;}criteriaValues[c.key]=Number(v);}
     await post({action:"score",teamId:selected,round,criteria:criteriaValues,feedback},"Round "+round+" marks saved.");
   }
-  async function signIn(){setBusy(true);setError("");try{const response=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accessKey,trackId:loginTrack,email:judgeEmail})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to sign in.");setRole(data.role);setAccessKey("");await load();}catch(e){setError(e instanceof Error?e.message:"Unable to sign in.");}finally{setBusy(false);}}
+  async function signIn(){setBusy(true);setError("");try{const response=await fetch("/api/auth/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({accessKey,trackId:loginTrack,email:judgeEmail})});const data=await response.json();if(!response.ok)throw new Error(data.error||"Unable to sign in.");setRole(data.role);setAccessKey("");setJudgeEmail("");await load();}catch(e){setError(e instanceof Error?e.message:"Unable to sign in.");}finally{setBusy(false);}}
   async function publishTrack(){
     if(!window.confirm("Publish the completed results for your entire track to the public leaderboard? Only shortlisted teams with all three rounds saved will be published."))return;
     await post({action:"publishTrack"},"Track results published to the public leaderboard.");
