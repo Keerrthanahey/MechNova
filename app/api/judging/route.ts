@@ -36,6 +36,7 @@ const JUDGE_TRACKS: Record<string, string> = {
   "track-04": "Robotics & Automation",
   "track-05": "Automobile Innovation"
 };
+const TRACK_OPTIONS = Object.values(JUDGE_TRACKS);
 
 function database() {
   if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not configured");
@@ -98,6 +99,16 @@ export async function POST(request: NextRequest) {
     ) grouped WHERE team_id = ${teamId} LIMIT 1`;
     if (!valid.length) return NextResponse.json({ error: "Team not found in registrations." }, { status: 404 });
     if (!admin && String(valid[0].track || "").trim() !== judgeTrack) return NextResponse.json({ error: "This team is outside your assigned track." }, { status: 403 });
+
+    if (body.action === "assignTrack") {
+      if (!admin) return NextResponse.json({ error: "Administrator access is required to assign tracks." }, { status: 403 });
+      if (typeof body.track !== "string" || !TRACK_OPTIONS.includes(body.track)) {
+        return NextResponse.json({ error: "Choose one of the five official tracks." }, { status: 400 });
+      }
+      await sql`UPDATE mechnova_registrations SET track = ${body.track}
+        WHERE md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) = ${teamId}`;
+      return NextResponse.json({ ok: true, track: body.track });
+    }
 
     if (body.action === "shortlist") {
       if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to change shortlist decisions." }, { status: 403 });
