@@ -20,6 +20,23 @@ function signingSecret() {
 }
 function signature(input: string) { return createHmac("sha256", signingSecret()).update(input).digest("base64url"); }
 
+const DEFAULT_TRACKS: Record<string, string> = {
+  "track-01": "Machine Design & Mechanism",
+  "track-02": "Thermal & Energy Systems",
+  "track-03": "Sustainable Energy and Materials",
+  "track-04": "Robotics & Automation",
+  "track-05": "Automobile Innovation"
+};
+export function getJudgeTrack(judgeId: string): string | null {
+  try {
+    const configured = JSON.parse(process.env.MECHNOVA_JUDGE_TRACKS || "{}") as Record<string, string>;
+    const value = configured[judgeId];
+    if (typeof value === "string" && Object.values(DEFAULT_TRACKS).includes(value)) return value;
+  } catch { /* use original track IDs */ }
+  return DEFAULT_TRACKS[judgeId] || null;
+}
+export function getTrackForLogin(trackId: string): string | null { return DEFAULT_TRACKS[trackId] || null; }
+
 export function authenticateAccessKey(key: string): MechNovaIdentity | null {
   const admin = process.env.MECHNOVA_ADMIN_TOKEN || "";
   if (admin && safeEqual(key, admin)) return { role: "admin", judgeId: null };
