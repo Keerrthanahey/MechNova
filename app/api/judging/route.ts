@@ -204,6 +204,17 @@ export async function POST(request: NextRequest) {
     if (body.action === "publish") {
       if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to publish results." }, { status: 403 });
       if (typeof body.isPublic !== "boolean") return NextResponse.json({ error: "Invalid publication setting." }, { status: 400 });
+      if (body.isPublic) {
+        const completed = await sql`SELECT COUNT(DISTINCT round_no)::int AS rounds_completed
+          FROM mechnova_judging_scores WHERE team_id = ${teamId} AND round_no IN (0, 1, 2)`;
+        if (Number(completed[0]?.rounds_completed || 0) !== 3) {
+          return NextResponse.json({ error: "This team cannot be published yet. Round 0, Round 1 and Round 2 scores must all be saved first." }, { status: 409 });
+        }
+        const progression = await sql`SELECT shortlist_status FROM mechnova_judging_teams WHERE team_id = ${teamId} LIMIT 1`;
+        if (progression[0]?.shortlist_status !== "Shortlisted") {
+          return NextResponse.json({ error: "Only shortlisted teams can be published." }, { status: 403 });
+        }
+      }
       await sql`INSERT INTO mechnova_judging_teams (team_id, is_public)
         VALUES (${teamId}, ${body.isPublic})
         ON CONFLICT (team_id) DO UPDATE SET is_public=EXCLUDED.is_public, updated_at=NOW()`;
