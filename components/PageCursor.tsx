@@ -7,14 +7,14 @@ export default function PageCursor() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const page = document.querySelector<HTMLElement>(".mn-page, .mn27");
+    const page = document.querySelector<HTMLElement>(".mn-page, .mn27, .mn-board-shell, .mn-judge-shell, .mn-att");
     if (!page) return;
     const fine = window.matchMedia("(pointer:fine)").matches;
     const reduced = window.matchMedia("(prefers-reduced-motion:reduce)").matches;
     const dot = document.querySelector<HTMLElement>(".mn-page-cursor-dot");
     const ring = document.querySelector<HTMLElement>(".mn-page-cursor-ring");
     const progress = document.querySelector<HTMLElement>(".mn-page-scroll-progress");
-    const nav = document.querySelector<HTMLElement>(".mn27-nav,.mn-page-nav");
+    const nav = document.querySelector<HTMLElement>(".mn27-nav,.mn-page-nav,.mn-board-header,.mn-judge-header");
 
     const updateScroll = () => {
       const y = window.scrollY;
@@ -30,7 +30,7 @@ export default function PageCursor() {
     let activeMagnet: HTMLElement | null = null;
     let activeTilt: HTMLElement | null = null;
     const magnets = ".mn-page-primary,.mn-page-secondary,.mn-page-nav-cta,.mn-registration-submit,.mn-contact-submit button,.mn-page-nav a,.mn27-register,.mn27-btn,.mn27-navlinks a,.mn27-menu,.mn27-mobile a";
-    const tilts = ".mn27-track,.mn27-stage,.mn-page-track-grid article,.mn-event-rounds article,.mn-event-tool-grid article";
+    const tilts = ".mn27-track,.mn27-stage,.mn-page-track-grid article,.mn-event-rounds article,.mn-event-tool-grid article,.mn-board-card,.mn-board-final-grid article,.mn-att-card";
 
     const render = () => {
       rx += (x-rx)*.2; ry += (y-ry)*.2;
