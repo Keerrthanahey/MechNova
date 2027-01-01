@@ -81,6 +81,7 @@ export default function JudgingDashboard() {
   async function cleanDuplicates(){if(!currentTeam||!window.confirm("Remove exact duplicate participant registrations for this team? Unique members and judging scores will be retained."))return;await post({action:"cleanDuplicates",teamId:selected},"Duplicate participant records removed.");}
   async function saveScore(){
     if(!currentTeam)return;
+    if(feedback.trim().length<5){setError("Add judge remarks (at least 5 characters) before saving this round.");return;}
     const criteriaValues:Record<string,number>={};
     for(const c of criteria){const v=marks[c.key];if(v===""||!Number.isFinite(Number(v))) {setError("Enter a mark for every criterion.");return;}criteriaValues[c.key]=Number(v);}
     await post({action:"score",teamId:selected,round,criteria:criteriaValues,feedback},"Round "+round+" marks saved.");
@@ -112,8 +113,10 @@ export default function JudgingDashboard() {
         <div className="mn-judge-subhead">ROUND-WISE SCORING <span>ROUND 0: 20 · ROUND 1: 30 · ROUND 2: 50</span></div>
         <div className="mn-judge-round-tabs">{[0,1,2].map(r=><button key={r} className={round===r?"active":""} onClick={()=>setRound(r)}>ROUND {r}<small>{r===0?20:r===1?30:50} MARKS</small></button>)}</div>
         {currentTeam?<><div className="mn-judge-criteria">{criteria.map(c=><label key={c.key}><span>{c.label}<small>MAX {c.max} MARKS</small></span><input type="number" min="0" max={c.max} step="0.5" value={marks[c.key]??""} onChange={e=>setMarks(old=>({...old,[c.key]:e.target.value}))} placeholder="0"/><b>/ {c.max}</b></label>)}</div>
-          <label className="mn-judge-field">FEEDBACK / NOTES<textarea value={feedback} onChange={e=>setFeedback(e.target.value)} rows={3} placeholder="Optional feedback for the team or organisers"/></label>
-          <button className="mn-judge-save" onClick={()=>void saveScore()} disabled={busy||criteria.some(c=>marks[c.key]===""||!Number.isFinite(Number(marks[c.key]))||Number(marks[c.key])<0||Number(marks[c.key])>c.max)}><Save size={17}/>{busy?"SAVING...":"SAVE ROUND "+round+" MARKS"}</button>
+          <div className="mn-judge-score-total"><span>ROUND {round} TOTAL</span><strong>{criteria.reduce((sum,c)=>sum+(Number(marks[c.key])||0),0).toFixed(1)} <small>/ {round===0?20:round===1?30:50}</small></strong></div>
+          <label className="mn-judge-field">JUDGE REMARKS <span className="mn-judge-required">REQUIRED</span><textarea value={feedback} onChange={e=>setFeedback(e.target.value)} rows={5} maxLength={2000} placeholder="Explain the score, highlight strengths, weaknesses, technical observations and suggestions for improvement."/><small>{feedback.trim().length}/2000 characters · Minimum 5 characters</small></label>
+          {currentScore&&<p className="mn-judge-note">Previously saved: {Number(currentScore.total).toFixed(1)} / {round===0?20:round===1?30:50} · {currentScore.judge_name||"Judge"} · Your remarks are loaded above and can be edited.</p>}
+          <button className="mn-judge-save" onClick={()=>void saveScore()} disabled={busy||feedback.trim().length<5||criteria.some(c=>marks[c.key]===""||!Number.isFinite(Number(marks[c.key]))||Number(marks[c.key])<0||Number(marks[c.key])>c.max)}><Save size={17}/>{busy?"SAVING...":"SAVE ROUND "+round+" MARKS & REMARKS"}</button>
         </>:null}
       </section>
     </section>
