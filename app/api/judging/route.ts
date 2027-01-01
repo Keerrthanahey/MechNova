@@ -54,8 +54,11 @@ export async function GET(request: NextRequest) {
             FROM mechnova_judging_scores WHERE round_no IN (0, 1, 2) ORDER BY round_no, judge_id`
         : sql`SELECT team_id, round_no, criteria, total, feedback, judge_name, judge_id, updated_at
             FROM mechnova_judging_scores WHERE round_no IN (1, 2) AND judge_id = ${judgeId} ORDER BY round_no`,
-      sql`SELECT team_id, is_finalist, finalist_note, shortlist_status, shortlist_note, is_public
-        FROM mechnova_judging_teams`
+      admin
+        ? sql`SELECT team_id, is_finalist, finalist_note, shortlist_status, shortlist_note, is_public
+            FROM mechnova_judging_teams`
+        : sql`SELECT team_id, FALSE AS is_finalist, NULL::text AS finalist_note, shortlist_status,
+            NULL::text AS shortlist_note, FALSE AS is_public FROM mechnova_judging_teams`
     ]);
     return NextResponse.json({ teams, scores, statuses, rubrics: RUBRICS, role: admin ? "admin" : "judge" },
       { headers: { "Cache-Control": "no-store" } });
@@ -140,6 +143,10 @@ export async function POST(request: NextRequest) {
     if (body.action === "finalist") {
       if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to change finalist status." }, { status: 403 });
       if (typeof body.isFinalist !== "boolean") return NextResponse.json({ error: "Invalid finalist selection." }, { status: 400 });
+      const progression = await sql`SELECT shortlist_status FROM mechnova_judging_teams WHERE team_id = ${teamId} LIMIT 1`;
+      if (body.isFinalist && progression[0]?.shortlist_status !== "Shortlisted") {
+        return NextResponse.json({ error: "Only shortlisted teams can be marked as finalists." }, { status: 403 });
+      }
       const note = typeof body.note === "string" ? body.note.slice(0, 500) : "";
       await sql`INSERT INTO mechnova_judging_teams (team_id, is_finalist, finalist_note)
         VALUES (${teamId}, ${body.isFinalist}, ${note})
