@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { neon } from "@neondatabase/serverless";
-import { getSessionRole, hasRole, isSameOriginMutation } from "@/lib/mechnova-auth";
+import { getSessionIdentity, hasRole, isSameOriginMutation } from "@/lib/mechnova-auth";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -34,26 +34,31 @@ function database() {
   return neon(process.env.DATABASE_URL);
 }
 
-
 export async function GET(request: NextRequest) {
   if (!hasRole(request, "judge")) return NextResponse.json({ error: "Unauthorised" }, { status: 401 });
   try {
     const sql = database();
+    const identity = getSessionIdentity(request);
+    const admin = identity?.role === "admin" || hasRole(request, "admin");
+    const judgeId = identity?.judgeId || "";
     const [teams, scores, statuses] = await Promise.all([
-      sql`SELECT
-        md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) AS team_id,
+      sql`SELECT md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) AS team_id,
         COALESCE(NULLIF(TRIM(team_name), ''), full_name) AS team_name,
         college, track, COUNT(*)::int AS registered_members, MAX(team_size)::int AS declared_team_size
         FROM mechnova_registrations
         GROUP BY COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text),
           COALESCE(NULLIF(TRIM(team_name), ''), full_name), college, track
         ORDER BY team_name ASC`,
-      sql`SELECT team_id, round_no, criteria, total, feedback, judge_name, updated_at
-        FROM mechnova_judging_scores WHERE round_no IN (0, 1, 2) ORDER BY round_no`,
+      admin
+        ? sql`SELECT team_id, round_no, criteria, total, feedback, judge_name, judge_id, updated_at
+            FROM mechnova_judging_scores WHERE round_no IN (0, 1, 2) ORDER BY round_no, judge_id`
+        : sql`SELECT team_id, round_no, criteria, total, feedback, judge_name, judge_id, updated_at
+            FROM mechnova_judging_scores WHERE round_no IN (1, 2) AND judge_id = ${judgeId} ORDER BY round_no`,
       sql`SELECT team_id, is_finalist, finalist_note, shortlist_status, shortlist_note, is_public
         FROM mechnova_judging_teams`
     ]);
-    return NextResponse.json({ teams, scores, statuses, rubrics: RUBRICS, role: getSessionRole(request) || "admin" }, { headers: { "Cache-Control": "no-store" } });
+    return NextResponse.json({ teams, scores, statuses, rubrics: RUBRICS, role: admin ? "admin" : "judge" },
+      { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("MechNova judging GET:", error);
     return NextResponse.json({ error: "Could not load judging data. Check the judging migration and database configuration." }, { status: 503 });
@@ -68,9 +73,7 @@ export async function POST(request: NextRequest) {
     if (raw.length > 20000) return NextResponse.json({ error: "The judging request is too large." }, { status: 413 });
     const body = JSON.parse(raw) as Record<string, unknown>;
     const sql = database();
-    if (typeof body.teamId !== "string" || !body.teamId.trim()) {
-      return NextResponse.json({ error: "Select a valid team." }, { status: 400 });
-    }
+    if (typeof body.teamId !== "string" || !body.teamId.trim()) return NextResponse.json({ error: "Select a valid team." }, { status: 400 });
     const teamId = body.teamId.trim();
     const valid = await sql`SELECT 1 FROM (
       SELECT DISTINCT md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) AS team_id
@@ -81,9 +84,7 @@ export async function POST(request: NextRequest) {
     if (body.action === "shortlist") {
       if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to change shortlist decisions." }, { status: 403 });
       const allowed = ["Pending", "Shortlisted", "Rejected", "Needs Review"];
-      if (typeof body.status !== "string" || !allowed.includes(body.status)) {
-        return NextResponse.json({ error: "Choose a valid Round 0 review status." }, { status: 400 });
-      }
+      if (typeof body.status !== "string" || !allowed.includes(body.status)) return NextResponse.json({ error: "Choose a valid Round 0 review status." }, { status: 400 });
       const note = typeof body.note === "string" ? body.note.slice(0, 2000) : "";
       await sql`INSERT INTO mechnova_judging_teams (team_id, shortlist_status, shortlist_note)
         VALUES (${teamId}, ${body.status}, ${note})
@@ -94,36 +95,35 @@ export async function POST(request: NextRequest) {
 
     if (body.action === "score") {
       const round = Number(body.round);
-      if (![0, 1, 2].includes(round)) return NextResponse.json({ error: "Choose a valid judging round." }, { status: 400 });
-      if (round === 0 && !hasRole(request, "admin")) {
-        return NextResponse.json({ error: "Round 0 is reviewed by administrators only." }, { status: 403 });
+      if (![1, 2].includes(round)) return NextResponse.json({ error: "Only Rounds 1 and 2 can be scored here. Round 0 is managed from the organising team's Excel shortlist." }, { status: 400 });
+      const identity = getSessionIdentity(request);
+      const admin = identity?.role === "admin" || hasRole(request, "admin");
+      if (!admin && !identity?.judgeId) return NextResponse.json({ error: "Your individual judge identity is missing. Sign in again." }, { status: 401 });
+      const progression = await sql`SELECT shortlist_status FROM mechnova_judging_teams WHERE team_id = ${teamId} LIMIT 1`;
+      if (progression[0]?.shortlist_status !== "Shortlisted") {
+        return NextResponse.json({ error: "Only teams shortlisted after Round 0 may be scored in Rounds 1 and 2." }, { status: 403 });
       }
-      if (round > 0) {
-        const progression = await sql`SELECT shortlist_status FROM mechnova_judging_teams WHERE team_id = ${teamId} LIMIT 1`;
-        if (progression[0]?.shortlist_status !== "Shortlisted") {
-          return NextResponse.json({ error: "Only teams shortlisted after Round 0 may be scored in Rounds 1 and 2." }, { status: 403 });
-        }
-      }
-      const rubric = RUBRICS[round as 0 | 1 | 2];
+      const rubric = RUBRICS[round as 1 | 2];
       const values = body.criteria as Record<string, unknown>;
       if (!values || typeof values !== "object") return NextResponse.json({ error: "Enter marks for every criterion." }, { status: 400 });
       let total = 0;
       const clean: Record<string, number> = {};
       for (const criterion of rubric) {
-        const raw = values[criterion.key];
-        const blank = raw === null || raw === undefined || (typeof raw === "string" && raw.trim() === "");
-        const mark = blank ? Number.NaN : Number(raw);
+        const rawMark = values[criterion.key];
+        const blank = rawMark === null || rawMark === undefined || (typeof rawMark === "string" && rawMark.trim() === "");
+        const mark = blank ? Number.NaN : Number(rawMark);
         if (!Number.isFinite(mark) || mark < 0 || mark > criterion.max) {
           return NextResponse.json({ error: criterion.label + " must be between 0 and " + criterion.max + "." }, { status: 400 });
         }
         clean[criterion.key] = mark;
         total += mark;
       }
+      const judgeId = admin ? "admin" : identity!.judgeId!;
+      const judgeName = admin ? "Administrator" : judgeId;
       const feedback = typeof body.feedback === "string" ? body.feedback.slice(0, 2000) : "";
-      const judge = typeof body.judgeName === "string" ? body.judgeName.slice(0, 100) : "";
-      await sql`INSERT INTO mechnova_judging_scores (team_id, round_no, criteria, total, feedback, judge_name)
-        VALUES (${teamId}, ${round}, ${JSON.stringify(clean)}::jsonb, ${total}, ${feedback}, ${judge})
-        ON CONFLICT (team_id, round_no) DO UPDATE SET criteria=EXCLUDED.criteria, total=EXCLUDED.total,
+      await sql`INSERT INTO mechnova_judging_scores (team_id, round_no, criteria, total, feedback, judge_name, judge_id)
+        VALUES (${teamId}, ${round}, ${JSON.stringify(clean)}::jsonb, ${total}, ${feedback}, ${judgeName}, ${judgeId})
+        ON CONFLICT (team_id, round_no, judge_id) DO UPDATE SET criteria=EXCLUDED.criteria, total=EXCLUDED.total,
           feedback=EXCLUDED.feedback, judge_name=EXCLUDED.judge_name, updated_at=NOW()`;
       return NextResponse.json({ ok: true, total });
     }
