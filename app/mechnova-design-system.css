@@ -296,3 +296,18 @@ body::after{display:none!important}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+/* Homepage event facts use the same glass cards and violet accent. */
+.mn27-metrics{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;margin:clamp(32px,5vw,58px) 0 0!important}
+.mn27-metrics article{
+ min-width:0!important;padding:22px 20px!important;display:flex!important;flex-direction:column!important;gap:8px!important;
+ background:linear-gradient(145deg,rgba(25,21,37,.66),rgba(12,10,19,.74))!important;
+ border:1px solid var(--mn-stroke)!important;border-radius:16px!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.045),0 16px 44px rgba(0,0,0,.18)!important;
+ backdrop-filter:blur(18px) saturate(135%)!important;-webkit-backdrop-filter:blur(18px) saturate(135%)!important;
+}
+.mn27-metrics strong{font:600 clamp(32px,4vw,48px)/1 var(--mn-mono)!important;color:#eee8fa!important;letter-spacing:-.06em!important}
+.mn27-metrics article>span{font:600 10px/1.4 var(--mn-mono)!important;color:#c0aaff!important;letter-spacing:.07em!important}
+.mn27-metrics small{font:500 9px/1.5 var(--mn-mono)!important;color:#9690a2!important;letter-spacing:.04em!important}
+@media(max-width:760px){.mn27-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.mn27-metrics article{padding:17px 14px!important}}
+@media(max-width:360px){.mn27-metrics{grid-template-columns:1fr!important}}
