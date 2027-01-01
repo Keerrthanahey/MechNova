@@ -29,6 +29,14 @@ const RUBRICS = {
   ]
 } as const;
 
+const JUDGE_TRACKS: Record<string, string> = {
+  "track-01": "Machine Design & Mechanism",
+  "track-02": "Thermal & Energy Systems",
+  "track-03": "Sustainable Energy and Materials",
+  "track-04": "Robotics & Automation",
+  "track-05": "Automobile Innovation"
+};
+
 function database() {
   if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL is not configured");
   return neon(process.env.DATABASE_URL);
@@ -60,7 +68,9 @@ export async function GET(request: NextRequest) {
         : sql`SELECT team_id, FALSE AS is_finalist, NULL::text AS finalist_note, shortlist_status,
             NULL::text AS shortlist_note, FALSE AS is_public FROM mechnova_judging_teams`
     ]);
-    return NextResponse.json({ teams, scores, statuses, rubrics: RUBRICS, role: admin ? "admin" : "judge" },
+    const assignedTrack = admin ? null : JUDGE_TRACKS[judgeId] || null;
+    const visibleTeams = admin ? teams : teams.filter((team: { track?: string }) => String(team.track || "").trim() === assignedTrack);
+    return NextResponse.json({ teams: visibleTeams, scores, statuses, rubrics: RUBRICS, role: admin ? "admin" : "judge", assignedTrack },
       { headers: { "Cache-Control": "no-store" } });
   } catch (error) {
     console.error("MechNova judging GET:", error);
@@ -78,11 +88,16 @@ export async function POST(request: NextRequest) {
     const sql = database();
     if (typeof body.teamId !== "string" || !body.teamId.trim()) return NextResponse.json({ error: "Select a valid team." }, { status: 400 });
     const teamId = body.teamId.trim();
-    const valid = await sql`SELECT 1 FROM (
+    const identity = getSessionIdentity(request);
+    const admin = identity?.role === "admin" || hasRole(request, "admin");
+    const judgeTrack = identity?.judgeId ? JUDGE_TRACKS[identity.judgeId] : undefined;
+    if (!admin && !judgeTrack) return NextResponse.json({ error: "Your account has no track assignment. Contact the administrator." }, { status: 403 });
+    const valid = await sql`SELECT track FROM (
       SELECT DISTINCT md5(COALESCE(NULLIF(LOWER(TRIM(team_name)), ''), 'individual:' || id::text) || '|' || LOWER(TRIM(college))) AS team_id
       FROM mechnova_registrations
     ) grouped WHERE team_id = ${teamId} LIMIT 1`;
     if (!valid.length) return NextResponse.json({ error: "Team not found in registrations." }, { status: 404 });
+    if (!admin && String(valid[0].track || "").trim() !== judgeTrack) return NextResponse.json({ error: "This team is outside your assigned track." }, { status: 403 });
 
     if (body.action === "shortlist") {
       if (!hasRole(request, "admin")) return NextResponse.json({ error: "Administrator access is required to change shortlist decisions." }, { status: 403 });
@@ -99,8 +114,6 @@ export async function POST(request: NextRequest) {
     if (body.action === "score") {
       const round = Number(body.round);
       if (![1, 2].includes(round)) return NextResponse.json({ error: "Only Rounds 1 and 2 can be scored here. Round 0 is managed from the organising team's Excel shortlist." }, { status: 400 });
-      const identity = getSessionIdentity(request);
-      const admin = identity?.role === "admin" || hasRole(request, "admin");
       if (!admin && !identity?.judgeId) return NextResponse.json({ error: "Your individual judge identity is missing. Sign in again." }, { status: 401 });
       const progression = await sql`SELECT shortlist_status FROM mechnova_judging_teams WHERE team_id = ${teamId} LIMIT 1`;
       if (progression[0]?.shortlist_status !== "Shortlisted") {
