@@ -10,7 +10,6 @@ import {
 } from "lucide-react";
 import { REGISTRATION_URL } from "@/lib/site";
 import TiltCard from "@/components/TiltCard";
-import ScrollReveal from "@/components/ScrollReveal";
 import PageExperience from "@/components/PageExperience";
 import EventMetrics from "@/components/EventMetrics";
 
@@ -117,7 +116,6 @@ export default function Home() {
   </>;
 
   return <main className="mn27" id="top" data-theme="dark">
-    <ScrollReveal />
     <div className="mn27-scroll-gauge" aria-hidden="true"><span style={{ height: `${scrollProgress}%` }} /></div>
     <div className="mn27-coordinate-readout" aria-hidden="true">X: {String(pointerPosition.x).padStart(3, "0")} &nbsp; Y: {String(pointerPosition.y).padStart(3, "0")}</div>
     <a className="mn27-skip" href="#registration">SKIP TO REGISTRATION <ArrowUpRight size={13} /></a>
